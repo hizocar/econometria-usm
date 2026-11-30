@@ -1,0 +1,107 @@
+/* ==========================================================================
+   evaluaciones.css — Las evaluaciones se muestran como las hojas que reciben los estudiantes:
+   papel tamaño carta, tipografía de LaTeX (Computer Modern), encabezado y pie como en el .tex,
+   tablas estilo booktabs y la pauta en recuadros azules con los criterios de corrección en rojo.
+   ========================================================================== */
+.ev-controles { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 0.4rem 0 1rem; }
+.ev-modo { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--md-default-fg-color--lightest); }
+.ev-modo button { font: inherit; font-size: 0.72rem; font-weight: 700; padding: 0.4rem 1rem; border: 0; border-radius: 999px; cursor: pointer;
+  background: none; color: var(--md-default-fg-color--light); }
+.ev-modo button[aria-pressed="true"] { background: var(--md-default-bg-color); color: var(--md-default-fg-color); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
+.ev-modo button:focus-visible { outline: 2px solid var(--usm-blue); outline-offset: 2px; }
+
+/* La mesa gris y la hoja */
+.ev-papel { margin: 0 -0.8rem; padding: 1.6rem 0.8rem; background: #e7e9ee; border-radius: 6px; }
+[data-md-color-scheme="slate"] .ev-papel { background: #1d2333; }
+.md-typeset .ev-hoja {
+  --ev-azul: rgb(0, 70, 160); --ev-rojo: rgb(170, 40, 40); --ev-fondo: rgb(235, 242, 252);
+  max-width: 816px; margin: 0 auto 1.6rem; padding: 48px 64px 40px; background: #fff; color: #111;
+  font-family: "CMU Serif", "Latin Modern Roman", "Computer Modern", Georgia, serif; font-size: 0.82rem; line-height: 1.5;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 8px 28px rgba(0, 0, 0, 0.14);
+}
+.md-typeset .ev-hoja:last-child { margin-bottom: 0; }
+/* el texto de la hoja siempre es negro sobre blanco, también en modo oscuro: es papel */
+.md-typeset .ev-hoja a { color: var(--ev-azul); }
+.md-typeset .ev-hoja code { font-size: 0.85em; color: #111; background: #f1f3f6; }
+.md-typeset .ev-hoja mjx-container { color: inherit; }
+
+/* encabezado y pie, como fancyhdr */
+.ev-enc { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-bottom: 4px; margin-bottom: 1.4rem;
+  border-bottom: 0.6px solid #111; font-size: 0.72rem; }
+.ev-enc img { height: 34px; width: auto; display: block; }
+.ev-enc-der { text-align: right; line-height: 1.3; }
+.ev-pie { margin-top: 2rem; padding-top: 4px; border-top: 0.6px solid #111; text-align: center; font-size: 0.7rem; }
+
+/* bloque de título */
+.md-typeset .ev-titulo { text-align: center; margin: 0 0 1rem; line-height: 1.35; }
+.md-typeset .ev-titulo p { margin: 0.15rem 0; }
+.ev-titulo .ev-t1 { font-size: 1.02rem; font-weight: 700; }
+.ev-titulo .ev-t2 { font-size: 1.22rem; font-weight: 700; }
+.ev-titulo .ev-tpauta { font-size: 1.02rem; font-weight: 700; color: var(--ev-azul); }
+.md-typeset .ev-titulo-izq { margin: 0 0 1rem; }
+.ev-titulo-izq .ev-t2 { display: block; font-size: 1.35rem; font-weight: 700; color: #1b2a5e; }
+.ev-titulo-izq .ev-tsub { display: block; font-size: 0.95rem; color: #1b2a5e; padding-bottom: 6px; border-bottom: 2px solid #e5b300; }
+.ev-nombre { display: flex; gap: 1.2rem; align-items: baseline; margin: 0.8rem 0 1rem; }
+.ev-nombre span { flex: 1; border-bottom: 0.6px solid #111; }
+.ev-nombre span.ev-corto { flex: 0 0 7rem; }
+
+/* recuadros: instrucciones (tcolorbox gris), pauta (azul) y criterios (rojo) */
+.md-typeset .ev-caja { margin: 0.8rem 0 1.2rem; padding: 0.6rem 0.9rem; border: 0.6px solid #999; background: #f7f7f7; border-radius: 3px; font-size: 0.76rem; }
+.md-typeset .ev-caja p:first-child { margin-top: 0; }
+.md-typeset .ev-caja p:last-child, .md-typeset .ev-caja ul:last-child { margin-bottom: 0; }
+.md-typeset .ev-pauta { margin: 0.6rem 0 1rem; border: 0.8px solid var(--ev-azul); border-radius: 4px; background: var(--ev-fondo); color: var(--ev-azul); }
+.md-typeset .ev-pauta > .ev-pauta-t { margin: 0; padding: 0.25rem 0.8rem; background: var(--ev-azul); color: #fff; font-weight: 700; font-size: 0.74rem; }
+.md-typeset .ev-pauta > :not(.ev-pauta-t) { margin-left: 0.8rem; margin-right: 0.8rem; }
+.md-typeset .ev-pauta > :last-child { margin-bottom: 0.7rem; }
+.md-typeset .ev-criterios { color: var(--ev-rojo); }
+.md-typeset .ev-criterios > p:first-child { font-weight: 700; margin-bottom: 0.2rem; }
+
+/* títulos de sección y de ítem con el puntaje a la derecha */
+.md-typeset .ev-hoja h2, .md-typeset .ev-hoja h3 { font-family: inherit; color: #111; letter-spacing: 0; border: 0; padding: 0; }
+.md-typeset .ev-hoja h2 { display: flex; justify-content: space-between; gap: 1rem; font-size: 1.12rem; font-weight: 700; margin: 1.8rem 0 0.7rem; }
+.md-typeset .ev-hoja h2::before, .md-typeset .ev-hoja h2::after { display: none; }
+.md-typeset .ev-hoja h3 { font-size: 0.95rem; font-weight: 700; margin: 1.3rem 0 0.5rem; }
+.md-typeset .ev-hoja h2 .headerlink, .md-typeset .ev-hoja h3 .headerlink { display: none; }
+.ev-pts { font-weight: 700; white-space: nowrap; }
+
+/* tablas tipo booktabs */
+.md-typeset .ev-hoja .md-typeset__scrollwrap { margin: 0.8rem 0; }
+.md-typeset .ev-hoja .md-typeset__table { padding: 0; display: flex; justify-content: center; }
+.md-typeset .ev-hoja table:not([class]) { font-size: 0.78rem; border: 0; border-top: 1.2px solid #111; border-bottom: 1.2px solid #111; border-radius: 0; box-shadow: none; background: transparent; color: inherit; }
+.md-typeset .ev-hoja table:not([class]) th { background: transparent; color: inherit; font-weight: 700; border-bottom: 0.6px solid #111; min-width: 0; }
+.md-typeset .ev-hoja table:not([class]) td { border-top: 0; background: transparent; }
+.md-typeset .ev-hoja table:not([class]) tbody tr:nth-child(2n) { background: transparent; }
+.md-typeset .ev-hoja table:not([class]) th, .md-typeset .ev-hoja table:not([class]) td { padding: 0.35em 0.9em; }
+.md-typeset .ev-pauta table:not([class]) { color: var(--ev-azul); border-color: var(--ev-azul); }
+.md-typeset .ev-pauta table:not([class]) th { border-color: var(--ev-azul); }
+
+/* bloque de código R como lstlisting */
+.md-typeset .ev-hoja .highlight pre, .md-typeset .ev-hoja .highlighttable { font-size: 0.76rem; }
+
+/* modo "solo enunciado": la pauta no se muestra */
+.ev-papel.is-enunciado .ev-pauta, .ev-papel.is-enunciado .ev-solo-pauta { display: none; }
+.ev-papel:not(.is-enunciado) .ev-solo-enunciado { display: none; }
+
+@media (max-width: 760px) {
+  .ev-papel { margin: 0 -0.8rem; padding: 0.8rem 0.4rem; border-radius: 0; }
+  .md-typeset .ev-hoja { padding: 22px 16px 20px; font-size: 0.8rem; }
+  .ev-enc { font-size: 0.62rem; }
+  .ev-enc img { height: 26px; }
+}
+
+/* Impresión: solo las hojas, tamaño carta, con el modo elegido */
+@page { size: letter; margin: 1.6cm 1.8cm; }
+@media print {
+  .md-header, .md-tabs, .md-sidebar, .md-footer, .ev-controles, .md-content__button, .md-source-file, .md-typeset > h1, .ev-intro { display: none !important; }
+  .md-main__inner, .md-content, .md-content__inner { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  .ev-papel { background: none !important; margin: 0; padding: 0; }
+  .md-typeset .ev-hoja { box-shadow: none; max-width: none; padding: 0; margin: 0; page-break-after: always; }
+  .md-typeset .ev-pauta { break-inside: avoid-page; }
+  .md-typeset .ev-hoja h2, .md-typeset .ev-hoja h3 { break-after: avoid-page; }
+  .md-typeset .ev-hoja p, .md-typeset .ev-hoja li { orphans: 3; widows: 3; }
+}
+
+/* fórmulas: MathJax ya usa Computer Modern; se ajusta el tamaño para que calce con el texto de la hoja */
+.md-typeset .ev-hoja mjx-container { font-size: 96% !important; }
+.md-typeset .ev-hoja mjx-container[display="true"] { font-size: 92% !important; }
+@media (max-width: 760px) { .md-typeset .ev-hoja mjx-container[display="true"] { font-size: 82% !important; } }
