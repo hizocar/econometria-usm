@@ -3,8 +3,9 @@
 Enunciados y pautas de las evaluaciones ya rendidas, para que puedas revisarlas y practicar con ellas.
 
 !!! tip "Cómo aprovecharlas"
-    Intenta cada pregunta **antes** de abrir su pauta, con el tiempo de la evaluación y solo con calculadora.
-    Después compara tu desarrollo con la pauta: el puntaje depende de la justificación, no solo del resultado.
+    Cada evaluación se muestra como la hoja que recibiste. Arriba de la hoja puedes elegir **Solo enunciado** o
+    **Con pauta**, e imprimirla o guardarla en PDF. Intenta cada pregunta **antes** de activar la pauta, con el tiempo
+    de la evaluación y solo con calculadora; el puntaje depende de la justificación, no solo del resultado.
 
 <div class="usm-card-grid" markdown>
 
@@ -24,6 +25,15 @@ Comentes sobre R², Gauss-Markov, aleatorización, variabilidad de $x$ e interce
 Lectura de código en R · Regresión simple, correlación y ANOVA · Efectos de un tratamiento (ATE y ATT)
 
 [Ver control y pauta →](control1.md)
+</div>
+
+<div class="usm-card" markdown>
+### 📝 Control 2 · Clases 6 y 7
+**Control de cátedra** · 30 minutos · 100 puntos
+
+Log-salario con experiencia al cuadrado e interacción · Reescalamiento de variables · Elasticidades, test $t$ de una y dos colas, valor-p e intervalos · Comentes de Gauss-Markov y error tipo I
+
+[Ver control y pauta →](control2.md)
 </div>
 
 </div>

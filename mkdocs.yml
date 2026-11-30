@@ -58,6 +58,8 @@ theme:
 extra_css:
   - stylesheets/extra.css
   - stylesheets/practica.css
+  - https://cdn.jsdelivr.net/npm/computer-modern@0.1.2/cmu-serif.css
+  - stylesheets/evaluaciones.css
 
 # Extra JavaScript (MathJax + simuladores interactivos)
 extra_javascript:
@@ -77,6 +79,7 @@ extra_javascript:
   - javascripts/cuentas.js
   - javascripts/admin.js
   - javascripts/quiz.js
+  - javascripts/evaluaciones.js
   - javascripts/practica.js
 
 # Customization
@@ -125,6 +128,7 @@ nav:
       - evaluaciones/index.md
       - "Certamen 1": evaluaciones/certamen1.md
       - "Control 1 · Taller": evaluaciones/control1.md
+      - "Control 2 · Clases 6 y 7": evaluaciones/control2.md
 
 not_in_nav: |
   practica/panel.md
