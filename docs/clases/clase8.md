@@ -3,7 +3,7 @@
 # Clase 8 · Inferencia sobre un conjunto de parámetros
 
 <div class="usm-session-meta">
-<span>📅 Viernes 4 de diciembre de 2026</span>
+<span>📅 Viernes 11 de diciembre de 2026</span>
 <span>⏱️ 18:40 – 21:25</span>
 <span class="usm-tag-gold">Semana 8 · Contenido 5 · Análisis de regresión múltiple</span>
 <span class="usm-tag-red">🛠️ Semana del Taller 2</span>

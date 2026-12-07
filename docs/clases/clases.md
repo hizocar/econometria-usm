@@ -83,9 +83,9 @@ complementan con el **taller de los lunes** (Iván), que tiene su propia secció
 
 <div class="usm-card" markdown>
 ### 8️⃣ Inferencia sobre un conjunto de parámetros
-**Viernes 4 de diciembre** · Combinaciones lineales · β₁ = β₂ · El papel de la covarianza
+**Viernes 11 de diciembre** · Combinaciones lineales · β₁ = β₂ · El papel de la covarianza
 
-🧪 Calculadora de combinaciones · la nube de (β̂₁, β̂₂) · 🛠️ Semana del Taller 2
+🧪 Calculadora de combinaciones · la nube de (β̂₁, β̂₂) · 📝 Semana del Control 2
 
 [Ir a la clase →](clase8.md)
 </div>

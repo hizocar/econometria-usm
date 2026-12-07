@@ -56,7 +56,7 @@
 </div>
 
 <div class="econ-week" markdown>
-### Semana 7 · 23 al 28 de noviembre <span class="econ-pill is-gold">En curso</span>
+### Semana 7 · 23 al 28 de noviembre
 !!! warning "Cambio de días esta semana"
     La cátedra pasa al **lunes 23** y el taller de Iván al **viernes 27**.
 
@@ -68,14 +68,14 @@
 <div class="econ-week is-eval" markdown>
 ### Semana 8 · 30 de noviembre al 5 de diciembre <span class="econ-pill">Taller 2</span>
 - **Lunes 30** — Taller.
-- **Viernes 4** — [Clase 8 · Inferencia sobre un conjunto de parámetros](clases/clase8.md): tests sobre
-  combinaciones lineales de parámetros.
+- **Viernes 4** — Clase de ejercicios.
 </div>
 
 <div class="econ-week is-eval" markdown>
 ### Semana 9 · 7 al 12 de diciembre <span class="econ-pill">Control 2</span>
 - **Lunes 7** — 🚫 Sin clases. *Martes 8 — feriado (Inmaculada Concepción).*
-- **Viernes 11** — [Clase 9 · Inferencia sobre un conjunto de parámetros](clases/clase9.md): el test F.
+- **Viernes 11** — Clases 8 y 9 · Inferencia sobre un conjunto de parámetros:
+  [Clase 8](clases/clase8.md), tests sobre combinaciones lineales de parámetros, y [Clase 9](clases/clase9.md), el test F.
 </div>
 
 <div class="econ-week is-eval" markdown>
