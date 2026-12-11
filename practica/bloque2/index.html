@@ -1633,8 +1633,10 @@ repasar. Cuando te sientas listo, rinde un <strong>precertamen</strong> con tiem
 <li><strong>Cuadrática:</strong> <span class="arithmatex">\(\Delta\hat{y}/\Delta x \approx \hat{\beta}_1 + 2\hat{\beta}_2 x\)</span>, punto de quiebre <span class="arithmatex">\(x^* = |\hat{\beta}_1 / (2\hat{\beta}_2)|\)</span></li>
 <li><strong>Interacción:</strong> en <span class="arithmatex">\(y = \beta_0 + \beta_1 x + \beta_2 z + \beta_3 xz\)</span>, <span class="arithmatex">\(\Delta y/\Delta z = \beta_2 + \beta_3 x\)</span></li>
 <li><strong>Test t:</strong> <span class="arithmatex">\(t = (\hat{\beta}_j - a_j)/se(\hat{\beta}_j)\)</span>; IC: <span class="arithmatex">\(\hat{\beta}_j \pm t_{\alpha/2}\, se(\hat{\beta}_j)\)</span></li>
-<li><strong>Combinación:</strong> <span class="arithmatex">\(\text{Var}(\hat{\beta}_1 - c\hat{\beta}_2) = \text{Var}(\hat{\beta}_1) + c^2\,\text{Var}(\hat{\beta}_2) - 2c\,\text{Cov}(\hat{\beta}_1, \hat{\beta}_2)\)</span></li>
-<li><strong>Test F:</strong> <span class="arithmatex">\(F = \dfrac{SSR_r - SSR_{ur}}{SSR_{ur}} \cdot \dfrac{n-k-1}{j} = \dfrac{R^2_{ur} - R^2_r}{1 - R^2_{ur}} \cdot \dfrac{n-k-1}{j}\)</span></li>
+<li><strong>Combinación:</strong> <span class="arithmatex">\(\text{Var}(\hat{\beta}_1 - c\hat{\beta}_2) =\)</span> <span class="arithmatex">\(\text{Var}(\hat{\beta}_1) + c^2\,\text{Var}(\hat{\beta}_2)\)</span> <span class="arithmatex">\(-\ 2c\,\text{Cov}(\hat{\beta}_1, \hat{\beta}_2)\)</span></li>
+<li><strong>Test F, con SSR:</strong> <span class="arithmatex">\(F = \dfrac{SSR_r - SSR_{ur}}{SSR_{ur}} \cdot \dfrac{n-k-1}{j}\)</span></li>
+<li><strong>Test F, con R²:</strong> <span class="arithmatex">\(F = \dfrac{R^2_{ur} - R^2_r}{1 - R^2_{ur}} \cdot \dfrac{n-k-1}{j}\)</span></li>
+<li><strong>Salida de R:</strong> <code>t value</code> = <code>Estimate</code> / <code>Std. Error</code>, que es el <span class="arithmatex">\(t\)</span> para <span class="arithmatex">\(H_0: \beta_j = 0\)</span>; en <code>anova()</code>, <code>RSS</code> es la <span class="arithmatex">\(SSR\)</span></li>
 <li><strong>Significancia global:</strong> <span class="arithmatex">\(F = \dfrac{R^2}{1 - R^2} \cdot \dfrac{n-k-1}{k}\)</span></li>
 </ul>
 </details>

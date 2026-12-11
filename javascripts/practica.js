@@ -187,6 +187,75 @@
       ["La representatividad depende de <strong>cómo</strong> se elige la muestra, no de su tamaño.",
        "Una muestra aleatoria de 1 000 personas puede ser mejor que una enorme pero sesgada, como la del Literary Digest."],
       ["../clases/clase1/", "Clase 1 · láminas 12 a 19"]),
+    // Los comentes se identifican por su posición: los nuevos van siempre al final de la lista
+    C("supuestos", "Que β̂ⱼ sea insesgado significa que, en nuestra muestra, β̂ⱼ es igual a βⱼ.", "F",
+      ["El insesgamiento es una propiedad del <strong>promedio</strong> de las estimaciones de todas las muestras posibles, no de una muestra en particular.",
+       "En una muestra dada, β̂ⱼ puede quedar por encima o por debajo de βⱼ, y no sabemos cuánto."],
+      [R5, "Clase 5 · lámina 12"]),
+    C("supuestos", "El supuesto de identificación (no multicolinealidad perfecta) exige que los regresores no estén correlacionados entre sí.", "F",
+      ["Solo prohíbe las relaciones lineales <strong>exactas</strong> entre las columnas de X.",
+       "Los regresores pueden estar correlacionados; de hecho, por eso conviene la regresión múltiple: si no lo estuvieran, omitir uno no sesgaría al otro."],
+      [R5, "Clase 5 · lámina 5"]),
+    C("supuestos", "Si x toma muchos valores distintos, incluir x y x² en el mismo modelo viola el supuesto de no multicolinealidad perfecta.", "F",
+      ["x² es función de x, pero no es una función <strong>lineal</strong>: las columnas de X siguen siendo linealmente independientes.",
+       "Se prohíbe, por ejemplo, incluir x y 2x."],
+      [R5, "Clase 5 · láminas 3 y 5"]),
+    C("supuestos", "Si x solo toma los valores 0 y 1, no se pueden estimar por separado los coeficientes de x y de x².", "V",
+      ["Si x vale 0 o 1, entonces x² = x: las dos columnas son idénticas.",
+       "Hay una relación lineal exacta, X no tiene rango completo y XᵀX no tiene inversa."],
+      [R5, "Clase 5 · lámina 5"]),
+    C("supuestos", "Un modelo con intercepto incluye las horas diarias de trabajo, de sueño y las horas restantes del día (las tres suman 24). No se pueden estimar por separado los tres coeficientes.", "V",
+      ["La suma de las tres columnas es 24 veces la columna de unos: es una relación lineal exacta.",
+       "Se resuelve sacando una de las tres, que pasa a ser la referencia."],
+      [R5, "Clase 5 · lámina 5"]),
+    C("supuestos", "El Teorema de Gauss-Markov dice que, bajo los supuestos 1 a 5, MCO tiene la menor varianza entre todos los estimadores posibles.", "F",
+      ["La comparación es solo entre los estimadores <strong>lineales e insesgados</strong> (MELI).",
+       "Un estimador sesgado puede tener menos varianza: por ejemplo, anunciar siempre β̂₁ = 3 tiene varianza cero."],
+      [R5, "Clase 5 · lámina 11"]),
+    C("supuestos", "Si la varianza del error σ² se duplica y X no cambia, la desviación estándar de cada β̂ⱼ también se duplica.", "F",
+      ["Var(β̂ | X) = σ²(XᵀX)⁻¹: lo que se duplica es la <strong>varianza</strong>.",
+       "La desviación estándar es su raíz, así que se multiplica por √2 ≈ 1.41."],
+      [R5, "Clase 5 · láminas 13 y 19"]),
+    C("supuestos", "Como X se observa, la varianza σ²(XᵀX)⁻¹ se puede calcular exactamente con los datos.", "F",
+      ["(XᵀX)⁻¹ sí se observa, pero σ² es la varianza del error poblacional y no es observable.",
+       "Por eso se reemplaza por σ̂² = SSR/(n − k − 1), y lo que se obtiene es una varianza <strong>estimada</strong>."],
+      [R5, "Clase 5 · láminas 14 a 16"]),
+    C("supuestos", "En un experimento donde se puede elegir x, conviene usar valores de x muy parecidos entre sí para estimar la pendiente con más precisión.", "F",
+      ["Var(β̂₁) tiene Σ(xᵢ − x̄)² en el denominador: con valores de x parecidos, esa suma es pequeña y la varianza, grande.",
+       "Conviene lo contrario: valores de x bien separados."],
+      [R5, "Clase 5 · lámina 19"]),
+    C("supuestos", "En un modelo con intercepto, si el error tiene una media distinta de cero, pero que es la misma para cualquier valor de las x, la pendiente estimada por MCO queda sesgada.", "F",
+      ["Si E(u | X) = c, se puede escribir y = (β₀ + c) + β₁x + (u − c): el nuevo error tiene media cero para todo x.",
+       "Solo se ve afectado el intercepto. El problema para la pendiente aparece cuando la media de u <strong>cambia</strong> con x."],
+      [R5, "Clase 5 · láminas 6 y 7"]),
+    C("multi", "Si se agregan más observaciones sin cambiar el modelo, XᵀX pasa a tener más filas y columnas.", "F",
+      ["X es de n × (k + 1), así que XᵀX es de (k + 1) × (k + 1): su tamaño depende del número de parámetros, no de n.",
+       "Lo que cambia con más datos son los valores: cada elemento suma más términos."],
+      [R4, "Clase 4 · láminas 7 a 11"]),
+    C("multi", "Para estimar con una regresión múltiple el efecto de x₁ manteniendo constante x₂, hace falta tener en la muestra observaciones con el mismo valor de x₂.", "F",
+      ["La regresión múltiple permite la lectura <em>ceteris paribus</em> aunque ningún par de observaciones tenga el mismo x₂.",
+       "Lo que se necesita es que x₁ no sea una función lineal exacta de x₂."],
+      [R4, "Clase 4 · láminas 2 a 4; Clase 5 · lámina 5"]),
+    C("causal", "Si el tratamiento se asignó por un sorteo en que todas las personas tenían la misma probabilidad, hay que agregar controles a la regresión para que la estimación del efecto sea insesgada.", "F",
+      ["Con asignación aleatoria, el tratamiento no está relacionado con las características de las personas: no hay sesgo de selección que corregir.",
+       "Agregar controles que afectan a y puede mejorar la precisión, pero no es necesario para el insesgamiento."],
+      [R3, "Clase 3 · Parte 1, láminas 15 y 16; Parte 2, lámina 11"]),
+    C("causal", "En un estudio observacional, el sesgo de selección desaparece si la muestra es suficientemente grande.", "F",
+      ["El sesgo viene de que tratados y no tratados son distintos en promedio, no de que haya pocos datos.",
+       "Con más datos se estima con más precisión la misma diferencia sesgada."],
+      [R3, "Clase 3 · Parte 1, láminas 9 a 13"]),
+    C("simple", "En una regresión simple con intercepto, si β̂₁ = 0 (y los valores de y no son todos iguales), entonces R² = 0.", "V",
+      ["Con β̂₁ = 0 la recta es ŷ = ȳ para todas las observaciones, así que SSE = Σ(ŷᵢ − ȳ)² = 0.",
+       "Como R² = SSE/SST, el R² es 0: x no explica nada de la variación de y."],
+      [R2, "Clase 2 · láminas 24 y 25"]),
+    C("simple", "Si la regresión de y sobre x tiene pendiente β̂₁, la regresión de x sobre y tiene siempre pendiente 1/β̂₁.", "F",
+      ["La primera pendiente es Sxy/Sxx y la segunda, Sxy/Syy. Su producto es Sxy²/(Sxx·Syy) = R².",
+       "Solo son recíprocas si R² = 1, es decir, si los puntos están exactamente sobre una recta."],
+      [R2, "Clase 2 · láminas 14 y 25"]),
+    C("supuestos", "Dos estudios estiman la misma pendiente por regresión simple, uno con n = 500 y otro con n = 200. El primero tiene un error estándar menor.", "I",
+      ["El error estándar depende de σ̂² y de Σ(xᵢ − x̄)², no solo de n.",
+       "Con el mismo ruido y la misma dispersión de x, el estudio más grande es más preciso. Pero si en él x casi no varía, o el error es mucho más disperso, puede ocurrir lo contrario."],
+      [R5, "Clase 5 · lámina 19"]),
   ];
   const TEMAS = [
     ["todos", "Todos"], ["simple", "Regresión simple"], ["multi", "Múltiple y matrices"], ["supuestos", "Supuestos"],
@@ -203,13 +272,13 @@
       { k: "simple", t: "Regresión simple y MCO", d: "Estimar, interpretar y descomponer la varianza con un regresor", clase: "Clase 2", c: "simple", talleres: ["simple", "resumen", "residuos", "unidades"] },
       { k: "causal", t: "Causalidad y sesgo", d: "Outcomes potenciales, sesgo de selección y variable omitida", clase: "Clase 3", c: "causal", talleres: ["causal", "ovb"] },
       { k: "multi", t: "Regresión múltiple y matrices", d: "MCO con matrices, (XᵀX)⁻¹ y comparación de modelos", clase: "Clase 4 y Ayudantía 4", c: "multi", talleres: ["matriz2", "multi", "comparar"] },
-      { k: "supuestos", t: "Supuestos y propiedades de MCO", d: "Insesgamiento, varianza y teorema de Gauss-Markov", clase: "Clase 5", c: "supuestos", talleres: [] },
+      { k: "supuestos", t: "Supuestos y propiedades de MCO", d: "Insesgamiento, varianza y teorema de Gauss-Markov", clase: "Clase 5", c: "supuestos", talleres: ["supuesto", "vcovmat", "precision"] },
     ],
     "2": [
-      { k: "interpretacion", t: "Interpretación de modelos", d: "Logaritmos, cuadráticas, interacciones y cambio de escala", clase: "Clase 6", c: "interpretacion", talleres: ["logs", "cuadratica", "interaccion", "reescala", "caso_interp"] },
-      { k: "t", t: "Inferencia sobre un parámetro", d: "Test t, intervalos, valores-p y errores tipo I y II", clase: "Clase 7", c: "t", talleres: ["ttest", "pvalor", "errores"] },
-      { k: "combinacion", t: "Combinaciones de parámetros", d: "Testear β₁ = β₂ y otras restricciones lineales", clase: "Clase 8", c: "combinacion", talleres: ["combinacion", "caso_comb"] },
-      { k: "f", t: "Test F", d: "Restricciones de exclusión y significancia global", clase: "Clase 9", c: "f", talleres: ["ftest", "fglobal", "caso_f"] },
+      { k: "interpretacion", t: "Interpretación de modelos", d: "Logaritmos, cuadráticas, interacciones y cambio de escala", clase: "Clase 6", c: "interpretacion", talleres: ["logs", "cuadratica", "interaccion", "reescala", "lectura", "caso_interp"] },
+      { k: "t", t: "Inferencia sobre un parámetro", d: "Test t, intervalos, valores-p y errores tipo I y II", clase: "Clase 7", c: "t", talleres: ["ttest", "pvalor", "errores", "salida", "unacola", "caso_salida"] },
+      { k: "combinacion", t: "Combinaciones de parámetros", d: "Testear β₁ = β₂ y otras restricciones lineales", clase: "Clase 8", c: "combinacion", talleres: ["combinacion", "vcovr", "caso_comb"] },
+      { k: "f", t: "Test F", d: "Restricciones de exclusión y significancia global", clase: "Clase 9", c: "f", talleres: ["ftest", "fglobal", "anova", "caso_f"] },
     ],
     "3": [
       { k: "asintotica", t: "Propiedades asintóticas", d: "Consistencia, sesgo asintótico y muestras grandes", clase: "Clase 10", c: "asintotica", talleres: ["ovb_asint", "asint"] },
@@ -444,7 +513,36 @@
     return `<span class="pr-mat-wrap">${pre}<span class="econ-mat"><table class="pr-m">${M.map((r) => `<tr>${r.map((v) => `<td>${v}</td>`).join("")}</tr>`).join("")}</table></span></span>`;
   }
 
+  // Salida de R como tabla: las celdas vacías (null) son las que hay que completar
+  const salidaR = (cmd, cab, filas) => `<p class="pr-nota"><code>${cmd}</code></p>` +
+    tabla(cab, filas.map((r) => r.map((v) => (v === null ? "<strong>?</strong>" : v))));
+  const COLS_LM = ["", "Estimate", "Std. Error", "t value"];
   const ENUNCIADO = {
+    vcovmat: (e) => `<p>Se explica <strong>${e.y}</strong> con x₁ = <strong>${e.x1}</strong> y x₂ = <strong>${e.x2}</strong> (más un intercepto), con n = <strong>${e.n}</strong>. ` +
+      `La suma de residuos al cuadrado es SSR = <strong>${e.SSR}</strong> y</p><div class="pr-matline">${matriz(e.A, "(XᵀX)⁻¹ =")}</div>` +
+      "<p>El orden de filas y columnas es: intercepto, x₁, x₂.</p>",
+    precision: (e) => `<p>Dos estudios estiman por regresión simple el efecto de <strong>${e.x}</strong> (x) sobre <strong>${e.y}</strong> (y), cada uno con su propia muestra:</p>` +
+      tabla(["Estudio", "σ̂²", "Σ(xᵢ − x̄)²"], [["A", e.s2a, e.sa], ["B", e.s2b, e.sb]]),
+    supuesto: (e) => `<p>${e.txt}</p>`,
+    lectura: (e) => `<p>Se estimó <strong>${e.y}</strong> = β̂₀ ${e.b < 0 ? "−" : "+"} <strong>${f(Math.abs(e.b))}</strong>·(${e.x}).</p>` +
+      (e.uy ? `<p class="pr-nota">La variable dependiente se mide en ${e.uy}.</p>` : ""),
+    salida: (e) => `<p>Se explica <strong>${e.y}</strong> con ${e.vs.join(" y ")} (n = <strong>${e.n}</strong>). A la salida de R se le borraron algunas celdas:</p>` +
+      salidaR("summary(lm(…))", COLS_LM, e.filas) + `<p class="pr-nota">Valor crítico de t (dos colas, 5%) = ${e.crit}.</p>`,
+    unacola: (e) => `<p>Se quiere saber si los datos respaldan que <strong>${e.txt}</strong>. Se estimó β̂ = <strong>${e.b}</strong> con se = <strong>${e.se}</strong> (${e.gl} grados de libertad).</p>` +
+      `<p>Usa α = <strong>${Math.round(100 * e.alfa)}%</strong>.</p>` +
+      `<p class="pr-nota">Valores críticos de t con ${e.gl} gl al ${Math.round(100 * e.alfa)}%: una cola = ${e.c1}; dos colas = ${e.c2}.</p>`,
+    vcovr: (e) => `<p>Se explica <strong>${e.y}</strong> con ${e.noms.slice(1).join(", ")}, medidas en ${e.uni} (${e.gl} grados de libertad).</p>` +
+      salidaR("coef(m)", e.noms, [e.b]) + salidaR("vcov(m)", ["", ...e.noms], e.V.map((r, i) => [e.noms[i], ...r])) +
+      `<p>Testea H₀: <strong>β(${e.noms[e.i]}) = ${e.c === 1 ? "" : e.c + "·"}β(${e.noms[e.j]})</strong> contra H₁: ≠ al 5%. Define θ = β(${e.noms[e.i]}) − ${e.c === 1 ? "" : e.c + "·"}β(${e.noms[e.j]}).</p>` +
+      `<p class="pr-nota">Valor crítico de t con ${e.gl} gl (dos colas, 5%) = ${e.crit}.</p>`,
+    anova: (e) => `<p>Para explicar <strong>${e.y}</strong> (n = <strong>${e.n}</strong>) se comparan dos modelos. El modelo 1 excluye algunas variables del modelo 2:</p>` +
+      salidaR("anova(m1, m2)", ["Modelo", "Res.Df", "RSS", "Df", "Sum of Sq", "F"], [["1", e.dfr, e.rssr, "", "", ""], ["2", e.dfu, e.rssu, null, null, null]]) +
+      `<p class="pr-nota">RSS es la suma de residuos al cuadrado (SSR en las láminas). Valor crítico de F al 5% = ${e.crit}.</p>`,
+    caso_salida: (e) => `<p class="pr-caso">🧩 Problema de desarrollo · Clases 6, 7 y 9</p>` +
+      `<p>Se explica <strong>${e.y}</strong> (${e.desc}) con ${e.vs.map((v) => `<strong>${v[0]}</strong> (${v[1]})`).join(", ")}:</p>` +
+      salidaR(`summary(lm(${e.y} ~ ${e.vs.map((v) => v[0]).join(" + ")}))`, COLS_LM, e.filas) +
+      `<p class="pr-nota">Residual standard error: ${e.s} on ${e.gl} degrees of freedom · Multiple R-squared: ${e.r2}</p>` +
+      `<p class="pr-nota">Valores críticos al 5%: t(${e.gl}) dos colas = ${e.crit}; F(3, ${e.gl}) = ${e.fcr}.</p>`,
     caso_interp: (e) => `<p class="pr-caso">🧩 Problema de desarrollo · Clases 6, 7 y 9</p>` +
       `<p>Con n = <strong>${e.n}</strong> observaciones se estimó (errores estándar entre paréntesis solo para β̂₁):</p>` +
       `<p class="pr-eq">${e.v_y}̂ = β̂₀ + <strong>${e.b1}</strong> ${e.v_x1} <span class="pr-se">(${e.se1})</span> + <strong>${e.b2}</strong> ${e.v_x2} ` +
@@ -684,6 +782,7 @@
     ["matriz2", "🔢 MCO simple con matrices"], ["multi", "🧮 Regresión múltiple con matrices"], ["comparar", "⚖️ ¿Qué modelo prefieres?"],
     ["unidades", "📏 Cambio de unidades"], ["causal", "🌗 Outcomes potenciales"], ["ovb", "🧩 Variable omitida"],
     ["descriptiva", "📊 Estadística descriptiva"], ["ic", "🎯 Intervalos para medias"], ["tamano", "📐 Tamaño muestral y proporciones"],
+    ["supuesto", "🔍 ¿Qué supuesto falla?"], ["vcovmat", "🧱 Errores estándar desde la matriz"], ["precision", "🎯 ¿Qué estudio es más preciso?"],
   ];
   window.PRACTICA_META1 = { temas: TEMAS, talleres: TALLERES }; // etiquetas para el panel /admin
   window.PRACTICA_TEMARIO = TEMARIO;
