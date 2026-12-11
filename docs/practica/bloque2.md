@@ -38,6 +38,8 @@ repasar. Cuando te sientas listo, rinde un **precertamen** con tiempo. Otros blo
     - **Cuadrática:** $\Delta\hat{y}/\Delta x \approx \hat{\beta}_1 + 2\hat{\beta}_2 x$, punto de quiebre $x^* = |\hat{\beta}_1 / (2\hat{\beta}_2)|$
     - **Interacción:** en $y = \beta_0 + \beta_1 x + \beta_2 z + \beta_3 xz$, $\Delta y/\Delta z = \beta_2 + \beta_3 x$
     - **Test t:** $t = (\hat{\beta}_j - a_j)/se(\hat{\beta}_j)$; IC: $\hat{\beta}_j \pm t_{\alpha/2}\, se(\hat{\beta}_j)$
-    - **Combinación:** $\text{Var}(\hat{\beta}_1 - c\hat{\beta}_2) = \text{Var}(\hat{\beta}_1) + c^2\,\text{Var}(\hat{\beta}_2) - 2c\,\text{Cov}(\hat{\beta}_1, \hat{\beta}_2)$
-    - **Test F:** $F = \dfrac{SSR_r - SSR_{ur}}{SSR_{ur}} \cdot \dfrac{n-k-1}{j} = \dfrac{R^2_{ur} - R^2_r}{1 - R^2_{ur}} \cdot \dfrac{n-k-1}{j}$
+    - **Combinación:** $\text{Var}(\hat{\beta}_1 - c\hat{\beta}_2) =$ $\text{Var}(\hat{\beta}_1) + c^2\,\text{Var}(\hat{\beta}_2)$ $-\ 2c\,\text{Cov}(\hat{\beta}_1, \hat{\beta}_2)$
+    - **Test F, con SSR:** $F = \dfrac{SSR_r - SSR_{ur}}{SSR_{ur}} \cdot \dfrac{n-k-1}{j}$
+    - **Test F, con R²:** $F = \dfrac{R^2_{ur} - R^2_r}{1 - R^2_{ur}} \cdot \dfrac{n-k-1}{j}$
+    - **Salida de R:** `t value` = `Estimate` / `Std. Error`, que es el $t$ para $H_0: \beta_j = 0$; en `anova()`, `RSS` es la $SSR$
     - **Significancia global:** $F = \dfrac{R^2}{1 - R^2} \cdot \dfrac{n-k-1}{k}$

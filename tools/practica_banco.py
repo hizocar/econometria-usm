@@ -668,6 +668,141 @@ def gen_comparar(k):
         )
 
 
+# --------------------------------------------------------------------------------------------
+# Supuestos y propiedades de MCO (Clase 5). Semilla propia: agregar ítems aquí no altera los
+# bancos anteriores, cuyas respuestas ya están guardadas con el id de cada ejercicio.
+# --------------------------------------------------------------------------------------------
+rnd5 = random.Random(51205)
+
+
+def _num(k, lab, ans, dec, pts, **kw):
+    return dict(k=k, lab=lab, ans=ans if kw.get("exacto") else round(float(ans), dec + 4), dec=dec, pts=pts, **kw)
+
+
+def _sel(k, lab, ans, opciones, pts):
+    return dict(k=k, lab=lab, ans=ans, opciones=opciones, pts=pts)
+
+
+VM_CTX = [("consumo eléctrico del hogar (kWh)", "personas", "electrodomésticos"), ("tiempo de maratón (min)", "km por semana", "edad"),
+          ("peso de un salmón (g)", "alimento diario", "temperatura del agua"), ("duración de la batería (h)", "brillo de pantalla", "antigüedad"),
+          ("litros de leche por vaca", "horas de pastoreo", "kilos de concentrado"), ("tiempo de entrega (min)", "distancia", "pisos")]
+
+
+def gen_vcovmat(k):
+    """De (XᵀX)⁻¹ y SSR a los errores estándar, con k = 2."""
+    while True:
+        a22, a33 = round(rnd5.uniform(0.002, 0.05), 4), round(rnd5.uniform(0.002, 0.05), 4)
+        a23 = round(rnd5.uniform(-0.6, 0.6) * math.sqrt(a22 * a33), 4)
+        m1, m2 = rnd5.uniform(1, 3), rnd5.uniform(1, 3)
+        n = rnd5.choice([23, 33, 43, 53, 63, 83, 103])
+        a12, a13 = round(-(a22 * m1 + a23 * m2), 4), round(-(a23 * m1 + a33 * m2), 4)
+        a11 = round(1 / n + a22 * m1 ** 2 + a33 * m2 ** 2 + 2 * a23 * m1 * m2, 4)
+        A = [[a11, a12, a13], [a12, a22, a23], [a13, a23, a33]]
+        d3 = (a11 * (a22 * a33 - a23 ** 2) - a12 * (a12 * a33 - a23 * a13) + a13 * (a12 * a23 - a22 * a13))
+        if abs(a23) >= 0.0005 and d3 > 0 and a22 * a33 > a23 ** 2:
+            break
+    gl = n - 3
+    s2 = rnd5.choice([4, 9, 12, 16, 20, 25, 30, 36, 45])
+    SSR = s2 * gl
+    y, x1, x2 = VM_CTX[k % len(VM_CTX)]
+    v1, cov = s2 * a22, s2 * a23
+    return dict(id=f"VM{k + 1}", tipo="vcovmat", y=y, x1=x1, x2=x2, n=n, SSR=SSR, A=A,
+                preguntas=[_num("gl", "Grados de libertad", gl, 0, 2, exacto=True), _num("s2", "σ̂²", s2, 2, 3),
+                           _num("v1", "Var estimada de β̂₁", v1, 4, 3), _num("se2", "Error estándar de β̂₂", math.sqrt(s2 * a33), 4, 4),
+                           _num("cov", "Cov estimada de β̂₁ y β̂₂", cov, 4, 3)],
+                solucion=[f"Hay k = 2 variables más el intercepto: gl = n − k − 1 = {n} − 3 = <b>{gl}</b> (Clase 5, lámina 15).",
+                          f"σ̂² = SSR/(n − k − 1) = {SSR}/{gl} = <b>{s2}</b>.",
+                          f"La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): {s2}·{a22} = <b>{fmt(v1, 4)}</b> (lámina 16).",
+                          f"β̂₂ está en el (3, 3): Var = {s2}·{a33} = {fmt(s2 * a33, 4)} y se(β̂₂) = √{fmt(s2 * a33, 4)} = <b>{fmt(math.sqrt(s2 * a33), 4)}</b>.",
+                          f"La covarianza está fuera de la diagonal, en el elemento (2, 3): {s2}·{a23 if a23 > 0 else f'({a23})'} = <b>{fmt(cov, 4)}</b>."])
+
+
+PR_CTX = [("horas de práctica", "errores en un dictado"), ("gramos de sal al día", "presión arterial"), ("grados de temperatura", "kilos de algas"),
+          ("litros de riego", "kilos de paltas por árbol"), ("minutos de caminata", "pulso en reposo"), ("kilómetros recorridos", "desgaste del neumático"),
+          ("horas de luz", "altura de la planta")]
+
+
+def gen_precision(k):
+    """Dos estudios, misma pendiente: la precisión depende de σ̂² y de la variación de x."""
+    while True:
+        s2a, s2b = rnd5.choice([4, 9, 16, 25, 36, 50]), rnd5.choice([4, 9, 16, 25, 36, 50])
+        sa, sb = rnd5.choice([50, 80, 100, 160, 200, 250, 400]), rnd5.choice([50, 80, 100, 160, 200, 250, 400])
+        if sa == sb or s2a == s2b:
+            continue
+        ea, eb = math.sqrt(s2a / sa), math.sqrt(s2b / sb)
+        if not 1.15 <= max(ea, eb) / min(ea, eb) <= 4:
+            continue
+        if k % 2 and (s2a < s2b) == (sa > sb):   # en la mitad de los casos las dos fuerzas se oponen
+            continue
+        break
+    x, y = PR_CTX[k % len(PR_CTX)]
+    va, vb = s2a / sa, s2b / sb
+    mejor = "A" if ea < eb else "B"
+    peor = "B" if mejor == "A" else "A"
+    s2p, vm = (s2b, va) if peor == "B" else (s2a, vb)
+    req = s2p / vm
+    return dict(id=f"PR{k + 1}", tipo="precision", x=x, y=y, s2a=s2a, s2b=s2b, sa=sa, sb=sb,
+                preguntas=[_num("va", "Var estimada de β̂₁ en A", va, 4, 3), _num("vb", "Var estimada de β̂₁ en B", vb, 4, 3),
+                           _num("sea", "Error estándar en A", ea, 4, 2), _num("seb", "Error estándar en B", eb, 4, 2),
+                           _sel("mejor", "¿Qué estudio estima β₁ con más precisión?", mejor, ["A", "B"], 2),
+                           _num("req", f"Σ(xᵢ − x̄)² que necesitaría {peor} para igualar al otro", req, 1, 3)],
+                solucion=[f"En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: {s2a}/{sa} = <b>{fmt(va, 4)}</b>.",
+                          f"En B: {s2b}/{sb} = <b>{fmt(vb, 4)}</b>.",
+                          f"Los errores estándar son las raíces: <b>{fmt(ea, 4)}</b> en A y <b>{fmt(eb, 4)}</b> en B.",
+                          f"Es más preciso el estudio <b>{mejor}</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+                          f"Para {peor} se necesita {s2p}/S = {fmt(vm, 4)}, es decir S = {s2p}/{fmt(vm, 4)} = <b>{fmt(req, 1)}</b>: más variación en x compensa el ruido."])
+
+
+SUP = ["1 · Linealidad en parámetros", "2 · Muestra aleatoria", "3 · Identificación", "4 · Ortogonalidad, E(u|X) = 0", "5 · Homocedasticidad", "Ninguno"]
+INS = ["sí", "no", "β̂ no se puede calcular"]
+# (situación, supuesto que falla [índice en SUP], respuesta sobre el insesgamiento [índice en INS], explicación)
+SITUACIONES = [
+    ("Se explica el tiempo en una maratón con las horas de entrenamiento. Se omite la edad, que influye en el tiempo y está relacionada con las horas que se entrena.", 3, 1,
+     "La edad queda en u y está correlacionada con una x incluida: E(u|X) ≠ 0 (lámina 7). Hay sesgo por variable omitida."),
+    ("Se explica el consumo de agua de un hogar con el número de personas. Entre hogares grandes el consumo es mucho más disperso que entre hogares chicos; lo demás se cumple.", 4, 0,
+     "La varianza del error cambia con x. El insesgamiento solo usa los supuestos 1 a 4 (lámina 12), así que se mantiene."),
+    ("En un estudio sobre salud se incluyen como regresores el peso en kilos y el peso en libras.", 2, 2,
+     "Una columna es múltiplo exacto de la otra: X no tiene rango completo y XᵀX no tiene inversa (lámina 5)."),
+    ("Se explica la biodiversidad de un predio con el % de bosque, el % de matorral y el % de pradera, que siempre suman 100, en un modelo con intercepto.", 2, 2,
+     "La suma de las tres columnas es 100 veces la columna de unos: hay una relación lineal exacta. Basta con sacar una de las tres."),
+    ("La producción sigue Q = A·K^α·L^β·e^u, y se estima log(Q) sobre log(K) y log(L). En el modelo en logaritmos se cumple todo lo demás.", 5, 0,
+     "Al tomar logaritmos el modelo queda lineal en los parámetros (lámina 3)."),
+    ("Un gimnasio quiere saber cuánto baja de peso quien se inscribe, y encuesta solo a quienes siguen asistiendo después de un año.", 1, 1,
+     "La muestra no es aleatoria de la población de inscritos: quienes abandonaron quedaron fuera (lámina 4)."),
+    ("Se explica la fuerza de agarre con la edad y la edad al cuadrado, en una muestra aleatoria con personas de 15 a 80 años. Se cumple todo lo demás.", 5, 0,
+     "Edad² es otra columna de X, pero no es función <em>lineal</em> de la edad. El modelo es lineal en los parámetros."),
+    ("Se quiere estimar un modelo con intercepto y 5 variables explicativas usando los datos de 4 volcanes.", 2, 2,
+     "Se necesita n ≥ k + 1 = 6 observaciones (lámina 5). Con 4 filas, X no puede tener 6 columnas linealmente independientes."),
+    ("Se explica un puntaje de memoria con las horas de sueño, pero las horas que las personas declaran tienen errores de medición.", 3, 1,
+     "Los errores de medición en los regresores son una de las razones de la lámina 7 por las que falla E(u|X) = 0."),
+    ("La relación verdadera es y = β₀ + β₁·x^β₂ + u, con β₂ desconocido y distinto de 1, y se ajusta y = β₀ + β₁x + u.", 0, 1,
+     "El modelo no es lineal en los parámetros (β₂ es un exponente) y la recta no lo representa (lámina 3)."),
+    ("Se sortea qué plantas reciben un fertilizante nuevo y se estima la altura sobre una variable que indica si lo recibió. La dispersión es igual en ambos grupos.", 5, 0,
+     "El sorteo hace que lo no observado no esté relacionado con recibir el fertilizante: E(u|X) = 0 es creíble."),
+    ("En una salmonera, los encargados dan más alimento a los estanques donde los peces se ven más débiles. Se explica el peso final con el alimento, sin registrar la salud inicial.", 3, 1,
+     "La salud inicial está en u y está correlacionada con el alimento. Como los peces débiles reciben más, el efecto del alimento queda subestimado."),
+    ("Se explica la temperatura de un invernadero con las horas de luz y las horas de oscuridad del día, en un modelo con intercepto.", 2, 2,
+     "Luz + oscuridad = 24 siempre: hay una relación lineal exacta con la columna de unos."),
+    ("El error de un modelo tiene una distribución asimétrica, no normal. Los cinco supuestos clásicos se cumplen.", 5, 0,
+     "La normalidad no está entre los cinco supuestos clásicos (lámina 2). Importa para los tests en muestras pequeñas, no para el insesgamiento."),
+    ("Se quiere medir el efecto del riego en la cosecha, pero todas las parcelas de la muestra se regaron exactamente 6 horas.", 2, 2,
+     "Si x no varía, es un múltiplo de la columna de unos. Sin variación en x no hay nada que comparar."),
+    ("Se estudia cómo afectan las horas de pantalla al sueño con un formulario que circuló solo en un foro de personas con insomnio.", 1, 1,
+     "La muestra no es aleatoria de la población de interés: solo respondieron personas con problemas de sueño (lámina 4)."),
+]
+
+
+def gen_supuesto(k):
+    txt, s, i, exp = SITUACIONES[k]
+    return dict(id=f"SU{k + 1}", tipo="supuesto", txt=txt,
+                preguntas=[_sel("sup", "¿Qué supuesto clásico falla?", SUP[s], SUP, 5),
+                           _sel("ins", "¿Se puede asegurar que β̂ es insesgado?", INS[i], INS, 4)],
+                solucion=[f"<b>{SUP[s]}</b>. {exp}" if s < 5 else f"<b>No falla ninguno</b>. {exp}",
+                          {0: "Con los supuestos 1 a 4, β̂ es <b>insesgado</b> (Clase 5, lámina 12).",
+                           1: "Al fallar uno de los supuestos 1 a 4, <b>no se puede asegurar</b> que β̂ sea insesgado.",
+                           2: "Sin la inversa de XᵀX, la fórmula β̂ = (XᵀX)⁻¹Xᵀy <b>no se puede calcular</b>; no llega a plantearse si hay sesgo."}[i]])
+
+
 def main():
     banco = dict(
         simple=[gen_simple(k) for k in range(24)],
@@ -683,6 +818,8 @@ def main():
         tamano=[gen_tamano(k) for k in range(18)],
         comparar=[gen_comparar(k) for k in range(16)],
     )
+    banco.update(vcovmat=[gen_vcovmat(k) for k in range(14)], precision=[gen_precision(k) for k in range(14)],
+                 supuesto=[gen_supuesto(k) for k in range(len(SITUACIONES))])
     js = ("/* ARCHIVO GENERADO por tools/practica_banco.py (verificado con tools/practica_verificar.R). No editar a mano. */\n"
           "window.PRACTICA_BANCO = " + json.dumps(banco, ensure_ascii=False) + ";\n")
     (REPO / "docs" / "javascripts" / "practica-banco.js").write_text(js, encoding="utf-8")

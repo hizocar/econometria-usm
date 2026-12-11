@@ -480,6 +480,249 @@ def gen_caso_f(k):
                           + (" Rechazar al 5% pero no al 1% es posible: el crítico al 1% es mayor." if c5 < F <= c1 else "")])
 
 
+# --------------------------------------------------------------------------------------------
+# Lectura de salidas de R y más práctica de interpretación. Semilla propia: agregar ítems aquí
+# no altera los bancos anteriores, cuyas respuestas ya están guardadas con el id de cada ejercicio.
+# --------------------------------------------------------------------------------------------
+rnd9 = random.Random(91213)
+
+# forma: (variable dependiente, unidad de y, variable explicativa, unidad de x, β̂₁, Δx)
+LX = {
+    "nn": [("tiempo en una maratón", "minutos", "horas de entrenamiento por semana", -4.2, 3), ("consumo eléctrico del hogar", "kWh al mes", "personas en el hogar", 38.5, 2),
+           ("sueño por noche", "minutos", "tazas de café al día", -11.4, 2), ("litros de leche por vaca", "litros al día", "kilos de concentrado", 1.35, 4)],
+    "ln": [("log(pasajeros de un recorrido)", "", "buses por hora", 0.021, 3), ("log(visitas a un museo)", "", "días de lluvia en el mes", -0.013, 4),
+           ("log(tiempo de entrega)", "", "pisos del edificio", 0.017, 2), ("log(peso de un salmón)", "", "gramos de alimento al día", 0.008, 5)],
+    "ll": [("log(caudal de un río)", "", "log(lluvia acumulada)", 1.18, 5), ("log(basura domiciliaria)", "", "log(habitantes de la comuna)", 0.92, 10),
+           ("log(peso de un árbol)", "", "log(diámetro del tronco)", 2.4, 3), ("log(tiempo de viaje)", "", "log(distancia)", 0.64, 5)],
+    "nl": [("especies de aves en una isla", "especies", "log(superficie de la isla)", 14.0, 10), ("puntaje de un test de vocabulario", "puntos", "log(libros en el hogar)", 22.0, 5),
+           ("esperanza de vida del país", "años", "log(gasto en salud por persona)", 5.6, 10), ("decibeles en una sala", "dB", "log(número de personas)", 8.5, 4)],
+}
+
+
+def gen_lectura(k):
+    f = ["nn", "ln", "ll", "nl"][k % 4]
+    y, uy, x, b, dx = LX[f][k // 4]
+    px, py = f in ("ll", "nl"), f in ("ln", "ll")
+    ef = {"nn": b * dx, "ln": 100 * b * dx, "ll": b * dx, "nl": b / 100 * dx}[f]
+    nombre = {"nn": "nivel-nivel", "ln": "log-nivel", "ll": "log-log", "nl": "nivel-log"}[f]
+    regla = {"nn": "Δy = β₁·Δx", "ln": "Δ%y ≈ (100·β₁)·Δx", "ll": "Δ%y ≈ β₁·Δ%x", "nl": "Δy ≈ (β₁/100)·Δ%x"}[f]
+    sube = f"x sube {dx}%" if px else f"x sube {dx} unidades"
+    return dict(id=f"LX{k + 1}", tipo="lectura", y=y, uy=uy, x=x, b=b, dx=dx, f=f,
+                preguntas=[sel("cx", "Al leer β̂₁, el cambio de x se mide…", "en %" if px else "en unidades", ["en unidades", "en %"], 2),
+                           sel("cy", "…y el cambio de y se mide…", "en %" if py else "en unidades", ["en unidades", "en %"], 2),
+                           num("ef", f"Cambio aproximado de y si {sube} (en {'%' if py else 'unidades de y'})", ef, 3, 4),
+                           sel("el", "¿β̂₁ es una elasticidad?", si(f == "ll"), ["sí", "no"], 2)],
+                solucion=[f"El modelo es <b>{nombre}</b>: {'x está en logaritmo, así que su cambio se lee en %' if px else 'x está en niveles, así que su cambio se lee en unidades'}; "
+                          + ("y está en logaritmo, así que su cambio se lee en %." if py else "y está en niveles, así que su cambio se lee en sus unidades."),
+                          f"Regla de la tabla resumen (Clase 6, lámina 13): {regla}.",
+                          f"Con β̂₁ = {b} y un aumento de {dx}{'%' if px else ''}: <b>{fmt(ef, 3)}{'%' if py else ''}</b>{'' if py else ' ' + uy}.",
+                          "Es una <b>elasticidad</b>, porque relaciona dos cambios porcentuales." if f == "ll" else "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."])
+
+
+# (variable dependiente, rango del intercepto, [(regresor, signo esperado, rango del error estándar)])
+SR_CTX = [("consumo eléctrico (kWh)", (40, 90), [("personas", 1, (3, 9)), ("electrodom", 1, (1, 4))]),
+          ("tiempo de maratón (min)", (210, 280), [("km_semana", -1, (0.08, 0.3)), ("edad", 1, (0.1, 0.4))]),
+          ("peso del salmón (g)", (900, 1600), [("alimento", 1, (6, 20)), ("temperatura", 1, (10, 40))]),
+          ("batería (horas)", (14, 22), [("brillo", -1, (0.01, 0.04)), ("meses_uso", -1, (0.02, 0.07))]),
+          ("leche por vaca (litros)", (8, 16), [("pastoreo", 1, (0.1, 0.35)), ("concentrado", 1, (0.12, 0.4))]),
+          ("presión arterial (mmHg)", (85, 110), [("sal", 1, (0.2, 0.6)), ("caminata", -1, (0.02, 0.09))]),
+          ("paltas por árbol (kg)", (12, 35), [("riego", 1, (0.06, 0.2)), ("abono", 1, (0.3, 0.9))]),
+          ("entrega (min)", (5, 12), [("distancia", 1, (0.2, 0.7)), ("pisos", 1, (0.15, 0.6))])]
+
+
+def par(v):
+    """Un número negativo va entre paréntesis dentro de una operación."""
+    return f"({v})" if float(v) < 0 else f"{v}"
+
+
+def gen_salida(k):
+    """Tabla de coeficientes de summary(lm()) con tres celdas borradas."""
+    y, r0, xs = SR_CTX[k % len(SR_CTX)]
+    vs = [x[0] for x in xs]
+    n = rnd9.choice([28, 43, 63, 83, 123, 203])
+    gl = n - 3
+    crit = tcrit(0.05, gl)
+    while True:
+        b0 = round(rnd9.uniform(*r0), 3)
+        se = [round(b0 / rnd9.uniform(3, 14), 3)] + [round(rnd9.uniform(*x[2]), 3) for x in xs]
+        b = [b0] + [round(se[m + 1] * x[1] * rnd9.uniform(0.5, 6), 3) for m, x in enumerate(xs)]
+        t = [round(b[i] / se[i], 3) for i in range(3)]
+        if min(abs(abs(t[1]) - crit), abs(abs(t[2]) - crit)) >= 0.25 and abs(b[1]) >= 0.05:
+            break
+    se1 = b[1] / t[1]
+    b2 = se[2] * t[2]
+    sig = [v for v, tt in zip(vs, t[1:]) if abs(tt) > crit]
+    cual = "ambas" if len(sig) == 2 else "ninguna" if not sig else f"solo {sig[0]}"
+    return dict(id=f"SR{k + 1}", tipo="salida", y=y, vs=vs, n=n, crit=r4(crit),
+                filas=[["(Intercept)", b[0], se[0], None], [vs[0], b[1], None, t[1]], [vs[1], None, se[2], t[2]]],
+                preguntas=[num("gl", "Grados de libertad de los residuos", gl, 0, 2, exacto=True), num("t0", "t value de (Intercept)", b[0] / se[0], 3, 2),
+                           num("se1", f"Std. Error de {vs[0]}", se1, 3, 3), num("b2", f"Estimate de {vs[1]}", b2, 3, 3),
+                           sel("sig", "¿Qué variables son significativas al 5% (dos colas)?", cual, ["ambas", f"solo {vs[0]}", f"solo {vs[1]}", "ninguna"], 3)],
+                solucion=[f"Hay 2 variables más el intercepto: gl = {n} − 2 − 1 = <b>{gl}</b>.",
+                          f"En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: {b[0]}/{se[0]} = <b>{fmt(b[0] / se[0], 3)}</b>.",
+                          f"Se despeja el error estándar: {b[1]}/{par(t[1])} = <b>{fmt(se1, 3)}</b>.",
+                          f"Se despeja el coeficiente: {se[2]}·{par(t[2])} = <b>{fmt(b2, 3)}</b>. Tiene el mismo signo que su t.",
+                          f"Se compara |t| con {fmt(crit, 3)}: |{t[1]}| {'&gt;' if abs(t[1]) > crit else '&lt;'} {fmt(crit, 3)} y |{t[2]}| {'&gt;' if abs(t[2]) > crit else '&lt;'} {fmt(crit, 3)}. Resultado: <b>{cual}</b>."])
+
+
+UC_CTX = [(">", "un repelente alarga la protección (minutos por gramo)", 0), ("<", "la altitud reduce la temperatura (°C por cada 100 m)", 0),
+          (">", "cada litro de riego aporta más de 2 kilos de paltas", 2), ("<", "cada hora de ensayo reduce los errores en más de 1.5", -1.5),
+          (">", "cada mes de rehabilitación suma más de 4 puntos de movilidad", 4), ("<", "cada día de lluvia resta más de 10 visitantes al parque", -10),
+          (">", "el sueño mejora el puntaje de memoria (puntos por hora)", 0)]
+
+
+def gen_unacola(k):
+    d, txt, a0 = UC_CTX[k % len(UC_CTX)]
+    alfa = rnd9.choice([0.01, 0.05, 0.05, 0.10])
+    gl = rnd9.choice([22, 30, 45, 60, 90, 120])
+    c1, c2 = tcrit(alfa, gl, 1), tcrit(alfa, gl, 2)
+    caso = k % 4   # 0: rechaza claro; 1: rechaza con una cola y no con dos; 2: no rechaza; 3: apunta hacia el lado contrario
+    while True:
+        se = round(rnd9.uniform(0.12, 0.9) * (1 if abs(a0) < 5 else 2.5), 3)
+        tt = {0: c2 + rnd9.uniform(0.3, 2), 1: (c1 + c2) / 2, 2: rnd9.uniform(0.3, c1 - 0.25), 3: -rnd9.uniform(1.2, 3.5)}[caso] * (1 if d == ">" else -1)
+        b = round(a0 + tt * se, 3)
+        t = (b - a0) / se
+        s = t if d == ">" else -t
+        if min(abs(s - c1), abs(abs(t) - c2)) >= 0.08:
+            break
+    r1, r2 = s > c1, abs(t) > c2
+    zona = f"t > {fmt(c1, 3)}" if d == ">" else f"t < −{fmt(c1, 3)}"
+    otra = f"t < −{fmt(c1, 3)}" if d == ">" else f"t > {fmt(c1, 3)}"
+    fin = ("Con una cola se rechaza y con dos no: la alternativa se elige <em>antes</em> de mirar los datos." if r1 and not r2 else
+           "El estimador apunta al lado contrario de H₁: con una cola nunca se rechaza, aunque |t| sea grande." if s < 0 else
+           "Ambos tests llevan a la misma decisión.")
+    neg = par(a0)
+    return dict(id=f"UC{k + 1}", tipo="unacola", dir=d, txt=txt, a0=a0, b=b, se=se, gl=gl, alfa=alfa, c1=r4(c1), c2=r4(c2),
+                preguntas=[sel("h1", "Hipótesis alternativa", f"β {d} {a0}", [f"β > {a0}", f"β < {a0}", f"β ≠ {a0}"], 2), num("t", "Estadístico t", t, 3, 3),
+                           sel("zona", "Zona de rechazo", zona, [zona, otra][:: 1 if k % 3 else -1] + [f"|t| > {fmt(c1, 3)}"], 2),
+                           sel("dec", "¿Se rechaza H₀ con una cola?", si(r1), ["sí", "no"], 2), sel("dec2", "¿Y con un test de dos colas?", si(r2), ["sí", "no"], 2)],
+                solucion=[f"Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β {'&gt;' if d == '>' else '&lt;'} {a0}</b>, contra H₀: β = {a0} (Clase 7, lámina 18).",
+                          f"t = (β̂ − a)/se = ({b} − {neg})/{se} = <b>{fmt(t, 3)}</b>.",
+                          f"Toda la probabilidad α = {pct(alfa)} va en la cola {'derecha' if d == '>' else 'izquierda'}: se rechaza si <b>{zona.replace('<', '&lt;').replace('>', '&gt;')}</b>.",
+                          f"Una cola: <b>{si(r1)}</b> se rechaza. Dos colas (crítico {fmt(c2, 3)}): <b>{si(r2)}</b> se rechaza.", fin])
+
+
+# Regresores en la misma unidad, para que H₀: β_i = c·β_j tenga sentido
+VC_CTX = [("puntaje en un test de inglés", "horas semanales", ["h_solo", "h_grupo", "h_tutor"]), ("altura de una planta (cm)", "gramos", ["abono_A", "abono_B", "abono_C"]),
+          ("firmas reunidas en una campaña", "horas", ["h_calle", "h_puerta", "h_redes"]), ("kilos de paltas por árbol", "decenas de litros", ["riego_am", "riego_pm", "lluvia"]),
+          ("resistencia de un corredor (min)", "kilómetros", ["km_llano", "km_cerro", "km_pista"]), ("masa muscular ganada (g)", "gramos diarios", ["prot_animal", "prot_vegetal", "prot_polvo"])]
+
+
+def gen_vcovr(k):
+    """Combinación de parámetros leyendo coef(m) y vcov(m)."""
+    y, uni, vs = VC_CTX[k % len(VC_CTX)]
+    noms = ["(Intercept)"] + vs
+    gl = rnd9.choice([36, 46, 56, 76, 96, 146])
+    crit = tcrit(0.05, gl)
+    i, j = [(1, 2), (2, 3), (1, 3), (3, 2)][(k + k // 6) % 4]
+    c = 2 if k % 4 == 3 else 1
+    while True:
+        s = [rnd9.uniform(1.5, 3)] + [rnd9.uniform(0.15, 0.7) for _ in range(3)]
+        L = [[rnd9.uniform(-0.6, 0.6) if m < a else 1.0 if m == a else 0.0 for m in range(4)] for a in range(4)]   # V = LLᵀ: definida positiva
+        V = [[sum(L[a][m] * L[d][m] for m in range(4)) for d in range(4)] for a in range(4)]
+        V = [[round(V[a][d] / math.sqrt(V[a][a] * V[d][d]) * s[a] * s[d], 4) for d in range(4)] for a in range(4)]
+        var = V[i][i] + c * c * V[j][j] - 2 * c * V[i][j]
+        if var <= 0.02 or abs(V[i][j]) < 0.01:
+            continue
+        b = [round(rnd9.uniform(8, 40), 2)] + [round(rnd9.uniform(0.4, 5), 2) for _ in range(3)]
+        th, se = b[i] - c * b[j], math.sqrt(var)
+        t = th / se
+        if 0.3 <= abs(t) <= 4.5 and abs(abs(t) - crit) >= 0.25 and (abs(t) > crit) == (k % 2 == 0):
+            break
+    ni, nj, cc = noms[i], noms[j], "" if c == 1 else "2·"
+    return dict(id=f"VC{k + 1}", tipo="vcovr", y=y, uni=uni, noms=noms, b=b, V=V, gl=gl, crit=r4(crit), i=i, j=j, c=c,
+                preguntas=[num("cov", f"Cov estimada entre los coeficientes de {ni} y {nj}", V[i][j], 4, 2), num("th", "θ̂ (la combinación que se testea)", th, 2, 2),
+                           num("var", "Var(θ̂)", var, 4, 4), num("t", "Estadístico t", t, 2, 3), sel("dec", "¿Se rechaza H₀ al 5%?", si(abs(t) > crit), ["sí", "no"], 2)],
+                solucion=[f"La covarianza está en la fila {ni} y la columna {nj}: <b>{V[i][j]}</b>. En la diagonal están las varianzas: {V[i][i]} y {V[j][j]}.",
+                          f"H₀ equivale a θ = β({ni}) − {cc}β({nj}) = 0, con θ̂ = {b[i]} − {cc}{b[j]} = <b>{fmt(th, 2)}</b>.",
+                          f"Var(θ̂) = {V[i][i]} + {'' if c == 1 else '2²·'}{V[j][j]} − {2 * c}·{par(V[i][j])} = <b>{fmt(var, 4)}</b> (Clase 8, láminas {'2 y 3' if c == 1 else '6 y 7'}).",
+                          f"t = {fmt(th, 2)}/√{fmt(var, 4)} = {fmt(th, 2)}/{fmt(se, 4)} = <b>{fmt(t, 2)}</b>.",
+                          f"|t| {'&gt;' if abs(t) > crit else '&lt;'} {fmt(crit, 3)}: <b>{'se rechaza' if abs(t) > crit else 'no se rechaza'}</b> H₀."])
+
+
+AN_CTX = ["la producción de miel de una colmena", "el tiempo de viaje en bicicleta", "el puntaje de una prueba de equilibrio", "el consumo de agua de un hogar",
+          "la altura de una planta", "las horas de sueño"]
+
+
+def gen_anova(k):
+    """anova(m_r, m_ur) con las celdas de la comparación borradas."""
+    while True:
+        n, kk = rnd9.choice([45, 60, 90, 120, 200]), rnd9.randint(3, 6)
+        j = rnd9.randint(1 if k % 5 == 4 else 2, kk - 1)
+        gl = n - kk - 1
+        ssru = round(rnd9.uniform(80, 900), 1)
+        ssrr = round(ssru * (1 + rnd9.uniform(0.01, 0.2)), 1)
+        F = (ssrr - ssru) / ssru * gl / j
+        crit = fcrit(0.05, j, gl)
+        if abs(F - crit) >= 0.35 and F < 15:
+            break
+    return dict(id=f"AN{k + 1}", tipo="anova", y=AN_CTX[k % len(AN_CTX)], n=n, dfr=gl + j, dfu=gl, rssr=ssrr, rssu=ssru, crit=r4(crit), jcrit=j,
+                preguntas=[num("kk", "Variables explicativas (k) del modelo 2", kk, 0, 2, exacto=True), num("j", "Df: número de restricciones", j, 0, 2, exacto=True),
+                           num("ss", "Sum of Sq", ssrr - ssru, 1, 2), num("F", "F", F, 2, 4), sel("dec", "¿Se rechaza H₀ al 5%?", si(F > crit), ["sí", "no"], 2)],
+                solucion=[f"Res.Df es n − k − 1: en el modelo 2, {gl} = {n} − k − 1, así que k = <b>{kk}</b>.",
+                          f"Las restricciones son la diferencia entre los grados de libertad: {gl + j} − {gl} = <b>{j}</b>.",
+                          f"Sum of Sq es SSR_r − SSR_ur: {ssrr} − {ssru} = <b>{fmt(ssrr - ssru, 1)}</b>. Es lo que empeora el ajuste al imponer H₀.",
+                          f"F = ({fmt(ssrr - ssru, 1)}/{j})/({ssru}/{gl}) = <b>{fmt(F, 3)}</b> (Clase 9, lámina 9).",
+                          f"F {'&gt;' if F > crit else '&lt;'} {fmt(crit, 3)}: <b>{'se rechaza' if F > crit else 'no se rechaza'}</b> que las variables excluidas tengan todas coeficiente cero."])
+
+
+# (y, unidad, [(variable, texto, media, desviación, β)], intercepto, sigma)
+DS_CTX = [
+    ("batería", "horas de duración de la batería", [("brillo", "brillo de pantalla (%)", 50, 20, -0.07), ("meses", "meses de uso", 18, 10, -0.11), ("apps", "apps abiertas", 8, 4, -0.15)], 18, 1.9),
+    ("memoria", "puntaje de un test de memoria", [("sueño", "horas de sueño", 7, 1.2, 3.1), ("café", "tazas de café", 2, 1.3, 0.5), ("ejercicio", "minutos de ejercicio", 35, 20, 0.09)], 40, 7.5),
+    ("entrega", "minutos de entrega", [("distancia", "kilómetros", 6, 3, 3.4), ("pisos", "pisos a subir", 5, 3, 0.8), ("paquetes", "paquetes por viaje", 4, 2, 1.1)], 9, 8),
+    ("leche", "litros de leche al día", [("pastoreo", "horas de pastoreo", 7, 2, 0.6), ("concentrado", "kilos de concentrado", 5, 2, 1.2), ("calor", "días de calor en el mes", 6, 4, -0.18)], 12, 3.2),
+    ("presión", "presión arterial (mmHg)", [("sal", "gramos de sal al día", 9, 3, 1.1), ("caminata", "minutos de caminata", 25, 15, -0.12), ("edad", "años", 48, 12, 0.35)], 95, 9),
+    ("paltas", "kilos de paltas por árbol", [("riego", "litros de riego al día", 60, 15, 0.45), ("abono", "kilos de abono", 4, 2, 1.8), ("viento", "días de viento fuerte", 7, 3, -0.6)], 20, 11),
+    ("maratón", "minutos en la maratón", [("km", "kilómetros por semana", 55, 18, -0.8), ("edad", "años", 38, 9, 0.5), ("calor", "°C en la carrera", 16, 5, 1.4)], 250, 19),
+    ("visitas", "visitantes diarios de un parque", [("temperatura", "°C", 18, 6, 9), ("lluvia", "mm de lluvia", 4, 4, -14), ("distancia", "km a la ciudad", 25, 10, -4)], 420, 95),
+    ("miel", "kilos de miel por colmena", [("flores", "hectáreas con flores", 6, 2.5, 2.2), ("heladas", "noches de helada", 5, 3, -0.7), ("edad", "meses de la reina", 14, 6, -0.15)], 22, 5.5),
+    ("puntaje", "puntaje en una prueba de equilibrio", [("yoga", "horas de yoga por semana", 2.5, 1.5, 2.6), ("edad", "años", 45, 13, -0.3), ("calzado", "altura del taco (cm)", 2, 1.2, -1.3)], 70, 8),
+]
+
+
+def gen_caso_salida(k):
+    """Una salida completa de R (datos simulados) con celdas borradas."""
+    import numpy as np
+    nom, desc, xs, b0, sig = DS_CTX[k]
+    g = np.random.default_rng(700 + k)
+    while True:
+        n = int(g.choice([44, 64, 84, 124]))
+        X = np.column_stack([np.ones(n)] + [g.normal(m, s, n) for _, _, m, s, _ in xs])
+        y = X @ np.array([b0] + [x[4] for x in xs]) + g.normal(0, sig, n)
+        XtXi = np.linalg.inv(X.T @ X)
+        bh = XtXi @ X.T @ y
+        res = y - X @ bh
+        gl = n - 4
+        s2 = float(res @ res) / gl
+        se = [round(float(v), 4) for v in np.sqrt(np.diag(XtXi) * s2)]
+        b = [round(float(v), 4) for v in bh]
+        t = [round(b[i] / se[i], 3) for i in range(4)]
+        r2 = round(1 - float(res @ res) / float(((y - y.mean()) ** 2).sum()), 4)
+        s = round(math.sqrt(s2), 3)
+        crit, fcr = tcrit(0.05, gl), fcrit(0.05, 3, gl)
+        F = r2 / (1 - r2) * gl / 3
+        if min(abs(abs(t[3]) - crit), abs(abs(t[1]) - crit)) >= 0.25 and abs(F - fcr) > 0.5 and abs(t[2]) > 0.3:
+            break
+    lo, hi = b[3] - crit * se[3], b[3] + crit * se[3]
+    v1, v2, v3 = (x[0] for x in xs)
+    d1, d3 = [(10, 4), (1, 20), (2, 3), (2, 5), (3, 10), (10, 2), (10, 5), (5, 10), (2, 6), (2, 1)][k]
+    ef = b[1] * d1 + b[3] * d3
+    sig3 = abs(t[3]) > crit
+    return dict(id=f"DS{k + 1}", tipo="caso_salida", y=nom, desc=desc, vs=[[x[0], x[1]] for x in xs], gl=gl, s=s, r2=r2, crit=r4(crit), fcr=r4(fcr),
+                filas=[["(Intercept)", b[0], se[0], t[0]], [v1, b[1], se[1], None], [v2, b[2], None, t[2]], [v3, b[3], se[3], None]], d1=d1, d3=d3,
+                preguntas=[num("n", "a) Número de observaciones", n, 0, 2, exacto=True), num("t1", f"b) t value de {v1}", b[1] / se[1], 3, 2),
+                           num("se2", f"c) Std. Error de {v2}", b[2] / t[2], 4, 2), num("lo", f"d) Límite inferior del IC 95% de {v3}", lo, 4, 2),
+                           num("hi", "e) Límite superior", hi, 4, 2), sel("sig", f"f) ¿{v3} es significativa al 5%?", si(sig3), ["sí", "no"], 2),
+                           num("F", "g) F de significancia global", F, 2, 3), num("ef", f"h) Cambio estimado en y si {v1} sube {d1} y {v3} sube {d3}", ef, 3, 3)],
+                solucion=[f"a) gl = n − k − 1 con k = 3: n = {gl} + 4 = <b>{n}</b>.",
+                          f"b) t = {b[1]}/{se[1]} = <b>{fmt(b[1] / se[1], 3)}</b>. c) se = {b[2]}/{par(t[2])} = <b>{fmt(b[2] / t[2], 4)}</b>.",
+                          f"d–e) {b[3]} ± {fmt(crit, 3)}·{se[3]} = <b>({fmt(lo, 4)}; {fmt(hi, 4)})</b> (Clase 7, lámina 12).",
+                          f"f) El intervalo {'no contiene' if sig3 else 'contiene'} el 0: <b>{si(sig3)}</b> es significativa.",
+                          f"g) F = [R²/(1 − R²)]·[(n − k − 1)/k] = [{r2}/{fmt(1 - r2, 4)}]·({gl}/3) = <b>{fmt(F, 2)}</b>, {'mayor' if F > fcr else 'menor'} que {fmt(fcr, 3)}: el modelo {'es' if F > fcr else 'no es'} globalmente significativo (Clase 9, lámina 20).",
+                          f"h) Con {v2} constante: {b[1]}·{d1} + {par(b[3])}·{d3} = <b>{fmt(ef, 3)}</b>. Los cambios se suman porque el modelo es lineal en ambas variables."])
+
+
 def main():
     banco = dict(
         logs=[gen_logs(k) for k in range(18)],
@@ -496,6 +739,8 @@ def main():
         caso_comb=[gen_caso_comb(k) for k in range(14)],
         caso_f=[gen_caso_f(k) for k in range(14)],
     )
+    banco.update(lectura=[gen_lectura(k) for k in range(16)], salida=[gen_salida(k) for k in range(16)], unacola=[gen_unacola(k) for k in range(14)],
+                 vcovr=[gen_vcovr(k) for k in range(12)], anova=[gen_anova(k) for k in range(12)], caso_salida=[gen_caso_salida(k) for k in range(len(DS_CTX))])
     js = ("/* ARCHIVO GENERADO por tools/practica_banco2.py (verificado con tools/practica_verificar2.R). No editar a mano. */\n"
           "window.PRACTICA_BANCO2 = " + json.dumps(banco, ensure_ascii=False) + ";\n")
     (REPO / "docs" / "javascripts" / "practica-banco2.js").write_text(js, encoding="utf-8")

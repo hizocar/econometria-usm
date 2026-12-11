@@ -19,6 +19,8 @@
     ["fglobal", "🌐 Significancia global"],
     ["caso_interp", "🧩 Desarrollo: interpretar un modelo completo"], ["caso_comb", "🧩 Desarrollo: ¿mismo efecto?"],
     ["caso_f", "🧩 Desarrollo: restricciones de exclusión"],
+    ["lectura", "🧭 Leer un coeficiente"], ["salida", "🖥️ Completar una salida de R"], ["unacola", "↗️ Tests de una cola"],
+    ["vcovr", "🖥️ Combinaciones desde vcov()"], ["anova", "🖥️ Leer anova()"], ["caso_salida", "🧩 Desarrollo: una salida completa de R"],
   ];
 
   window.PRACTICA_COMENTES2 = [

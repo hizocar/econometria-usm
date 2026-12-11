@@ -108,4 +108,16 @@ for (e in b$comparar) {
   revisar(e$id, "RaA", a$RaA, ra(e$SSRA, e$kA)); revisar(e$id, "RaB", a$RaB, ra(e$SSRB, e$kB))
   revisar(e$id, "mejor", a$mejor, if (ra(e$SSRA, e$kA) > ra(e$SSRB, e$kB)) "A" else "B")
 }
+# Supuestos y propiedades (Clase 5)
+for (e in b$vcovmat) { a <- ans(e); A <- matrix(unlist(e$A), 3, byrow = TRUE); gl <- e$n - 3
+  revisar(e$id, "simetrica_dp", as.numeric(isSymmetric(A) && all(eigen(A)$values > 0)), 1, 0)
+  V <- e$SSR / gl * A
+  revisar(e$id, "gl", a$gl, gl, 0); revisar(e$id, "s2", a$s2, e$SSR / gl); revisar(e$id, "v1", a$v1, V[2, 2], 1e-6)
+  revisar(e$id, "se2", a$se2, sqrt(diag(V))[3], 1e-6); revisar(e$id, "cov", a$cov, V[2, 3], 1e-6)
+}
+for (e in b$precision) { a <- ans(e); va <- e$s2a / e$sa; vb <- e$s2b / e$sb
+  revisar(e$id, "va", a$va, va, 1e-6); revisar(e$id, "vb", a$vb, vb, 1e-6); revisar(e$id, "sea", a$sea, sqrt(va), 1e-6); revisar(e$id, "seb", a$seb, sqrt(vb), 1e-6)
+  revisar(e$id, "mejor", a$mejor, if (va < vb) "A" else "B")
+  revisar(e$id, "req", (if (va < vb) e$s2b else e$s2a) / a$req, min(va, vb), 1e-5)
+}
 cat(if (errores == 0) "✓ Banco verificado: todas las respuestas coinciden con R.\n" else paste("✗", errores, "diferencias\n"))

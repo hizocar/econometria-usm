@@ -222,6 +222,7 @@
 @media (max-width: 760px) {
   .pr-app .pr-strip { grid-template-columns: auto 1fr; gap: 0.5rem 1rem; }
   .pr-strip-dato { text-align: left; }
+  .pr-app .pr-nivel, .pr-app .pr-sig { white-space: normal; line-height: 1.25; }
   .pr-pre-barra { grid-template-columns: auto 1fr; top: 2.6rem; }
   .pr-pre-nav { grid-column: 1 / -1; order: 3; }
   .pr-app .pr-entregar { justify-self: end; }

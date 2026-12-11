@@ -13564,5 +13564,2477 @@
     "El R² ajustado prefiere <b>A</b>: las 3 variables extra de B no mejoran el ajuste lo suficiente para compensar la penalización."
    ]
   }
+ ],
+ "vcovmat": [
+  {
+   "id": "VM1",
+   "tipo": "vcovmat",
+   "y": "consumo eléctrico del hogar (kWh)",
+   "x1": "personas",
+   "x2": "electrodomésticos",
+   "n": 63,
+   "SSR": 1200,
+   "A": [
+    [
+     0.4353,
+     -0.1154,
+     -0.0455
+    ],
+    [
+     -0.1154,
+     0.0339,
+     0.0091
+    ],
+    [
+     -0.0455,
+     0.0091,
+     0.0104
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 60,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 20.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.678,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 0.45607017,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": 0.182,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 63 − 3 = <b>60</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 1200/60 = <b>20</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 20·0.0339 = <b>0.678</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 20·0.0104 = 0.208 y se(β̂₂) = √0.208 = <b>0.4561</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 20·0.0091 = <b>0.182</b>."
+   ]
+  },
+  {
+   "id": "VM2",
+   "tipo": "vcovmat",
+   "y": "tiempo de maratón (min)",
+   "x1": "km por semana",
+   "x2": "edad",
+   "n": 103,
+   "SSR": 1600,
+   "A": [
+    [
+     0.1338,
+     -0.0687,
+     -0.0031
+    ],
+    [
+     -0.0687,
+     0.0492,
+     -0.0054
+    ],
+    [
+     -0.0031,
+     -0.0054,
+     0.0046
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 100,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 16.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.7872,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 0.2712932,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": -0.0864,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 103 − 3 = <b>100</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 1600/100 = <b>16</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 16·0.0492 = <b>0.7872</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 16·0.0046 = 0.0736 y se(β̂₂) = √0.0736 = <b>0.2713</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 16·(-0.0054) = <b>-0.0864</b>."
+   ]
+  },
+  {
+   "id": "VM3",
+   "tipo": "vcovmat",
+   "y": "peso de un salmón (g)",
+   "x1": "alimento diario",
+   "x2": "temperatura del agua",
+   "n": 103,
+   "SSR": 2000,
+   "A": [
+    [
+     0.2502,
+     -0.0438,
+     -0.0705
+    ],
+    [
+     -0.0438,
+     0.0192,
+     0.0009
+    ],
+    [
+     -0.0705,
+     0.0009,
+     0.0334
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 100,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 20.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.384,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 0.81731267,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": 0.018,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 103 − 3 = <b>100</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 2000/100 = <b>20</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 20·0.0192 = <b>0.384</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 20·0.0334 = 0.668 y se(β̂₂) = √0.668 = <b>0.8173</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 20·0.0009 = <b>0.018</b>."
+   ]
+  },
+  {
+   "id": "VM4",
+   "tipo": "vcovmat",
+   "y": "duración de la batería (h)",
+   "x1": "brillo de pantalla",
+   "x2": "antigüedad",
+   "n": 53,
+   "SSR": 1250,
+   "A": [
+    [
+     0.3751,
+     -0.0267,
+     -0.1178
+    ],
+    [
+     -0.0267,
+     0.0134,
+     0.0011
+    ],
+    [
+     -0.1178,
+     0.0011,
+     0.0442
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 50,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 25.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.335,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 1.0511898,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": 0.0275,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 53 − 3 = <b>50</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 1250/50 = <b>25</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 25·0.0134 = <b>0.335</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 25·0.0442 = 1.105 y se(β̂₂) = √1.105 = <b>1.0512</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 25·0.0011 = <b>0.0275</b>."
+   ]
+  },
+  {
+   "id": "VM5",
+   "tipo": "vcovmat",
+   "y": "litros de leche por vaca",
+   "x1": "horas de pastoreo",
+   "x2": "kilos de concentrado",
+   "n": 63,
+   "SSR": 2700,
+   "A": [
+    [
+     0.0453,
+     -0.0088,
+     -0.018
+    ],
+    [
+     -0.0088,
+     0.0092,
+     -0.0023
+    ],
+    [
+     -0.018,
+     -0.0023,
+     0.0199
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 60,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 45.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.414,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 0.94630862,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": -0.1035,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 63 − 3 = <b>60</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 2700/60 = <b>45</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 45·0.0092 = <b>0.414</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 45·0.0199 = 0.8955 y se(β̂₂) = √0.8955 = <b>0.9463</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 45·(-0.0023) = <b>-0.1035</b>."
+   ]
+  },
+  {
+   "id": "VM6",
+   "tipo": "vcovmat",
+   "y": "tiempo de entrega (min)",
+   "x1": "distancia",
+   "x2": "pisos",
+   "n": 23,
+   "SSR": 500,
+   "A": [
+    [
+     0.4914,
+     -0.0871,
+     -0.1195
+    ],
+    [
+     -0.0871,
+     0.0355,
+     0.0161
+    ],
+    [
+     -0.1195,
+     0.0161,
+     0.0346
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 20,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 25.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.8875,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 0.93005376,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": 0.4025,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 23 − 3 = <b>20</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 500/20 = <b>25</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 25·0.0355 = <b>0.8875</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 25·0.0346 = 0.865 y se(β̂₂) = √0.865 = <b>0.9301</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 25·0.0161 = <b>0.4025</b>."
+   ]
+  },
+  {
+   "id": "VM7",
+   "tipo": "vcovmat",
+   "y": "consumo eléctrico del hogar (kWh)",
+   "x1": "personas",
+   "x2": "electrodomésticos",
+   "n": 83,
+   "SSR": 320,
+   "A": [
+    [
+     0.5491,
+     -0.14,
+     -0.1067
+    ],
+    [
+     -0.14,
+     0.0422,
+     0.0206
+    ],
+    [
+     -0.1067,
+     0.0206,
+     0.0303
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 80,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 4.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.1688,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 0.3481379,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": 0.0824,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 83 − 3 = <b>80</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 320/80 = <b>4</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 4·0.0422 = <b>0.1688</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 4·0.0303 = 0.1212 y se(β̂₂) = √0.1212 = <b>0.3481</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 4·0.0206 = <b>0.0824</b>."
+   ]
+  },
+  {
+   "id": "VM8",
+   "tipo": "vcovmat",
+   "y": "tiempo de maratón (min)",
+   "x1": "km por semana",
+   "x2": "edad",
+   "n": 83,
+   "SSR": 960,
+   "A": [
+    [
+     0.0699,
+     -0.0156,
+     -0.0269
+    ],
+    [
+     -0.0156,
+     0.0121,
+     0.0011
+    ],
+    [
+     -0.0269,
+     0.0011,
+     0.0173
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 80,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 12.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.1452,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 0.45563143,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": 0.0132,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 83 − 3 = <b>80</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 960/80 = <b>12</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 12·0.0121 = <b>0.1452</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 12·0.0173 = 0.2076 y se(β̂₂) = √0.2076 = <b>0.4556</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 12·0.0011 = <b>0.0132</b>."
+   ]
+  },
+  {
+   "id": "VM9",
+   "tipo": "vcovmat",
+   "y": "peso de un salmón (g)",
+   "x1": "alimento diario",
+   "x2": "temperatura del agua",
+   "n": 43,
+   "SSR": 1200,
+   "A": [
+    [
+     0.2201,
+     -0.0419,
+     -0.0413
+    ],
+    [
+     -0.0419,
+     0.0237,
+     -0.0132
+    ],
+    [
+     -0.0413,
+     -0.0132,
+     0.0415
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 40,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 30.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.711,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 1.11579568,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": -0.396,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 43 − 3 = <b>40</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 1200/40 = <b>30</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 30·0.0237 = <b>0.711</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 30·0.0415 = 1.245 y se(β̂₂) = √1.245 = <b>1.1158</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 30·(-0.0132) = <b>-0.396</b>."
+   ]
+  },
+  {
+   "id": "VM10",
+   "tipo": "vcovmat",
+   "y": "duración de la batería (h)",
+   "x1": "brillo de pantalla",
+   "x2": "antigüedad",
+   "n": 43,
+   "SSR": 160,
+   "A": [
+    [
+     0.2688,
+     -0.0929,
+     0.0124
+    ],
+    [
+     -0.0929,
+     0.0357,
+     -0.006
+    ],
+    [
+     0.0124,
+     -0.006,
+     0.0037
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 40,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 4.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.1428,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 0.12165525,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": -0.024,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 43 − 3 = <b>40</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 160/40 = <b>4</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 4·0.0357 = <b>0.1428</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 4·0.0037 = 0.0148 y se(β̂₂) = √0.0148 = <b>0.1217</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 4·(-0.006) = <b>-0.024</b>."
+   ]
+  },
+  {
+   "id": "VM11",
+   "tipo": "vcovmat",
+   "y": "litros de leche por vaca",
+   "x1": "horas de pastoreo",
+   "x2": "kilos de concentrado",
+   "n": 53,
+   "SSR": 2250,
+   "A": [
+    [
+     0.4095,
+     -0.0883,
+     -0.0909
+    ],
+    [
+     -0.0883,
+     0.0245,
+     0.0122
+    ],
+    [
+     -0.0909,
+     0.0122,
+     0.0365
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 50,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 45.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 1.1025,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 1.28160056,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": 0.549,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 53 − 3 = <b>50</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 2250/50 = <b>45</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 45·0.0245 = <b>1.1025</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 45·0.0365 = 1.6425 y se(β̂₂) = √1.6425 = <b>1.2816</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 45·0.0122 = <b>0.549</b>."
+   ]
+  },
+  {
+   "id": "VM12",
+   "tipo": "vcovmat",
+   "y": "tiempo de entrega (min)",
+   "x1": "distancia",
+   "x2": "pisos",
+   "n": 83,
+   "SSR": 2880,
+   "A": [
+    [
+     0.112,
+     -0.005,
+     -0.038
+    ],
+    [
+     -0.005,
+     0.0124,
+     -0.0077
+    ],
+    [
+     -0.038,
+     -0.0077,
+     0.022
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 80,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 36.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.4464,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 0.88994382,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": -0.2772,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 83 − 3 = <b>80</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 2880/80 = <b>36</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 36·0.0124 = <b>0.4464</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 36·0.022 = 0.792 y se(β̂₂) = √0.792 = <b>0.8899</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 36·(-0.0077) = <b>-0.2772</b>."
+   ]
+  },
+  {
+   "id": "VM13",
+   "tipo": "vcovmat",
+   "y": "consumo eléctrico del hogar (kWh)",
+   "x1": "personas",
+   "x2": "electrodomésticos",
+   "n": 103,
+   "SSR": 2500,
+   "A": [
+    [
+     0.1761,
+     0.0139,
+     -0.0605
+    ],
+    [
+     0.0139,
+     0.0169,
+     -0.0104
+    ],
+    [
+     -0.0605,
+     -0.0104,
+     0.0238
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 100,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 25.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.4225,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 0.77136243,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": -0.26,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 103 − 3 = <b>100</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 2500/100 = <b>25</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 25·0.0169 = <b>0.4225</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 25·0.0238 = 0.595 y se(β̂₂) = √0.595 = <b>0.7714</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 25·(-0.0104) = <b>-0.26</b>."
+   ]
+  },
+  {
+   "id": "VM14",
+   "tipo": "vcovmat",
+   "y": "tiempo de maratón (min)",
+   "x1": "km por semana",
+   "x2": "edad",
+   "n": 83,
+   "SSR": 1280,
+   "A": [
+    [
+     0.1018,
+     -0.0151,
+     -0.0347
+    ],
+    [
+     -0.0151,
+     0.0114,
+     -0.0022
+    ],
+    [
+     -0.0347,
+     -0.0022,
+     0.0207
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad",
+     "ans": 80,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "s2",
+     "lab": "σ̂²",
+     "ans": 16.0,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "v1",
+     "lab": "Var estimada de β̂₁",
+     "ans": 0.1824,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "se2",
+     "lab": "Error estándar de β̂₂",
+     "ans": 0.57549978,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "cov",
+     "lab": "Cov estimada de β̂₁ y β̂₂",
+     "ans": -0.0352,
+     "dec": 4,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay k = 2 variables más el intercepto: gl = n − k − 1 = 83 − 3 = <b>80</b> (Clase 5, lámina 15).",
+    "σ̂² = SSR/(n − k − 1) = 1280/80 = <b>16</b>.",
+    "La matriz de varianzas y covarianzas es σ̂²(XᵀX)⁻¹. β̂₁ está en el elemento (2, 2): 16·0.0114 = <b>0.1824</b> (lámina 16).",
+    "β̂₂ está en el (3, 3): Var = 16·0.0207 = 0.3312 y se(β̂₂) = √0.3312 = <b>0.5755</b>.",
+    "La covarianza está fuera de la diagonal, en el elemento (2, 3): 16·(-0.0022) = <b>-0.0352</b>."
+   ]
+  }
+ ],
+ "precision": [
+  {
+   "id": "PR1",
+   "tipo": "precision",
+   "x": "horas de práctica",
+   "y": "errores en un dictado",
+   "s2a": 16,
+   "s2b": 50,
+   "sa": 250,
+   "sb": 100,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.064,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.5,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.25298221,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.70710678,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "A",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría B para igualar al otro",
+     "ans": 781.25,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 16/250 = <b>0.064</b>.",
+    "En B: 50/100 = <b>0.5</b>.",
+    "Los errores estándar son las raíces: <b>0.253</b> en A y <b>0.7071</b> en B.",
+    "Es más preciso el estudio <b>A</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para B se necesita 50/S = 0.064, es decir S = 50/0.064 = <b>781.2</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR2",
+   "tipo": "precision",
+   "x": "gramos de sal al día",
+   "y": "presión arterial",
+   "s2a": 4,
+   "s2b": 16,
+   "sa": 80,
+   "sb": 200,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.05,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.08,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.2236068,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.28284271,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "A",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría B para igualar al otro",
+     "ans": 320.0,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 4/80 = <b>0.05</b>.",
+    "En B: 16/200 = <b>0.08</b>.",
+    "Los errores estándar son las raíces: <b>0.2236</b> en A y <b>0.2828</b> en B.",
+    "Es más preciso el estudio <b>A</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para B se necesita 16/S = 0.05, es decir S = 16/0.05 = <b>320</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR3",
+   "tipo": "precision",
+   "x": "grados de temperatura",
+   "y": "kilos de algas",
+   "s2a": 9,
+   "s2b": 36,
+   "sa": 250,
+   "sb": 160,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.036,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.225,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.18973666,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.47434165,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "A",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría B para igualar al otro",
+     "ans": 1000.0,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 9/250 = <b>0.036</b>.",
+    "En B: 36/160 = <b>0.225</b>.",
+    "Los errores estándar son las raíces: <b>0.1897</b> en A y <b>0.4743</b> en B.",
+    "Es más preciso el estudio <b>A</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para B se necesita 36/S = 0.036, es decir S = 36/0.036 = <b>1000</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR4",
+   "tipo": "precision",
+   "x": "litros de riego",
+   "y": "kilos de paltas por árbol",
+   "s2a": 4,
+   "s2b": 50,
+   "sa": 160,
+   "sb": 250,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.025,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.2,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.15811388,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.4472136,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "A",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría B para igualar al otro",
+     "ans": 2000.0,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 4/160 = <b>0.025</b>.",
+    "En B: 50/250 = <b>0.2</b>.",
+    "Los errores estándar son las raíces: <b>0.1581</b> en A y <b>0.4472</b> en B.",
+    "Es más preciso el estudio <b>A</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para B se necesita 50/S = 0.025, es decir S = 50/0.025 = <b>2000</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR5",
+   "tipo": "precision",
+   "x": "minutos de caminata",
+   "y": "pulso en reposo",
+   "s2a": 9,
+   "s2b": 16,
+   "sa": 200,
+   "sb": 100,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.045,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.16,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.21213203,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.4,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "A",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría B para igualar al otro",
+     "ans": 355.55556,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 9/200 = <b>0.045</b>.",
+    "En B: 16/100 = <b>0.16</b>.",
+    "Los errores estándar son las raíces: <b>0.2121</b> en A y <b>0.4</b> en B.",
+    "Es más preciso el estudio <b>A</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para B se necesita 16/S = 0.045, es decir S = 16/0.045 = <b>355.6</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR6",
+   "tipo": "precision",
+   "x": "kilómetros recorridos",
+   "y": "desgaste del neumático",
+   "s2a": 50,
+   "s2b": 4,
+   "sa": 200,
+   "sb": 160,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.25,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.025,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.5,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.15811388,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "B",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría A para igualar al otro",
+     "ans": 2000.0,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 50/200 = <b>0.25</b>.",
+    "En B: 4/160 = <b>0.025</b>.",
+    "Los errores estándar son las raíces: <b>0.5</b> en A y <b>0.1581</b> en B.",
+    "Es más preciso el estudio <b>B</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para A se necesita 50/S = 0.025, es decir S = 50/0.025 = <b>2000</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR7",
+   "tipo": "precision",
+   "x": "horas de luz",
+   "y": "altura de la planta",
+   "s2a": 50,
+   "s2b": 16,
+   "sa": 160,
+   "sb": 200,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.3125,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.08,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.55901699,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.28284271,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "B",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría A para igualar al otro",
+     "ans": 625.0,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 50/160 = <b>0.3125</b>.",
+    "En B: 16/200 = <b>0.08</b>.",
+    "Los errores estándar son las raíces: <b>0.559</b> en A y <b>0.2828</b> en B.",
+    "Es más preciso el estudio <b>B</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para A se necesita 50/S = 0.08, es decir S = 50/0.08 = <b>625</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR8",
+   "tipo": "precision",
+   "x": "horas de práctica",
+   "y": "errores en un dictado",
+   "s2a": 4,
+   "s2b": 25,
+   "sa": 100,
+   "sb": 200,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.04,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.125,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.2,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.35355339,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "A",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría B para igualar al otro",
+     "ans": 625.0,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 4/100 = <b>0.04</b>.",
+    "En B: 25/200 = <b>0.125</b>.",
+    "Los errores estándar son las raíces: <b>0.2</b> en A y <b>0.3536</b> en B.",
+    "Es más preciso el estudio <b>A</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para B se necesita 25/S = 0.04, es decir S = 25/0.04 = <b>625</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR9",
+   "tipo": "precision",
+   "x": "gramos de sal al día",
+   "y": "presión arterial",
+   "s2a": 50,
+   "s2b": 36,
+   "sa": 100,
+   "sb": 160,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.5,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.225,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.70710678,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.47434165,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "B",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría A para igualar al otro",
+     "ans": 222.22222,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 50/100 = <b>0.5</b>.",
+    "En B: 36/160 = <b>0.225</b>.",
+    "Los errores estándar son las raíces: <b>0.7071</b> en A y <b>0.4743</b> en B.",
+    "Es más preciso el estudio <b>B</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para A se necesita 50/S = 0.225, es decir S = 50/0.225 = <b>222.2</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR10",
+   "tipo": "precision",
+   "x": "grados de temperatura",
+   "y": "kilos de algas",
+   "s2a": 9,
+   "s2b": 50,
+   "sa": 100,
+   "sb": 400,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.09,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.125,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.3,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.35355339,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "A",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría B para igualar al otro",
+     "ans": 555.55556,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 9/100 = <b>0.09</b>.",
+    "En B: 50/400 = <b>0.125</b>.",
+    "Los errores estándar son las raíces: <b>0.3</b> en A y <b>0.3536</b> en B.",
+    "Es más preciso el estudio <b>A</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para B se necesita 50/S = 0.09, es decir S = 50/0.09 = <b>555.6</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR11",
+   "tipo": "precision",
+   "x": "litros de riego",
+   "y": "kilos de paltas por árbol",
+   "s2a": 16,
+   "s2b": 4,
+   "sa": 160,
+   "sb": 250,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.1,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.016,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.31622777,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.12649111,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "B",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría A para igualar al otro",
+     "ans": 1000.0,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 16/160 = <b>0.1</b>.",
+    "En B: 4/250 = <b>0.016</b>.",
+    "Los errores estándar son las raíces: <b>0.3162</b> en A y <b>0.1265</b> en B.",
+    "Es más preciso el estudio <b>B</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para A se necesita 16/S = 0.016, es decir S = 16/0.016 = <b>1000</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR12",
+   "tipo": "precision",
+   "x": "minutos de caminata",
+   "y": "pulso en reposo",
+   "s2a": 4,
+   "s2b": 36,
+   "sa": 80,
+   "sb": 400,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.05,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.09,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.2236068,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.3,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "A",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría B para igualar al otro",
+     "ans": 720.0,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 4/80 = <b>0.05</b>.",
+    "En B: 36/400 = <b>0.09</b>.",
+    "Los errores estándar son las raíces: <b>0.2236</b> en A y <b>0.3</b> en B.",
+    "Es más preciso el estudio <b>A</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para B se necesita 36/S = 0.05, es decir S = 36/0.05 = <b>720</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR13",
+   "tipo": "precision",
+   "x": "kilómetros recorridos",
+   "y": "desgaste del neumático",
+   "s2a": 16,
+   "s2b": 50,
+   "sa": 400,
+   "sb": 160,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.04,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.3125,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.2,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.55901699,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "A",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría B para igualar al otro",
+     "ans": 1250.0,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 16/400 = <b>0.04</b>.",
+    "En B: 50/160 = <b>0.3125</b>.",
+    "Los errores estándar son las raíces: <b>0.2</b> en A y <b>0.559</b> en B.",
+    "Es más preciso el estudio <b>A</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para B se necesita 50/S = 0.04, es decir S = 50/0.04 = <b>1250</b>: más variación en x compensa el ruido."
+   ]
+  },
+  {
+   "id": "PR14",
+   "tipo": "precision",
+   "x": "horas de luz",
+   "y": "altura de la planta",
+   "s2a": 25,
+   "s2b": 4,
+   "sa": 250,
+   "sb": 100,
+   "preguntas": [
+    {
+     "k": "va",
+     "lab": "Var estimada de β̂₁ en A",
+     "ans": 0.1,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "vb",
+     "lab": "Var estimada de β̂₁ en B",
+     "ans": 0.04,
+     "dec": 4,
+     "pts": 3
+    },
+    {
+     "k": "sea",
+     "lab": "Error estándar en A",
+     "ans": 0.31622777,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "seb",
+     "lab": "Error estándar en B",
+     "ans": 0.2,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "mejor",
+     "lab": "¿Qué estudio estima β₁ con más precisión?",
+     "ans": "B",
+     "opciones": [
+      "A",
+      "B"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "req",
+     "lab": "Σ(xᵢ − x̄)² que necesitaría A para igualar al otro",
+     "ans": 625.0,
+     "dec": 1,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "En la regresión simple, la varianza estimada de β̂₁ es σ̂²/Σ(xᵢ − x̄)² (Clase 5, lámina 19). En A: 25/250 = <b>0.1</b>.",
+    "En B: 4/100 = <b>0.04</b>.",
+    "Los errores estándar son las raíces: <b>0.3162</b> en A y <b>0.2</b> en B.",
+    "Es más preciso el estudio <b>B</b>. Importan las dos cosas a la vez: cuánto ruido hay (σ̂²) y cuánto varía x.",
+    "Para A se necesita 25/S = 0.04, es decir S = 25/0.04 = <b>625</b>: más variación en x compensa el ruido."
+   ]
+  }
+ ],
+ "supuesto": [
+  {
+   "id": "SU1",
+   "tipo": "supuesto",
+   "txt": "Se explica el tiempo en una maratón con las horas de entrenamiento. Se omite la edad, que influye en el tiempo y está relacionada con las horas que se entrena.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "4 · Ortogonalidad, E(u|X) = 0",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>4 · Ortogonalidad, E(u|X) = 0</b>. La edad queda en u y está correlacionada con una x incluida: E(u|X) ≠ 0 (lámina 7). Hay sesgo por variable omitida.",
+    "Al fallar uno de los supuestos 1 a 4, <b>no se puede asegurar</b> que β̂ sea insesgado."
+   ]
+  },
+  {
+   "id": "SU2",
+   "tipo": "supuesto",
+   "txt": "Se explica el consumo de agua de un hogar con el número de personas. Entre hogares grandes el consumo es mucho más disperso que entre hogares chicos; lo demás se cumple.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "5 · Homocedasticidad",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>5 · Homocedasticidad</b>. La varianza del error cambia con x. El insesgamiento solo usa los supuestos 1 a 4 (lámina 12), así que se mantiene.",
+    "Con los supuestos 1 a 4, β̂ es <b>insesgado</b> (Clase 5, lámina 12)."
+   ]
+  },
+  {
+   "id": "SU3",
+   "tipo": "supuesto",
+   "txt": "En un estudio sobre salud se incluyen como regresores el peso en kilos y el peso en libras.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "3 · Identificación",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "β̂ no se puede calcular",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>3 · Identificación</b>. Una columna es múltiplo exacto de la otra: X no tiene rango completo y XᵀX no tiene inversa (lámina 5).",
+    "Sin la inversa de XᵀX, la fórmula β̂ = (XᵀX)⁻¹Xᵀy <b>no se puede calcular</b>; no llega a plantearse si hay sesgo."
+   ]
+  },
+  {
+   "id": "SU4",
+   "tipo": "supuesto",
+   "txt": "Se explica la biodiversidad de un predio con el % de bosque, el % de matorral y el % de pradera, que siempre suman 100, en un modelo con intercepto.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "3 · Identificación",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "β̂ no se puede calcular",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>3 · Identificación</b>. La suma de las tres columnas es 100 veces la columna de unos: hay una relación lineal exacta. Basta con sacar una de las tres.",
+    "Sin la inversa de XᵀX, la fórmula β̂ = (XᵀX)⁻¹Xᵀy <b>no se puede calcular</b>; no llega a plantearse si hay sesgo."
+   ]
+  },
+  {
+   "id": "SU5",
+   "tipo": "supuesto",
+   "txt": "La producción sigue Q = A·K^α·L^β·e^u, y se estima log(Q) sobre log(K) y log(L). En el modelo en logaritmos se cumple todo lo demás.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "Ninguno",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>No falla ninguno</b>. Al tomar logaritmos el modelo queda lineal en los parámetros (lámina 3).",
+    "Con los supuestos 1 a 4, β̂ es <b>insesgado</b> (Clase 5, lámina 12)."
+   ]
+  },
+  {
+   "id": "SU6",
+   "tipo": "supuesto",
+   "txt": "Un gimnasio quiere saber cuánto baja de peso quien se inscribe, y encuesta solo a quienes siguen asistiendo después de un año.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "2 · Muestra aleatoria",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>2 · Muestra aleatoria</b>. La muestra no es aleatoria de la población de inscritos: quienes abandonaron quedaron fuera (lámina 4).",
+    "Al fallar uno de los supuestos 1 a 4, <b>no se puede asegurar</b> que β̂ sea insesgado."
+   ]
+  },
+  {
+   "id": "SU7",
+   "tipo": "supuesto",
+   "txt": "Se explica la fuerza de agarre con la edad y la edad al cuadrado, en una muestra aleatoria con personas de 15 a 80 años. Se cumple todo lo demás.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "Ninguno",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>No falla ninguno</b>. Edad² es otra columna de X, pero no es función <em>lineal</em> de la edad. El modelo es lineal en los parámetros.",
+    "Con los supuestos 1 a 4, β̂ es <b>insesgado</b> (Clase 5, lámina 12)."
+   ]
+  },
+  {
+   "id": "SU8",
+   "tipo": "supuesto",
+   "txt": "Se quiere estimar un modelo con intercepto y 5 variables explicativas usando los datos de 4 volcanes.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "3 · Identificación",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "β̂ no se puede calcular",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>3 · Identificación</b>. Se necesita n ≥ k + 1 = 6 observaciones (lámina 5). Con 4 filas, X no puede tener 6 columnas linealmente independientes.",
+    "Sin la inversa de XᵀX, la fórmula β̂ = (XᵀX)⁻¹Xᵀy <b>no se puede calcular</b>; no llega a plantearse si hay sesgo."
+   ]
+  },
+  {
+   "id": "SU9",
+   "tipo": "supuesto",
+   "txt": "Se explica un puntaje de memoria con las horas de sueño, pero las horas que las personas declaran tienen errores de medición.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "4 · Ortogonalidad, E(u|X) = 0",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>4 · Ortogonalidad, E(u|X) = 0</b>. Los errores de medición en los regresores son una de las razones de la lámina 7 por las que falla E(u|X) = 0.",
+    "Al fallar uno de los supuestos 1 a 4, <b>no se puede asegurar</b> que β̂ sea insesgado."
+   ]
+  },
+  {
+   "id": "SU10",
+   "tipo": "supuesto",
+   "txt": "La relación verdadera es y = β₀ + β₁·x^β₂ + u, con β₂ desconocido y distinto de 1, y se ajusta y = β₀ + β₁x + u.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "1 · Linealidad en parámetros",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>1 · Linealidad en parámetros</b>. El modelo no es lineal en los parámetros (β₂ es un exponente) y la recta no lo representa (lámina 3).",
+    "Al fallar uno de los supuestos 1 a 4, <b>no se puede asegurar</b> que β̂ sea insesgado."
+   ]
+  },
+  {
+   "id": "SU11",
+   "tipo": "supuesto",
+   "txt": "Se sortea qué plantas reciben un fertilizante nuevo y se estima la altura sobre una variable que indica si lo recibió. La dispersión es igual en ambos grupos.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "Ninguno",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>No falla ninguno</b>. El sorteo hace que lo no observado no esté relacionado con recibir el fertilizante: E(u|X) = 0 es creíble.",
+    "Con los supuestos 1 a 4, β̂ es <b>insesgado</b> (Clase 5, lámina 12)."
+   ]
+  },
+  {
+   "id": "SU12",
+   "tipo": "supuesto",
+   "txt": "En una salmonera, los encargados dan más alimento a los estanques donde los peces se ven más débiles. Se explica el peso final con el alimento, sin registrar la salud inicial.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "4 · Ortogonalidad, E(u|X) = 0",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>4 · Ortogonalidad, E(u|X) = 0</b>. La salud inicial está en u y está correlacionada con el alimento. Como los peces débiles reciben más, el efecto del alimento queda subestimado.",
+    "Al fallar uno de los supuestos 1 a 4, <b>no se puede asegurar</b> que β̂ sea insesgado."
+   ]
+  },
+  {
+   "id": "SU13",
+   "tipo": "supuesto",
+   "txt": "Se explica la temperatura de un invernadero con las horas de luz y las horas de oscuridad del día, en un modelo con intercepto.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "3 · Identificación",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "β̂ no se puede calcular",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>3 · Identificación</b>. Luz + oscuridad = 24 siempre: hay una relación lineal exacta con la columna de unos.",
+    "Sin la inversa de XᵀX, la fórmula β̂ = (XᵀX)⁻¹Xᵀy <b>no se puede calcular</b>; no llega a plantearse si hay sesgo."
+   ]
+  },
+  {
+   "id": "SU14",
+   "tipo": "supuesto",
+   "txt": "El error de un modelo tiene una distribución asimétrica, no normal. Los cinco supuestos clásicos se cumplen.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "Ninguno",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>No falla ninguno</b>. La normalidad no está entre los cinco supuestos clásicos (lámina 2). Importa para los tests en muestras pequeñas, no para el insesgamiento.",
+    "Con los supuestos 1 a 4, β̂ es <b>insesgado</b> (Clase 5, lámina 12)."
+   ]
+  },
+  {
+   "id": "SU15",
+   "tipo": "supuesto",
+   "txt": "Se quiere medir el efecto del riego en la cosecha, pero todas las parcelas de la muestra se regaron exactamente 6 horas.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "3 · Identificación",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "β̂ no se puede calcular",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>3 · Identificación</b>. Si x no varía, es un múltiplo de la columna de unos. Sin variación en x no hay nada que comparar.",
+    "Sin la inversa de XᵀX, la fórmula β̂ = (XᵀX)⁻¹Xᵀy <b>no se puede calcular</b>; no llega a plantearse si hay sesgo."
+   ]
+  },
+  {
+   "id": "SU16",
+   "tipo": "supuesto",
+   "txt": "Se estudia cómo afectan las horas de pantalla al sueño con un formulario que circuló solo en un foro de personas con insomnio.",
+   "preguntas": [
+    {
+     "k": "sup",
+     "lab": "¿Qué supuesto clásico falla?",
+     "ans": "2 · Muestra aleatoria",
+     "opciones": [
+      "1 · Linealidad en parámetros",
+      "2 · Muestra aleatoria",
+      "3 · Identificación",
+      "4 · Ortogonalidad, E(u|X) = 0",
+      "5 · Homocedasticidad",
+      "Ninguno"
+     ],
+     "pts": 5
+    },
+    {
+     "k": "ins",
+     "lab": "¿Se puede asegurar que β̂ es insesgado?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no",
+      "β̂ no se puede calcular"
+     ],
+     "pts": 4
+    }
+   ],
+   "solucion": [
+    "<b>2 · Muestra aleatoria</b>. La muestra no es aleatoria de la población de interés: solo respondieron personas con problemas de sueño (lámina 4).",
+    "Al fallar uno de los supuestos 1 a 4, <b>no se puede asegurar</b> que β̂ sea insesgado."
+   ]
+  }
  ]
 }

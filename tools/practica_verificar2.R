@@ -97,6 +97,41 @@ for (e in b$caso_f) { a <- ans(e); gl <- e$n - e$kk - 1
   revisar(e$id, "d5", a$d5, si(F > qf(0.95, e$j, gl))); revisar(e$id, "d1", a$d1, si(F > qf(0.99, e$j, gl)))
   revisar(e$id, "c5", e$c5, qf(0.95, e$j, gl)); revisar(e$id, "c1", e$c1, qf(0.99, e$j, gl))
 }
+# Lectura de coeficientes: se compara con el cambio que entrega el propio modelo para un cambio pequeño
+for (e in b$lectura) { a <- ans(e); lx <- e$f %in% c("ll", "nl"); ly <- e$f %in% c("ln", "ll"); h <- 1e-5
+  g <- function(x) { z <- e$b * (if (lx) log(x) else x); if (ly) exp(z) else z }
+  x0 <- 3; dx <- if (lx) x0 * h else h
+  ef <- (g(x0 + dx) - g(x0)) / (if (ly) g(x0) / 100 else 1) / (if (lx) 100 * h else h) * e$dx
+  revisar(e$id, "ef", a$ef, ef); revisar(e$id, "cx", a$cx, if (lx) "en %" else "en unidades"); revisar(e$id, "cy", a$cy, if (ly) "en %" else "en unidades")
+  revisar(e$id, "el", a$el, si(lx && ly))
+}
+for (e in b$salida) { a <- ans(e); gl <- e$n - 3; cr <- qt(0.975, gl); f <- e$filas
+  revisar(e$id, "gl", a$gl, gl, 0); revisar(e$id, "crit", e$crit, cr); revisar(e$id, "t0", a$t0, f[[1]][[2]] / f[[1]][[3]])
+  revisar(e$id, "se1", a$se1, f[[2]][[2]] / f[[2]][[4]]); revisar(e$id, "b2", a$b2, f[[3]][[3]] * f[[3]][[4]])
+  s1 <- abs(f[[2]][[4]]) > cr; s2 <- abs(f[[3]][[4]]) > cr
+  revisar(e$id, "sig", a$sig, if (s1 && s2) "ambas" else if (s1) paste("solo", e$vs[[1]]) else if (s2) paste("solo", e$vs[[2]]) else "ninguna")
+}
+for (e in b$unacola) { a <- ans(e); t <- (e$b - e$a0) / e$se; d <- e$dir == ">"
+  revisar(e$id, "c1", e$c1, qt(1 - e$alfa, e$gl)); revisar(e$id, "c2", e$c2, qt(1 - e$alfa / 2, e$gl)); revisar(e$id, "t", a$t, t)
+  revisar(e$id, "dec", a$dec, si(pt(t, e$gl, lower.tail = !d) < e$alfa)); revisar(e$id, "dec2", a$dec2, si(2 * pt(-abs(t), e$gl) < e$alfa))
+  revisar(e$id, "zona_dir", substr(a$zona, 1, 3), if (d) "t >" else "t <"); revisar(e$id, "h1_dir", substr(a$h1, 3, 3), e$dir)
+}
+for (e in b$vcovr) { a <- ans(e); V <- matrix(unlist(e$V), 4, byrow = TRUE); w <- numeric(4); w[e$i + 1] <- 1; w[e$j + 1] <- -e$c
+  revisar(e$id, "dp", as.numeric(isSymmetric(V) && all(eigen(V)$values > 0)), 1, 0)
+  th <- sum(w * unlist(e$b)); v <- drop(t(w) %*% V %*% w)
+  revisar(e$id, "cov", a$cov, V[e$i + 1, e$j + 1], 1e-6); revisar(e$id, "th", a$th, th, 1e-6); revisar(e$id, "var", a$var, v, 1e-6); revisar(e$id, "t", a$t, th / sqrt(v))
+  revisar(e$id, "crit", e$crit, qt(0.975, e$gl)); revisar(e$id, "dec", a$dec, si(2 * pt(-abs(th / sqrt(v)), e$gl) < 0.05))
+}
+for (e in b$anova) { a <- ans(e); j <- e$dfr - e$dfu; F <- ((e$rssr - e$rssu) / j) / (e$rssu / e$dfu)
+  revisar(e$id, "kk", a$kk, e$n - 1 - e$dfu, 0); revisar(e$id, "j", a$j, j, 0); revisar(e$id, "ss", a$ss, e$rssr - e$rssu, 1e-6); revisar(e$id, "F", a$F, F)
+  revisar(e$id, "crit", e$crit, qf(0.95, j, e$dfu)); revisar(e$id, "dec", a$dec, si(pf(F, j, e$dfu, lower.tail = FALSE) < 0.05))
+}
+for (e in b$caso_salida) { a <- ans(e); f <- e$filas; gl <- e$gl; cr <- qt(0.975, gl); F <- e$r2 / (1 - e$r2) * gl / 3
+  revisar(e$id, "n", a$n, gl + 4, 0); revisar(e$id, "t1", a$t1, f[[2]][[2]] / f[[2]][[3]]); revisar(e$id, "se2", a$se2, f[[3]][[2]] / f[[3]][[4]])
+  revisar(e$id, "lo", a$lo, f[[4]][[2]] - cr * f[[4]][[3]]); revisar(e$id, "hi", a$hi, f[[4]][[2]] + cr * f[[4]][[3]]); revisar(e$id, "crit", e$crit, cr)
+  revisar(e$id, "sig", a$sig, si(2 * pt(-abs(f[[4]][[2]] / f[[4]][[3]]), gl) < 0.05)); revisar(e$id, "F", a$F, F); revisar(e$id, "fcr", e$fcr, qf(0.95, 3, gl))
+  revisar(e$id, "ef", a$ef, f[[2]][[2]] * e$d1 + f[[4]][[2]] * e$d3)
+}
 # El F global de lm() coincide con R²/(1 − R²)·(n − k − 1)/k
 set.seed(3); X <- matrix(rnorm(400), 100); y <- X %*% c(0.3, 0, 0.2, 0) + rnorm(100); m <- lm(y ~ X); R2 <- summary(m)$r.squared
 revisar("global", "formula", summary(m)$fstatistic[[1]], R2 / (1 - R2) * (100 - 4 - 1) / 4, 1e-8)

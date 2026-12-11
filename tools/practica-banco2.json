@@ -10056,5 +10056,6301 @@
     "e) F(3, 73) al 5% = 2.73: <b>no</b>. f) Al 1% = 4.062: <b>no</b>."
    ]
   }
+ ],
+ "lectura": [
+  {
+   "id": "LX1",
+   "tipo": "lectura",
+   "y": "tiempo en una maratón",
+   "uy": "minutos",
+   "x": "horas de entrenamiento por semana",
+   "b": -4.2,
+   "dx": 3,
+   "f": "nn",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 3 unidades (en unidades de y)",
+     "ans": -12.6,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>nivel-nivel</b>: x está en niveles, así que su cambio se lee en unidades; y está en niveles, así que su cambio se lee en sus unidades.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δy = β₁·Δx.",
+    "Con β̂₁ = -4.2 y un aumento de 3: <b>-12.6</b> minutos.",
+    "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."
+   ]
+  },
+  {
+   "id": "LX2",
+   "tipo": "lectura",
+   "y": "log(pasajeros de un recorrido)",
+   "uy": "",
+   "x": "buses por hora",
+   "b": 0.021,
+   "dx": 3,
+   "f": "ln",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 3 unidades (en %)",
+     "ans": 6.3,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>log-nivel</b>: x está en niveles, así que su cambio se lee en unidades; y está en logaritmo, así que su cambio se lee en %.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δ%y ≈ (100·β₁)·Δx.",
+    "Con β̂₁ = 0.021 y un aumento de 3: <b>6.3%</b>.",
+    "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."
+   ]
+  },
+  {
+   "id": "LX3",
+   "tipo": "lectura",
+   "y": "log(caudal de un río)",
+   "uy": "",
+   "x": "log(lluvia acumulada)",
+   "b": 1.18,
+   "dx": 5,
+   "f": "ll",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 5% (en %)",
+     "ans": 5.9,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>log-log</b>: x está en logaritmo, así que su cambio se lee en %; y está en logaritmo, así que su cambio se lee en %.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δ%y ≈ β₁·Δ%x.",
+    "Con β̂₁ = 1.18 y un aumento de 5%: <b>5.9%</b>.",
+    "Es una <b>elasticidad</b>, porque relaciona dos cambios porcentuales."
+   ]
+  },
+  {
+   "id": "LX4",
+   "tipo": "lectura",
+   "y": "especies de aves en una isla",
+   "uy": "especies",
+   "x": "log(superficie de la isla)",
+   "b": 14.0,
+   "dx": 10,
+   "f": "nl",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 10% (en unidades de y)",
+     "ans": 1.4,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>nivel-log</b>: x está en logaritmo, así que su cambio se lee en %; y está en niveles, así que su cambio se lee en sus unidades.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δy ≈ (β₁/100)·Δ%x.",
+    "Con β̂₁ = 14.0 y un aumento de 10%: <b>1.4</b> especies.",
+    "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."
+   ]
+  },
+  {
+   "id": "LX5",
+   "tipo": "lectura",
+   "y": "consumo eléctrico del hogar",
+   "uy": "kWh al mes",
+   "x": "personas en el hogar",
+   "b": 38.5,
+   "dx": 2,
+   "f": "nn",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 2 unidades (en unidades de y)",
+     "ans": 77.0,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>nivel-nivel</b>: x está en niveles, así que su cambio se lee en unidades; y está en niveles, así que su cambio se lee en sus unidades.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δy = β₁·Δx.",
+    "Con β̂₁ = 38.5 y un aumento de 2: <b>77</b> kWh al mes.",
+    "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."
+   ]
+  },
+  {
+   "id": "LX6",
+   "tipo": "lectura",
+   "y": "log(visitas a un museo)",
+   "uy": "",
+   "x": "días de lluvia en el mes",
+   "b": -0.013,
+   "dx": 4,
+   "f": "ln",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 4 unidades (en %)",
+     "ans": -5.2,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>log-nivel</b>: x está en niveles, así que su cambio se lee en unidades; y está en logaritmo, así que su cambio se lee en %.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δ%y ≈ (100·β₁)·Δx.",
+    "Con β̂₁ = -0.013 y un aumento de 4: <b>-5.2%</b>.",
+    "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."
+   ]
+  },
+  {
+   "id": "LX7",
+   "tipo": "lectura",
+   "y": "log(basura domiciliaria)",
+   "uy": "",
+   "x": "log(habitantes de la comuna)",
+   "b": 0.92,
+   "dx": 10,
+   "f": "ll",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 10% (en %)",
+     "ans": 9.2,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>log-log</b>: x está en logaritmo, así que su cambio se lee en %; y está en logaritmo, así que su cambio se lee en %.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δ%y ≈ β₁·Δ%x.",
+    "Con β̂₁ = 0.92 y un aumento de 10%: <b>9.2%</b>.",
+    "Es una <b>elasticidad</b>, porque relaciona dos cambios porcentuales."
+   ]
+  },
+  {
+   "id": "LX8",
+   "tipo": "lectura",
+   "y": "puntaje de un test de vocabulario",
+   "uy": "puntos",
+   "x": "log(libros en el hogar)",
+   "b": 22.0,
+   "dx": 5,
+   "f": "nl",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 5% (en unidades de y)",
+     "ans": 1.1,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>nivel-log</b>: x está en logaritmo, así que su cambio se lee en %; y está en niveles, así que su cambio se lee en sus unidades.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δy ≈ (β₁/100)·Δ%x.",
+    "Con β̂₁ = 22.0 y un aumento de 5%: <b>1.1</b> puntos.",
+    "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."
+   ]
+  },
+  {
+   "id": "LX9",
+   "tipo": "lectura",
+   "y": "sueño por noche",
+   "uy": "minutos",
+   "x": "tazas de café al día",
+   "b": -11.4,
+   "dx": 2,
+   "f": "nn",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 2 unidades (en unidades de y)",
+     "ans": -22.8,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>nivel-nivel</b>: x está en niveles, así que su cambio se lee en unidades; y está en niveles, así que su cambio se lee en sus unidades.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δy = β₁·Δx.",
+    "Con β̂₁ = -11.4 y un aumento de 2: <b>-22.8</b> minutos.",
+    "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."
+   ]
+  },
+  {
+   "id": "LX10",
+   "tipo": "lectura",
+   "y": "log(tiempo de entrega)",
+   "uy": "",
+   "x": "pisos del edificio",
+   "b": 0.017,
+   "dx": 2,
+   "f": "ln",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 2 unidades (en %)",
+     "ans": 3.4,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>log-nivel</b>: x está en niveles, así que su cambio se lee en unidades; y está en logaritmo, así que su cambio se lee en %.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δ%y ≈ (100·β₁)·Δx.",
+    "Con β̂₁ = 0.017 y un aumento de 2: <b>3.4%</b>.",
+    "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."
+   ]
+  },
+  {
+   "id": "LX11",
+   "tipo": "lectura",
+   "y": "log(peso de un árbol)",
+   "uy": "",
+   "x": "log(diámetro del tronco)",
+   "b": 2.4,
+   "dx": 3,
+   "f": "ll",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 3% (en %)",
+     "ans": 7.2,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>log-log</b>: x está en logaritmo, así que su cambio se lee en %; y está en logaritmo, así que su cambio se lee en %.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δ%y ≈ β₁·Δ%x.",
+    "Con β̂₁ = 2.4 y un aumento de 3%: <b>7.2%</b>.",
+    "Es una <b>elasticidad</b>, porque relaciona dos cambios porcentuales."
+   ]
+  },
+  {
+   "id": "LX12",
+   "tipo": "lectura",
+   "y": "esperanza de vida del país",
+   "uy": "años",
+   "x": "log(gasto en salud por persona)",
+   "b": 5.6,
+   "dx": 10,
+   "f": "nl",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 10% (en unidades de y)",
+     "ans": 0.56,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>nivel-log</b>: x está en logaritmo, así que su cambio se lee en %; y está en niveles, así que su cambio se lee en sus unidades.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δy ≈ (β₁/100)·Δ%x.",
+    "Con β̂₁ = 5.6 y un aumento de 10%: <b>0.56</b> años.",
+    "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."
+   ]
+  },
+  {
+   "id": "LX13",
+   "tipo": "lectura",
+   "y": "litros de leche por vaca",
+   "uy": "litros al día",
+   "x": "kilos de concentrado",
+   "b": 1.35,
+   "dx": 4,
+   "f": "nn",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 4 unidades (en unidades de y)",
+     "ans": 5.4,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>nivel-nivel</b>: x está en niveles, así que su cambio se lee en unidades; y está en niveles, así que su cambio se lee en sus unidades.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δy = β₁·Δx.",
+    "Con β̂₁ = 1.35 y un aumento de 4: <b>5.4</b> litros al día.",
+    "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."
+   ]
+  },
+  {
+   "id": "LX14",
+   "tipo": "lectura",
+   "y": "log(peso de un salmón)",
+   "uy": "",
+   "x": "gramos de alimento al día",
+   "b": 0.008,
+   "dx": 5,
+   "f": "ln",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 5 unidades (en %)",
+     "ans": 4.0,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>log-nivel</b>: x está en niveles, así que su cambio se lee en unidades; y está en logaritmo, así que su cambio se lee en %.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δ%y ≈ (100·β₁)·Δx.",
+    "Con β̂₁ = 0.008 y un aumento de 5: <b>4%</b>.",
+    "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."
+   ]
+  },
+  {
+   "id": "LX15",
+   "tipo": "lectura",
+   "y": "log(tiempo de viaje)",
+   "uy": "",
+   "x": "log(distancia)",
+   "b": 0.64,
+   "dx": 5,
+   "f": "ll",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 5% (en %)",
+     "ans": 3.2,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>log-log</b>: x está en logaritmo, así que su cambio se lee en %; y está en logaritmo, así que su cambio se lee en %.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δ%y ≈ β₁·Δ%x.",
+    "Con β̂₁ = 0.64 y un aumento de 5%: <b>3.2%</b>.",
+    "Es una <b>elasticidad</b>, porque relaciona dos cambios porcentuales."
+   ]
+  },
+  {
+   "id": "LX16",
+   "tipo": "lectura",
+   "y": "decibeles en una sala",
+   "uy": "dB",
+   "x": "log(número de personas)",
+   "b": 8.5,
+   "dx": 4,
+   "f": "nl",
+   "preguntas": [
+    {
+     "k": "cx",
+     "lab": "Al leer β̂₁, el cambio de x se mide…",
+     "ans": "en %",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "cy",
+     "lab": "…y el cambio de y se mide…",
+     "ans": "en unidades",
+     "opciones": [
+      "en unidades",
+      "en %"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "ef",
+     "lab": "Cambio aproximado de y si x sube 4% (en unidades de y)",
+     "ans": 0.34,
+     "dec": 3,
+     "pts": 4
+    },
+    {
+     "k": "el",
+     "lab": "¿β̂₁ es una elasticidad?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "El modelo es <b>nivel-log</b>: x está en logaritmo, así que su cambio se lee en %; y está en niveles, así que su cambio se lee en sus unidades.",
+    "Regla de la tabla resumen (Clase 6, lámina 13): Δy ≈ (β₁/100)·Δ%x.",
+    "Con β̂₁ = 8.5 y un aumento de 4%: <b>0.34</b> dB.",
+    "<b>No</b> es una elasticidad: eso ocurre solo cuando las dos variables están en logaritmo."
+   ]
+  }
+ ],
+ "salida": [
+  {
+   "id": "SR1",
+   "tipo": "salida",
+   "y": "consumo eléctrico (kWh)",
+   "vs": [
+    "personas",
+    "electrodom"
+   ],
+   "n": 28,
+   "crit": 2.0595,
+   "filas": [
+    [
+     "(Intercept)",
+     79.038,
+     10.752,
+     null
+    ],
+    [
+     "personas",
+     2.923,
+     null,
+     0.67
+    ],
+    [
+     "electrodom",
+     null,
+     2.83,
+     1.5
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 25,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 7.351004,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de personas",
+     "ans": 4.362687,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de electrodom",
+     "ans": 4.245,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "ninguna",
+     "opciones": [
+      "ambas",
+      "solo personas",
+      "solo electrodom",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 28 − 2 − 1 = <b>25</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 79.038/10.752 = <b>7.351</b>.",
+    "Se despeja el error estándar: 2.923/0.67 = <b>4.363</b>.",
+    "Se despeja el coeficiente: 2.83·1.5 = <b>4.245</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 2.06: |0.67| &lt; 2.06 y |1.5| &lt; 2.06. Resultado: <b>ninguna</b>."
+   ]
+  },
+  {
+   "id": "SR2",
+   "tipo": "salida",
+   "y": "tiempo de maratón (min)",
+   "vs": [
+    "km_semana",
+    "edad"
+   ],
+   "n": 203,
+   "crit": 1.9719,
+   "filas": [
+    [
+     "(Intercept)",
+     238.057,
+     44.669,
+     null
+    ],
+    [
+     "km_semana",
+     -1.436,
+     null,
+     -4.835
+    ],
+    [
+     "edad",
+     null,
+     0.351,
+     4.08
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 200,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 5.329356,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de km_semana",
+     "ans": 0.297001,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de edad",
+     "ans": 1.43208,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "ambas",
+     "opciones": [
+      "ambas",
+      "solo km_semana",
+      "solo edad",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 203 − 2 − 1 = <b>200</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 238.057/44.669 = <b>5.329</b>.",
+    "Se despeja el error estándar: -1.436/(-4.835) = <b>0.297</b>.",
+    "Se despeja el coeficiente: 0.351·4.08 = <b>1.432</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 1.972: |-4.835| &gt; 1.972 y |4.08| &gt; 1.972. Resultado: <b>ambas</b>."
+   ]
+  },
+  {
+   "id": "SR3",
+   "tipo": "salida",
+   "y": "peso del salmón (g)",
+   "vs": [
+    "alimento",
+    "temperatura"
+   ],
+   "n": 83,
+   "crit": 1.9901,
+   "filas": [
+    [
+     "(Intercept)",
+     1173.11,
+     172.61,
+     null
+    ],
+    [
+     "alimento",
+     45.119,
+     null,
+     4.465
+    ],
+    [
+     "temperatura",
+     null,
+     22.367,
+     2.275
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 80,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 6.796304,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de alimento",
+     "ans": 10.105039,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de temperatura",
+     "ans": 50.884925,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "ambas",
+     "opciones": [
+      "ambas",
+      "solo alimento",
+      "solo temperatura",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 83 − 2 − 1 = <b>80</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 1173.11/172.61 = <b>6.796</b>.",
+    "Se despeja el error estándar: 45.119/4.465 = <b>10.105</b>.",
+    "Se despeja el coeficiente: 22.367·2.275 = <b>50.885</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 1.99: |4.465| &gt; 1.99 y |2.275| &gt; 1.99. Resultado: <b>ambas</b>."
+   ]
+  },
+  {
+   "id": "SR4",
+   "tipo": "salida",
+   "y": "batería (horas)",
+   "vs": [
+    "brillo",
+    "meses_uso"
+   ],
+   "n": 203,
+   "crit": 1.9719,
+   "filas": [
+    [
+     "(Intercept)",
+     20.631,
+     4.336,
+     null
+    ],
+    [
+     "brillo",
+     -0.192,
+     null,
+     -4.923
+    ],
+    [
+     "meses_uso",
+     null,
+     0.031,
+     -1.29
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 200,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 4.758072,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de brillo",
+     "ans": 0.039001,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de meses_uso",
+     "ans": -0.03999,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "solo brillo",
+     "opciones": [
+      "ambas",
+      "solo brillo",
+      "solo meses_uso",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 203 − 2 − 1 = <b>200</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 20.631/4.336 = <b>4.758</b>.",
+    "Se despeja el error estándar: -0.192/(-4.923) = <b>0.039</b>.",
+    "Se despeja el coeficiente: 0.031·(-1.29) = <b>-0.04</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 1.972: |-4.923| &gt; 1.972 y |-1.29| &lt; 1.972. Resultado: <b>solo brillo</b>."
+   ]
+  },
+  {
+   "id": "SR5",
+   "tipo": "salida",
+   "y": "leche por vaca (litros)",
+   "vs": [
+    "pastoreo",
+    "concentrado"
+   ],
+   "n": 28,
+   "crit": 2.0595,
+   "filas": [
+    [
+     "(Intercept)",
+     13.055,
+     1.294,
+     null
+    ],
+    [
+     "pastoreo",
+     0.511,
+     null,
+     1.53
+    ],
+    [
+     "concentrado",
+     null,
+     0.181,
+     3.608
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 25,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 10.088872,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de pastoreo",
+     "ans": 0.333987,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de concentrado",
+     "ans": 0.653048,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "solo concentrado",
+     "opciones": [
+      "ambas",
+      "solo pastoreo",
+      "solo concentrado",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 28 − 2 − 1 = <b>25</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 13.055/1.294 = <b>10.089</b>.",
+    "Se despeja el error estándar: 0.511/1.53 = <b>0.334</b>.",
+    "Se despeja el coeficiente: 0.181·3.608 = <b>0.653</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 2.06: |1.53| &lt; 2.06 y |3.608| &gt; 2.06. Resultado: <b>solo concentrado</b>."
+   ]
+  },
+  {
+   "id": "SR6",
+   "tipo": "salida",
+   "y": "presión arterial (mmHg)",
+   "vs": [
+    "sal",
+    "caminata"
+   ],
+   "n": 123,
+   "crit": 1.9799,
+   "filas": [
+    [
+     "(Intercept)",
+     86.211,
+     12.836,
+     null
+    ],
+    [
+     "sal",
+     1.597,
+     null,
+     5.359
+    ],
+    [
+     "caminata",
+     null,
+     0.06,
+     -1.45
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 120,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 6.716345,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de sal",
+     "ans": 0.298003,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de caminata",
+     "ans": -0.087,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "solo sal",
+     "opciones": [
+      "ambas",
+      "solo sal",
+      "solo caminata",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 123 − 2 − 1 = <b>120</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 86.211/12.836 = <b>6.716</b>.",
+    "Se despeja el error estándar: 1.597/5.359 = <b>0.298</b>.",
+    "Se despeja el coeficiente: 0.06·(-1.45) = <b>-0.087</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 1.98: |5.359| &gt; 1.98 y |-1.45| &lt; 1.98. Resultado: <b>solo sal</b>."
+   ]
+  },
+  {
+   "id": "SR7",
+   "tipo": "salida",
+   "y": "paltas por árbol (kg)",
+   "vs": [
+    "riego",
+    "abono"
+   ],
+   "n": 123,
+   "crit": 1.9799,
+   "filas": [
+    [
+     "(Intercept)",
+     21.397,
+     1.755,
+     null
+    ],
+    [
+     "riego",
+     0.231,
+     null,
+     3.85
+    ],
+    [
+     "abono",
+     null,
+     0.561,
+     1.28
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 120,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 12.192023,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de riego",
+     "ans": 0.06,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de abono",
+     "ans": 0.71808,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "solo riego",
+     "opciones": [
+      "ambas",
+      "solo riego",
+      "solo abono",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 123 − 2 − 1 = <b>120</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 21.397/1.755 = <b>12.192</b>.",
+    "Se despeja el error estándar: 0.231/3.85 = <b>0.06</b>.",
+    "Se despeja el coeficiente: 0.561·1.28 = <b>0.718</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 1.98: |3.85| &gt; 1.98 y |1.28| &lt; 1.98. Resultado: <b>solo riego</b>."
+   ]
+  },
+  {
+   "id": "SR8",
+   "tipo": "salida",
+   "y": "entrega (min)",
+   "vs": [
+    "distancia",
+    "pisos"
+   ],
+   "n": 28,
+   "crit": 2.0595,
+   "filas": [
+    [
+     "(Intercept)",
+     11.395,
+     2.539,
+     null
+    ],
+    [
+     "distancia",
+     1.296,
+     null,
+     2.979
+    ],
+    [
+     "pisos",
+     null,
+     0.424,
+     5.45
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 25,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 4.487987,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de distancia",
+     "ans": 0.435045,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de pisos",
+     "ans": 2.3108,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "ambas",
+     "opciones": [
+      "ambas",
+      "solo distancia",
+      "solo pisos",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 28 − 2 − 1 = <b>25</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 11.395/2.539 = <b>4.488</b>.",
+    "Se despeja el error estándar: 1.296/2.979 = <b>0.435</b>.",
+    "Se despeja el coeficiente: 0.424·5.45 = <b>2.311</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 2.06: |2.979| &gt; 2.06 y |5.45| &gt; 2.06. Resultado: <b>ambas</b>."
+   ]
+  },
+  {
+   "id": "SR9",
+   "tipo": "salida",
+   "y": "consumo eléctrico (kWh)",
+   "vs": [
+    "personas",
+    "electrodom"
+   ],
+   "n": 63,
+   "crit": 2.0003,
+   "filas": [
+    [
+     "(Intercept)",
+     55.366,
+     8.228,
+     null
+    ],
+    [
+     "personas",
+     13.216,
+     null,
+     4.209
+    ],
+    [
+     "electrodom",
+     null,
+     3.493,
+     3.476
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 60,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 6.728974,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de personas",
+     "ans": 3.139938,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de electrodom",
+     "ans": 12.141668,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "ambas",
+     "opciones": [
+      "ambas",
+      "solo personas",
+      "solo electrodom",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 63 − 2 − 1 = <b>60</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 55.366/8.228 = <b>6.729</b>.",
+    "Se despeja el error estándar: 13.216/4.209 = <b>3.14</b>.",
+    "Se despeja el coeficiente: 3.493·3.476 = <b>12.142</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 2: |4.209| &gt; 2 y |3.476| &gt; 2. Resultado: <b>ambas</b>."
+   ]
+  },
+  {
+   "id": "SR10",
+   "tipo": "salida",
+   "y": "tiempo de maratón (min)",
+   "vs": [
+    "km_semana",
+    "edad"
+   ],
+   "n": 28,
+   "crit": 2.0595,
+   "filas": [
+    [
+     "(Intercept)",
+     277.072,
+     47.045,
+     null
+    ],
+    [
+     "km_semana",
+     -0.177,
+     null,
+     -0.898
+    ],
+    [
+     "edad",
+     null,
+     0.138,
+     4.957
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 25,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 5.88951,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de km_semana",
+     "ans": 0.197105,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de edad",
+     "ans": 0.684066,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "solo edad",
+     "opciones": [
+      "ambas",
+      "solo km_semana",
+      "solo edad",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 28 − 2 − 1 = <b>25</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 277.072/47.045 = <b>5.89</b>.",
+    "Se despeja el error estándar: -0.177/(-0.898) = <b>0.197</b>.",
+    "Se despeja el coeficiente: 0.138·4.957 = <b>0.684</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 2.06: |-0.898| &lt; 2.06 y |4.957| &gt; 2.06. Resultado: <b>solo edad</b>."
+   ]
+  },
+  {
+   "id": "SR11",
+   "tipo": "salida",
+   "y": "peso del salmón (g)",
+   "vs": [
+    "alimento",
+    "temperatura"
+   ],
+   "n": 83,
+   "crit": 1.9901,
+   "filas": [
+    [
+     "(Intercept)",
+     1074.844,
+     155.917,
+     null
+    ],
+    [
+     "alimento",
+     17.9,
+     null,
+     1.2
+    ],
+    [
+     "temperatura",
+     null,
+     20.84,
+     2.98
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 80,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 6.893693,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de alimento",
+     "ans": 14.916667,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de temperatura",
+     "ans": 62.1032,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "solo temperatura",
+     "opciones": [
+      "ambas",
+      "solo alimento",
+      "solo temperatura",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 83 − 2 − 1 = <b>80</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 1074.844/155.917 = <b>6.894</b>.",
+    "Se despeja el error estándar: 17.9/1.2 = <b>14.917</b>.",
+    "Se despeja el coeficiente: 20.84·2.98 = <b>62.103</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 1.99: |1.2| &lt; 1.99 y |2.98| &gt; 1.99. Resultado: <b>solo temperatura</b>."
+   ]
+  },
+  {
+   "id": "SR12",
+   "tipo": "salida",
+   "y": "batería (horas)",
+   "vs": [
+    "brillo",
+    "meses_uso"
+   ],
+   "n": 63,
+   "crit": 2.0003,
+   "filas": [
+    [
+     "(Intercept)",
+     15.125,
+     3.459,
+     null
+    ],
+    [
+     "brillo",
+     -0.078,
+     null,
+     -4.105
+    ],
+    [
+     "meses_uso",
+     null,
+     0.049,
+     -5.469
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 60,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 4.372651,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de brillo",
+     "ans": 0.019001,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de meses_uso",
+     "ans": -0.267981,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "ambas",
+     "opciones": [
+      "ambas",
+      "solo brillo",
+      "solo meses_uso",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 63 − 2 − 1 = <b>60</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 15.125/3.459 = <b>4.373</b>.",
+    "Se despeja el error estándar: -0.078/(-4.105) = <b>0.019</b>.",
+    "Se despeja el coeficiente: 0.049·(-5.469) = <b>-0.268</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 2: |-4.105| &gt; 2 y |-5.469| &gt; 2. Resultado: <b>ambas</b>."
+   ]
+  },
+  {
+   "id": "SR13",
+   "tipo": "salida",
+   "y": "leche por vaca (litros)",
+   "vs": [
+    "pastoreo",
+    "concentrado"
+   ],
+   "n": 83,
+   "crit": 1.9901,
+   "filas": [
+    [
+     "(Intercept)",
+     12.534,
+     0.926,
+     null
+    ],
+    [
+     "pastoreo",
+     0.326,
+     null,
+     1.417
+    ],
+    [
+     "concentrado",
+     null,
+     0.151,
+     1.689
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 80,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 13.535637,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de pastoreo",
+     "ans": 0.230064,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de concentrado",
+     "ans": 0.255039,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "ninguna",
+     "opciones": [
+      "ambas",
+      "solo pastoreo",
+      "solo concentrado",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 83 − 2 − 1 = <b>80</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 12.534/0.926 = <b>13.536</b>.",
+    "Se despeja el error estándar: 0.326/1.417 = <b>0.23</b>.",
+    "Se despeja el coeficiente: 0.151·1.689 = <b>0.255</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 1.99: |1.417| &lt; 1.99 y |1.689| &lt; 1.99. Resultado: <b>ninguna</b>."
+   ]
+  },
+  {
+   "id": "SR14",
+   "tipo": "salida",
+   "y": "presión arterial (mmHg)",
+   "vs": [
+    "sal",
+    "caminata"
+   ],
+   "n": 203,
+   "crit": 1.9719,
+   "filas": [
+    [
+     "(Intercept)",
+     89.921,
+     23.676,
+     null
+    ],
+    [
+     "sal",
+     0.234,
+     null,
+     0.531
+    ],
+    [
+     "caminata",
+     null,
+     0.086,
+     -1.337
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 200,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 3.797981,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de sal",
+     "ans": 0.440678,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de caminata",
+     "ans": -0.114982,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "ninguna",
+     "opciones": [
+      "ambas",
+      "solo sal",
+      "solo caminata",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 203 − 2 − 1 = <b>200</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 89.921/23.676 = <b>3.798</b>.",
+    "Se despeja el error estándar: 0.234/0.531 = <b>0.441</b>.",
+    "Se despeja el coeficiente: 0.086·(-1.337) = <b>-0.115</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 1.972: |0.531| &lt; 1.972 y |-1.337| &lt; 1.972. Resultado: <b>ninguna</b>."
+   ]
+  },
+  {
+   "id": "SR15",
+   "tipo": "salida",
+   "y": "paltas por árbol (kg)",
+   "vs": [
+    "riego",
+    "abono"
+   ],
+   "n": 43,
+   "crit": 2.0211,
+   "filas": [
+    [
+     "(Intercept)",
+     31.368,
+     2.834,
+     null
+    ],
+    [
+     "riego",
+     0.52,
+     null,
+     3.514
+    ],
+    [
+     "abono",
+     null,
+     0.897,
+     3.852
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 40,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 11.068454,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de riego",
+     "ans": 0.14798,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de abono",
+     "ans": 3.455244,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "ambas",
+     "opciones": [
+      "ambas",
+      "solo riego",
+      "solo abono",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 43 − 2 − 1 = <b>40</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 31.368/2.834 = <b>11.068</b>.",
+    "Se despeja el error estándar: 0.52/3.514 = <b>0.148</b>.",
+    "Se despeja el coeficiente: 0.897·3.852 = <b>3.455</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 2.021: |3.514| &gt; 2.021 y |3.852| &gt; 2.021. Resultado: <b>ambas</b>."
+   ]
+  },
+  {
+   "id": "SR16",
+   "tipo": "salida",
+   "y": "entrega (min)",
+   "vs": [
+    "distancia",
+    "pisos"
+   ],
+   "n": 28,
+   "crit": 2.0595,
+   "filas": [
+    [
+     "(Intercept)",
+     8.09,
+     1.288,
+     null
+    ],
+    [
+     "distancia",
+     2.695,
+     null,
+     5.65
+    ],
+    [
+     "pisos",
+     null,
+     0.38,
+     1.284
+    ]
+   ],
+   "preguntas": [
+    {
+     "k": "gl",
+     "lab": "Grados de libertad de los residuos",
+     "ans": 25,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t0",
+     "lab": "t value de (Intercept)",
+     "ans": 6.281056,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se1",
+     "lab": "Std. Error de distancia",
+     "ans": 0.476991,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "b2",
+     "lab": "Estimate de pisos",
+     "ans": 0.48792,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "sig",
+     "lab": "¿Qué variables son significativas al 5% (dos colas)?",
+     "ans": "solo distancia",
+     "opciones": [
+      "ambas",
+      "solo distancia",
+      "solo pisos",
+      "ninguna"
+     ],
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "Hay 2 variables más el intercepto: gl = 28 − 2 − 1 = <b>25</b>.",
+    "En la salida de R, t value = Estimate / Std. Error, que es el t para H₀: βⱼ = 0. Para el intercepto: 8.09/1.288 = <b>6.281</b>.",
+    "Se despeja el error estándar: 2.695/5.65 = <b>0.477</b>.",
+    "Se despeja el coeficiente: 0.38·1.284 = <b>0.488</b>. Tiene el mismo signo que su t.",
+    "Se compara |t| con 2.06: |5.65| &gt; 2.06 y |1.284| &lt; 2.06. Resultado: <b>solo distancia</b>."
+   ]
+  }
+ ],
+ "unacola": [
+  {
+   "id": "UC1",
+   "tipo": "unacola",
+   "dir": ">",
+   "txt": "un repelente alarga la protección (minutos por gramo)",
+   "a0": 0,
+   "b": 1.242,
+   "se": 0.315,
+   "gl": 120,
+   "alfa": 0.05,
+   "c1": 1.6577,
+   "c2": 1.9799,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β > 0",
+     "opciones": [
+      "β > 0",
+      "β < 0",
+      "β ≠ 0"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 3.942857,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t > 1.658",
+     "opciones": [
+      "t < −1.658",
+      "t > 1.658",
+      "|t| > 1.658"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &gt; 0</b>, contra H₀: β = 0 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (1.242 − 0)/0.315 = <b>3.943</b>.",
+    "Toda la probabilidad α = 5% va en la cola derecha: se rechaza si <b>t &gt; 1.658</b>.",
+    "Una cola: <b>sí</b> se rechaza. Dos colas (crítico 1.98): <b>sí</b> se rechaza.",
+    "Ambos tests llevan a la misma decisión."
+   ]
+  },
+  {
+   "id": "UC2",
+   "tipo": "unacola",
+   "dir": "<",
+   "txt": "la altitud reduce la temperatura (°C por cada 100 m)",
+   "a0": 0,
+   "b": -1.59,
+   "se": 0.861,
+   "gl": 45,
+   "alfa": 0.05,
+   "c1": 1.6794,
+   "c2": 2.0141,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β < 0",
+     "opciones": [
+      "β > 0",
+      "β < 0",
+      "β ≠ 0"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": -1.84669,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t < −1.679",
+     "opciones": [
+      "t < −1.679",
+      "t > 1.679",
+      "|t| > 1.679"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &lt; 0</b>, contra H₀: β = 0 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (-1.59 − 0)/0.861 = <b>-1.847</b>.",
+    "Toda la probabilidad α = 5% va en la cola izquierda: se rechaza si <b>t &lt; −1.679</b>.",
+    "Una cola: <b>sí</b> se rechaza. Dos colas (crítico 2.014): <b>no</b> se rechaza.",
+    "Con una cola se rechaza y con dos no: la alternativa se elige <em>antes</em> de mirar los datos."
+   ]
+  },
+  {
+   "id": "UC3",
+   "tipo": "unacola",
+   "dir": ">",
+   "txt": "cada litro de riego aporta más de 2 kilos de paltas",
+   "a0": 2,
+   "b": 2.283,
+   "se": 0.144,
+   "gl": 45,
+   "alfa": 0.01,
+   "c1": 2.4121,
+   "c2": 2.6896,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β > 2",
+     "opciones": [
+      "β > 2",
+      "β < 2",
+      "β ≠ 2"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 1.965278,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t > 2.412",
+     "opciones": [
+      "t > 2.412",
+      "t < −2.412",
+      "|t| > 2.412"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &gt; 2</b>, contra H₀: β = 2 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (2.283 − 2)/0.144 = <b>1.965</b>.",
+    "Toda la probabilidad α = 1% va en la cola derecha: se rechaza si <b>t &gt; 2.412</b>.",
+    "Una cola: <b>no</b> se rechaza. Dos colas (crítico 2.69): <b>no</b> se rechaza.",
+    "Ambos tests llevan a la misma decisión."
+   ]
+  },
+  {
+   "id": "UC4",
+   "tipo": "unacola",
+   "dir": "<",
+   "txt": "cada hora de ensayo reduce los errores en más de 1.5",
+   "a0": -1.5,
+   "b": 0.324,
+   "se": 0.634,
+   "gl": 22,
+   "alfa": 0.1,
+   "c1": 1.3212,
+   "c2": 1.7171,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β < -1.5",
+     "opciones": [
+      "β > -1.5",
+      "β < -1.5",
+      "β ≠ -1.5"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 2.876972,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t < −1.321",
+     "opciones": [
+      "t > 1.321",
+      "t < −1.321",
+      "|t| > 1.321"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &lt; -1.5</b>, contra H₀: β = -1.5 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (0.324 − (-1.5))/0.634 = <b>2.877</b>.",
+    "Toda la probabilidad α = 10% va en la cola izquierda: se rechaza si <b>t &lt; −1.321</b>.",
+    "Una cola: <b>no</b> se rechaza. Dos colas (crítico 1.717): <b>sí</b> se rechaza.",
+    "El estimador apunta al lado contrario de H₁: con una cola nunca se rechaza, aunque |t| sea grande."
+   ]
+  },
+  {
+   "id": "UC5",
+   "tipo": "unacola",
+   "dir": ">",
+   "txt": "cada mes de rehabilitación suma más de 4 puntos de movilidad",
+   "a0": 4,
+   "b": 5.514,
+   "se": 0.505,
+   "gl": 90,
+   "alfa": 0.05,
+   "c1": 1.662,
+   "c2": 1.9867,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β > 4",
+     "opciones": [
+      "β > 4",
+      "β < 4",
+      "β ≠ 4"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 2.99802,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t > 1.662",
+     "opciones": [
+      "t > 1.662",
+      "t < −1.662",
+      "|t| > 1.662"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &gt; 4</b>, contra H₀: β = 4 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (5.514 − 4)/0.505 = <b>2.998</b>.",
+    "Toda la probabilidad α = 5% va en la cola derecha: se rechaza si <b>t &gt; 1.662</b>.",
+    "Una cola: <b>sí</b> se rechaza. Dos colas (crítico 1.987): <b>sí</b> se rechaza.",
+    "Ambos tests llevan a la misma decisión."
+   ]
+  },
+  {
+   "id": "UC6",
+   "tipo": "unacola",
+   "dir": "<",
+   "txt": "cada día de lluvia resta más de 10 visitantes al parque",
+   "a0": -10,
+   "b": -12.746,
+   "se": 1.51,
+   "gl": 120,
+   "alfa": 0.05,
+   "c1": 1.6577,
+   "c2": 1.9799,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β < -10",
+     "opciones": [
+      "β > -10",
+      "β < -10",
+      "β ≠ -10"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": -1.818543,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t < −1.658",
+     "opciones": [
+      "t < −1.658",
+      "t > 1.658",
+      "|t| > 1.658"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &lt; -10</b>, contra H₀: β = -10 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (-12.746 − (-10))/1.51 = <b>-1.819</b>.",
+    "Toda la probabilidad α = 5% va en la cola izquierda: se rechaza si <b>t &lt; −1.658</b>.",
+    "Una cola: <b>sí</b> se rechaza. Dos colas (crítico 1.98): <b>no</b> se rechaza.",
+    "Con una cola se rechaza y con dos no: la alternativa se elige <em>antes</em> de mirar los datos."
+   ]
+  },
+  {
+   "id": "UC7",
+   "tipo": "unacola",
+   "dir": ">",
+   "txt": "el sueño mejora el puntaje de memoria (puntos por hora)",
+   "a0": 0,
+   "b": 0.337,
+   "se": 0.691,
+   "gl": 45,
+   "alfa": 0.1,
+   "c1": 1.3006,
+   "c2": 1.6794,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β > 0",
+     "opciones": [
+      "β > 0",
+      "β < 0",
+      "β ≠ 0"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 0.487699,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t > 1.301",
+     "opciones": [
+      "t < −1.301",
+      "t > 1.301",
+      "|t| > 1.301"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &gt; 0</b>, contra H₀: β = 0 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (0.337 − 0)/0.691 = <b>0.488</b>.",
+    "Toda la probabilidad α = 10% va en la cola derecha: se rechaza si <b>t &gt; 1.301</b>.",
+    "Una cola: <b>no</b> se rechaza. Dos colas (crítico 1.679): <b>no</b> se rechaza.",
+    "Ambos tests llevan a la misma decisión."
+   ]
+  },
+  {
+   "id": "UC8",
+   "tipo": "unacola",
+   "dir": ">",
+   "txt": "un repelente alarga la protección (minutos por gramo)",
+   "a0": 0,
+   "b": -0.992,
+   "se": 0.359,
+   "gl": 90,
+   "alfa": 0.01,
+   "c1": 2.3685,
+   "c2": 2.6316,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β > 0",
+     "opciones": [
+      "β > 0",
+      "β < 0",
+      "β ≠ 0"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": -2.763231,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t > 2.368",
+     "opciones": [
+      "t > 2.368",
+      "t < −2.368",
+      "|t| > 2.368"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &gt; 0</b>, contra H₀: β = 0 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (-0.992 − 0)/0.359 = <b>-2.763</b>.",
+    "Toda la probabilidad α = 1% va en la cola derecha: se rechaza si <b>t &gt; 2.368</b>.",
+    "Una cola: <b>no</b> se rechaza. Dos colas (crítico 2.632): <b>sí</b> se rechaza.",
+    "El estimador apunta al lado contrario de H₁: con una cola nunca se rechaza, aunque |t| sea grande."
+   ]
+  },
+  {
+   "id": "UC9",
+   "tipo": "unacola",
+   "dir": "<",
+   "txt": "la altitud reduce la temperatura (°C por cada 100 m)",
+   "a0": 0,
+   "b": -2.332,
+   "se": 0.608,
+   "gl": 30,
+   "alfa": 0.01,
+   "c1": 2.4573,
+   "c2": 2.75,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β < 0",
+     "opciones": [
+      "β > 0",
+      "β < 0",
+      "β ≠ 0"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": -3.835526,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t < −2.457",
+     "opciones": [
+      "t < −2.457",
+      "t > 2.457",
+      "|t| > 2.457"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &lt; 0</b>, contra H₀: β = 0 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (-2.332 − 0)/0.608 = <b>-3.836</b>.",
+    "Toda la probabilidad α = 1% va en la cola izquierda: se rechaza si <b>t &lt; −2.457</b>.",
+    "Una cola: <b>sí</b> se rechaza. Dos colas (crítico 2.75): <b>sí</b> se rechaza.",
+    "Ambos tests llevan a la misma decisión."
+   ]
+  },
+  {
+   "id": "UC10",
+   "tipo": "unacola",
+   "dir": ">",
+   "txt": "cada litro de riego aporta más de 2 kilos de paltas",
+   "a0": 2,
+   "b": 3.144,
+   "se": 0.629,
+   "gl": 120,
+   "alfa": 0.05,
+   "c1": 1.6577,
+   "c2": 1.9799,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β > 2",
+     "opciones": [
+      "β > 2",
+      "β < 2",
+      "β ≠ 2"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 1.81876,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t > 1.658",
+     "opciones": [
+      "t < −1.658",
+      "t > 1.658",
+      "|t| > 1.658"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &gt; 2</b>, contra H₀: β = 2 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (3.144 − 2)/0.629 = <b>1.819</b>.",
+    "Toda la probabilidad α = 5% va en la cola derecha: se rechaza si <b>t &gt; 1.658</b>.",
+    "Una cola: <b>sí</b> se rechaza. Dos colas (crítico 1.98): <b>no</b> se rechaza.",
+    "Con una cola se rechaza y con dos no: la alternativa se elige <em>antes</em> de mirar los datos."
+   ]
+  },
+  {
+   "id": "UC11",
+   "tipo": "unacola",
+   "dir": "<",
+   "txt": "cada hora de ensayo reduce los errores en más de 1.5",
+   "a0": -1.5,
+   "b": -1.686,
+   "se": 0.504,
+   "gl": 60,
+   "alfa": 0.01,
+   "c1": 2.3901,
+   "c2": 2.6603,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β < -1.5",
+     "opciones": [
+      "β > -1.5",
+      "β < -1.5",
+      "β ≠ -1.5"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": -0.369048,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t < −2.39",
+     "opciones": [
+      "t < −2.39",
+      "t > 2.39",
+      "|t| > 2.39"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &lt; -1.5</b>, contra H₀: β = -1.5 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (-1.686 − (-1.5))/0.504 = <b>-0.369</b>.",
+    "Toda la probabilidad α = 1% va en la cola izquierda: se rechaza si <b>t &lt; −2.39</b>.",
+    "Una cola: <b>no</b> se rechaza. Dos colas (crítico 2.66): <b>no</b> se rechaza.",
+    "Ambos tests llevan a la misma decisión."
+   ]
+  },
+  {
+   "id": "UC12",
+   "tipo": "unacola",
+   "dir": ">",
+   "txt": "cada mes de rehabilitación suma más de 4 puntos de movilidad",
+   "a0": 4,
+   "b": 1.898,
+   "se": 0.773,
+   "gl": 45,
+   "alfa": 0.05,
+   "c1": 1.6794,
+   "c2": 2.0141,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β > 4",
+     "opciones": [
+      "β > 4",
+      "β < 4",
+      "β ≠ 4"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": -2.719276,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t > 1.679",
+     "opciones": [
+      "t > 1.679",
+      "t < −1.679",
+      "|t| > 1.679"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &gt; 4</b>, contra H₀: β = 4 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (1.898 − 4)/0.773 = <b>-2.719</b>.",
+    "Toda la probabilidad α = 5% va en la cola derecha: se rechaza si <b>t &gt; 1.679</b>.",
+    "Una cola: <b>no</b> se rechaza. Dos colas (crítico 2.014): <b>sí</b> se rechaza.",
+    "El estimador apunta al lado contrario de H₁: con una cola nunca se rechaza, aunque |t| sea grande."
+   ]
+  },
+  {
+   "id": "UC13",
+   "tipo": "unacola",
+   "dir": "<",
+   "txt": "cada día de lluvia resta más de 10 visitantes al parque",
+   "a0": -10,
+   "b": -11.556,
+   "se": 0.353,
+   "gl": 120,
+   "alfa": 0.01,
+   "c1": 2.3578,
+   "c2": 2.6174,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β < -10",
+     "opciones": [
+      "β > -10",
+      "β < -10",
+      "β ≠ -10"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": -4.407932,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t < −2.358",
+     "opciones": [
+      "t > 2.358",
+      "t < −2.358",
+      "|t| > 2.358"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &lt; -10</b>, contra H₀: β = -10 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (-11.556 − (-10))/0.353 = <b>-4.408</b>.",
+    "Toda la probabilidad α = 1% va en la cola izquierda: se rechaza si <b>t &lt; −2.358</b>.",
+    "Una cola: <b>sí</b> se rechaza. Dos colas (crítico 2.617): <b>sí</b> se rechaza.",
+    "Ambos tests llevan a la misma decisión."
+   ]
+  },
+  {
+   "id": "UC14",
+   "tipo": "unacola",
+   "dir": ">",
+   "txt": "el sueño mejora el puntaje de memoria (puntos por hora)",
+   "a0": 0,
+   "b": 1.982,
+   "se": 0.777,
+   "gl": 45,
+   "alfa": 0.01,
+   "c1": 2.4121,
+   "c2": 2.6896,
+   "preguntas": [
+    {
+     "k": "h1",
+     "lab": "Hipótesis alternativa",
+     "ans": "β > 0",
+     "opciones": [
+      "β > 0",
+      "β < 0",
+      "β ≠ 0"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 2.550837,
+     "dec": 3,
+     "pts": 3
+    },
+    {
+     "k": "zona",
+     "lab": "Zona de rechazo",
+     "ans": "t > 2.412",
+     "opciones": [
+      "t > 2.412",
+      "t < −2.412",
+      "|t| > 2.412"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ con una cola?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "dec2",
+     "lab": "¿Y con un test de dos colas?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Lo que se quiere respaldar con los datos va en la alternativa: H₁: <b>β &gt; 0</b>, contra H₀: β = 0 (Clase 7, lámina 18).",
+    "t = (β̂ − a)/se = (1.982 − 0)/0.777 = <b>2.551</b>.",
+    "Toda la probabilidad α = 1% va en la cola derecha: se rechaza si <b>t &gt; 2.412</b>.",
+    "Una cola: <b>sí</b> se rechaza. Dos colas (crítico 2.69): <b>no</b> se rechaza.",
+    "Con una cola se rechaza y con dos no: la alternativa se elige <em>antes</em> de mirar los datos."
+   ]
+  }
+ ],
+ "vcovr": [
+  {
+   "id": "VC1",
+   "tipo": "vcovr",
+   "y": "puntaje en un test de inglés",
+   "uni": "horas semanales",
+   "noms": [
+    "(Intercept)",
+    "h_solo",
+    "h_grupo",
+    "h_tutor"
+   ],
+   "b": [
+    12.02,
+    4.42,
+    2.34,
+    4.75
+   ],
+   "V": [
+    [
+     6.3132,
+     0.4766,
+     0.021,
+     0.1841
+    ],
+    [
+     0.4766,
+     0.1534,
+     0.0393,
+     -0.0107
+    ],
+    [
+     0.021,
+     0.0393,
+     0.1663,
+     0.0012
+    ],
+    [
+     0.1841,
+     -0.0107,
+     0.0012,
+     0.033
+    ]
+   ],
+   "gl": 56,
+   "crit": 2.0032,
+   "i": 1,
+   "j": 2,
+   "c": 1,
+   "preguntas": [
+    {
+     "k": "cov",
+     "lab": "Cov estimada entre los coeficientes de h_solo y h_grupo",
+     "ans": 0.0393,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "th",
+     "lab": "θ̂ (la combinación que se testea)",
+     "ans": 2.08,
+     "dec": 2,
+     "pts": 2
+    },
+    {
+     "k": "var",
+     "lab": "Var(θ̂)",
+     "ans": 0.2411,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 4.23609,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "La covarianza está en la fila h_solo y la columna h_grupo: <b>0.0393</b>. En la diagonal están las varianzas: 0.1534 y 0.1663.",
+    "H₀ equivale a θ = β(h_solo) − β(h_grupo) = 0, con θ̂ = 4.42 − 2.34 = <b>2.08</b>.",
+    "Var(θ̂) = 0.1534 + 0.1663 − 2·0.0393 = <b>0.2411</b> (Clase 8, láminas 2 y 3).",
+    "t = 2.08/√0.2411 = 2.08/0.491 = <b>4.24</b>.",
+    "|t| &gt; 2.003: <b>se rechaza</b> H₀."
+   ]
+  },
+  {
+   "id": "VC2",
+   "tipo": "vcovr",
+   "y": "altura de una planta (cm)",
+   "uni": "gramos",
+   "noms": [
+    "(Intercept)",
+    "abono_A",
+    "abono_B",
+    "abono_C"
+   ],
+   "b": [
+    23.34,
+    3.4,
+    4.44,
+    3.95
+   ],
+   "V": [
+    [
+     5.4075,
+     0.0949,
+     -0.141,
+     0.1889
+    ],
+    [
+     0.0949,
+     0.449,
+     0.0642,
+     -0.0571
+    ],
+    [
+     -0.141,
+     0.0642,
+     0.3284,
+     -0.1329
+    ],
+    [
+     0.1889,
+     -0.0571,
+     -0.1329,
+     0.2699
+    ]
+   ],
+   "gl": 146,
+   "crit": 1.9763,
+   "i": 2,
+   "j": 3,
+   "c": 1,
+   "preguntas": [
+    {
+     "k": "cov",
+     "lab": "Cov estimada entre los coeficientes de abono_B y abono_C",
+     "ans": -0.1329,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "th",
+     "lab": "θ̂ (la combinación que se testea)",
+     "ans": 0.49,
+     "dec": 2,
+     "pts": 2
+    },
+    {
+     "k": "var",
+     "lab": "Var(θ̂)",
+     "ans": 0.8641,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 0.52713,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "La covarianza está en la fila abono_B y la columna abono_C: <b>-0.1329</b>. En la diagonal están las varianzas: 0.3284 y 0.2699.",
+    "H₀ equivale a θ = β(abono_B) − β(abono_C) = 0, con θ̂ = 4.44 − 3.95 = <b>0.49</b>.",
+    "Var(θ̂) = 0.3284 + 0.2699 − 2·(-0.1329) = <b>0.8641</b> (Clase 8, láminas 2 y 3).",
+    "t = 0.49/√0.8641 = 0.49/0.9296 = <b>0.53</b>.",
+    "|t| &lt; 1.976: <b>no se rechaza</b> H₀."
+   ]
+  },
+  {
+   "id": "VC3",
+   "tipo": "vcovr",
+   "y": "firmas reunidas en una campaña",
+   "uni": "horas",
+   "noms": [
+    "(Intercept)",
+    "h_calle",
+    "h_puerta",
+    "h_redes"
+   ],
+   "b": [
+    10.97,
+    3.79,
+    4.61,
+    1.18
+   ],
+   "V": [
+    [
+     8.7781,
+     0.1555,
+     -0.1461,
+     -0.0953
+    ],
+    [
+     0.1555,
+     0.0245,
+     0.0021,
+     -0.0345
+    ],
+    [
+     -0.1461,
+     0.0021,
+     0.0672,
+     0.025
+    ],
+    [
+     -0.0953,
+     -0.0345,
+     0.025,
+     0.3836
+    ]
+   ],
+   "gl": 146,
+   "crit": 1.9763,
+   "i": 1,
+   "j": 3,
+   "c": 1,
+   "preguntas": [
+    {
+     "k": "cov",
+     "lab": "Cov estimada entre los coeficientes de h_calle y h_redes",
+     "ans": -0.0345,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "th",
+     "lab": "θ̂ (la combinación que se testea)",
+     "ans": 2.61,
+     "dec": 2,
+     "pts": 2
+    },
+    {
+     "k": "var",
+     "lab": "Var(θ̂)",
+     "ans": 0.4771,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 3.77864,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "La covarianza está en la fila h_calle y la columna h_redes: <b>-0.0345</b>. En la diagonal están las varianzas: 0.0245 y 0.3836.",
+    "H₀ equivale a θ = β(h_calle) − β(h_redes) = 0, con θ̂ = 3.79 − 1.18 = <b>2.61</b>.",
+    "Var(θ̂) = 0.0245 + 0.3836 − 2·(-0.0345) = <b>0.4771</b> (Clase 8, láminas 2 y 3).",
+    "t = 2.61/√0.4771 = 2.61/0.6907 = <b>3.78</b>.",
+    "|t| &gt; 1.976: <b>se rechaza</b> H₀."
+   ]
+  },
+  {
+   "id": "VC4",
+   "tipo": "vcovr",
+   "y": "kilos de paltas por árbol",
+   "uni": "decenas de litros",
+   "noms": [
+    "(Intercept)",
+    "riego_am",
+    "riego_pm",
+    "lluvia"
+   ],
+   "b": [
+    15.4,
+    1.77,
+    1.7,
+    4.32
+   ],
+   "V": [
+    [
+     3.0265,
+     -0.5018,
+     -0.3134,
+     -0.2479
+    ],
+    [
+     -0.5018,
+     0.3587,
+     0.1276,
+     0.1007
+    ],
+    [
+     -0.3134,
+     0.1276,
+     0.1839,
+     0.0673
+    ],
+    [
+     -0.2479,
+     0.1007,
+     0.0673,
+     0.1017
+    ]
+   ],
+   "gl": 46,
+   "crit": 2.0129,
+   "i": 3,
+   "j": 2,
+   "c": 2,
+   "preguntas": [
+    {
+     "k": "cov",
+     "lab": "Cov estimada entre los coeficientes de lluvia y riego_pm",
+     "ans": 0.0673,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "th",
+     "lab": "θ̂ (la combinación que se testea)",
+     "ans": 0.92,
+     "dec": 2,
+     "pts": 2
+    },
+    {
+     "k": "var",
+     "lab": "Var(θ̂)",
+     "ans": 0.5681,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 1.22061,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "La covarianza está en la fila lluvia y la columna riego_pm: <b>0.0673</b>. En la diagonal están las varianzas: 0.1017 y 0.1839.",
+    "H₀ equivale a θ = β(lluvia) − 2·β(riego_pm) = 0, con θ̂ = 4.32 − 2·1.7 = <b>0.92</b>.",
+    "Var(θ̂) = 0.1017 + 2²·0.1839 − 4·0.0673 = <b>0.5681</b> (Clase 8, láminas 6 y 7).",
+    "t = 0.92/√0.5681 = 0.92/0.7537 = <b>1.22</b>.",
+    "|t| &lt; 2.013: <b>no se rechaza</b> H₀."
+   ]
+  },
+  {
+   "id": "VC5",
+   "tipo": "vcovr",
+   "y": "resistencia de un corredor (min)",
+   "uni": "kilómetros",
+   "noms": [
+    "(Intercept)",
+    "km_llano",
+    "km_cerro",
+    "km_pista"
+   ],
+   "b": [
+    16.03,
+    1.4,
+    2.98,
+    3.7
+   ],
+   "V": [
+    [
+     3.6341,
+     -0.0733,
+     0.4229,
+     -0.0522
+    ],
+    [
+     -0.0733,
+     0.0611,
+     -0.0157,
+     0.0245
+    ],
+    [
+     0.4229,
+     -0.0157,
+     0.3125,
+     -0.0484
+    ],
+    [
+     -0.0522,
+     0.0245,
+     -0.0484,
+     0.2082
+    ]
+   ],
+   "gl": 146,
+   "crit": 1.9763,
+   "i": 1,
+   "j": 2,
+   "c": 1,
+   "preguntas": [
+    {
+     "k": "cov",
+     "lab": "Cov estimada entre los coeficientes de km_llano y km_cerro",
+     "ans": -0.0157,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "th",
+     "lab": "θ̂ (la combinación que se testea)",
+     "ans": -1.58,
+     "dec": 2,
+     "pts": 2
+    },
+    {
+     "k": "var",
+     "lab": "Var(θ̂)",
+     "ans": 0.405,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": -2.48273,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "La covarianza está en la fila km_llano y la columna km_cerro: <b>-0.0157</b>. En la diagonal están las varianzas: 0.0611 y 0.3125.",
+    "H₀ equivale a θ = β(km_llano) − β(km_cerro) = 0, con θ̂ = 1.4 − 2.98 = <b>-1.58</b>.",
+    "Var(θ̂) = 0.0611 + 0.3125 − 2·(-0.0157) = <b>0.405</b> (Clase 8, láminas 2 y 3).",
+    "t = -1.58/√0.405 = -1.58/0.6364 = <b>-2.48</b>.",
+    "|t| &gt; 1.976: <b>se rechaza</b> H₀."
+   ]
+  },
+  {
+   "id": "VC6",
+   "tipo": "vcovr",
+   "y": "masa muscular ganada (g)",
+   "uni": "gramos diarios",
+   "noms": [
+    "(Intercept)",
+    "prot_animal",
+    "prot_vegetal",
+    "prot_polvo"
+   ],
+   "b": [
+    10.66,
+    4.11,
+    1.01,
+    0.86
+   ],
+   "V": [
+    [
+     6.6067,
+     0.1492,
+     -0.1278,
+     0.4211
+    ],
+    [
+     0.1492,
+     0.0722,
+     0.0185,
+     0.04
+    ],
+    [
+     -0.1278,
+     0.0185,
+     0.0276,
+     0.025
+    ],
+    [
+     0.4211,
+     0.04,
+     0.025,
+     0.1625
+    ]
+   ],
+   "gl": 36,
+   "crit": 2.0281,
+   "i": 2,
+   "j": 3,
+   "c": 1,
+   "preguntas": [
+    {
+     "k": "cov",
+     "lab": "Cov estimada entre los coeficientes de prot_vegetal y prot_polvo",
+     "ans": 0.025,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "th",
+     "lab": "θ̂ (la combinación que se testea)",
+     "ans": 0.15,
+     "dec": 2,
+     "pts": 2
+    },
+    {
+     "k": "var",
+     "lab": "Var(θ̂)",
+     "ans": 0.1401,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 0.40075,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "La covarianza está en la fila prot_vegetal y la columna prot_polvo: <b>0.025</b>. En la diagonal están las varianzas: 0.0276 y 0.1625.",
+    "H₀ equivale a θ = β(prot_vegetal) − β(prot_polvo) = 0, con θ̂ = 1.01 − 0.86 = <b>0.15</b>.",
+    "Var(θ̂) = 0.0276 + 0.1625 − 2·0.025 = <b>0.1401</b> (Clase 8, láminas 2 y 3).",
+    "t = 0.15/√0.1401 = 0.15/0.3743 = <b>0.4</b>.",
+    "|t| &lt; 2.028: <b>no se rechaza</b> H₀."
+   ]
+  },
+  {
+   "id": "VC7",
+   "tipo": "vcovr",
+   "y": "puntaje en un test de inglés",
+   "uni": "horas semanales",
+   "noms": [
+    "(Intercept)",
+    "h_solo",
+    "h_grupo",
+    "h_tutor"
+   ],
+   "b": [
+    25.77,
+    0.4,
+    2.76,
+    4.64
+   ],
+   "V": [
+    [
+     3.7068,
+     -0.1883,
+     0.0975,
+     0.078
+    ],
+    [
+     -0.1883,
+     0.1162,
+     -0.0321,
+     0.0438
+    ],
+    [
+     0.0975,
+     -0.0321,
+     0.4057,
+     0.1848
+    ],
+    [
+     0.078,
+     0.0438,
+     0.1848,
+     0.4003
+    ]
+   ],
+   "gl": 56,
+   "crit": 2.0032,
+   "i": 3,
+   "j": 2,
+   "c": 1,
+   "preguntas": [
+    {
+     "k": "cov",
+     "lab": "Cov estimada entre los coeficientes de h_tutor y h_grupo",
+     "ans": 0.1848,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "th",
+     "lab": "θ̂ (la combinación que se testea)",
+     "ans": 1.88,
+     "dec": 2,
+     "pts": 2
+    },
+    {
+     "k": "var",
+     "lab": "Var(θ̂)",
+     "ans": 0.4364,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 2.84587,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "La covarianza está en la fila h_tutor y la columna h_grupo: <b>0.1848</b>. En la diagonal están las varianzas: 0.4003 y 0.4057.",
+    "H₀ equivale a θ = β(h_tutor) − β(h_grupo) = 0, con θ̂ = 4.64 − 2.76 = <b>1.88</b>.",
+    "Var(θ̂) = 0.4003 + 0.4057 − 2·0.1848 = <b>0.4364</b> (Clase 8, láminas 2 y 3).",
+    "t = 1.88/√0.4364 = 1.88/0.6606 = <b>2.85</b>.",
+    "|t| &gt; 2.003: <b>se rechaza</b> H₀."
+   ]
+  },
+  {
+   "id": "VC8",
+   "tipo": "vcovr",
+   "y": "altura de una planta (cm)",
+   "uni": "gramos",
+   "noms": [
+    "(Intercept)",
+    "abono_A",
+    "abono_B",
+    "abono_C"
+   ],
+   "b": [
+    36.72,
+    3.3,
+    1.21,
+    1.9
+   ],
+   "V": [
+    [
+     7.9103,
+     0.3363,
+     -0.2911,
+     0.337
+    ],
+    [
+     0.3363,
+     0.1115,
+     -0.033,
+     -0.0075
+    ],
+    [
+     -0.2911,
+     -0.033,
+     0.049,
+     -0.0404
+    ],
+    [
+     0.337,
+     -0.0075,
+     -0.0404,
+     0.4021
+    ]
+   ],
+   "gl": 46,
+   "crit": 2.0129,
+   "i": 1,
+   "j": 2,
+   "c": 2,
+   "preguntas": [
+    {
+     "k": "cov",
+     "lab": "Cov estimada entre los coeficientes de abono_A y abono_B",
+     "ans": -0.033,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "th",
+     "lab": "θ̂ (la combinación que se testea)",
+     "ans": 0.88,
+     "dec": 2,
+     "pts": 2
+    },
+    {
+     "k": "var",
+     "lab": "Var(θ̂)",
+     "ans": 0.4395,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 1.3274,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "La covarianza está en la fila abono_A y la columna abono_B: <b>-0.033</b>. En la diagonal están las varianzas: 0.1115 y 0.049.",
+    "H₀ equivale a θ = β(abono_A) − 2·β(abono_B) = 0, con θ̂ = 3.3 − 2·1.21 = <b>0.88</b>.",
+    "Var(θ̂) = 0.1115 + 2²·0.049 − 4·(-0.033) = <b>0.4395</b> (Clase 8, láminas 6 y 7).",
+    "t = 0.88/√0.4395 = 0.88/0.6629 = <b>1.33</b>.",
+    "|t| &lt; 2.013: <b>no se rechaza</b> H₀."
+   ]
+  },
+  {
+   "id": "VC9",
+   "tipo": "vcovr",
+   "y": "firmas reunidas en una campaña",
+   "uni": "horas",
+   "noms": [
+    "(Intercept)",
+    "h_calle",
+    "h_puerta",
+    "h_redes"
+   ],
+   "b": [
+    30.47,
+    0.73,
+    4.93,
+    2.37
+   ],
+   "V": [
+    [
+     4.2863,
+     -0.1165,
+     -0.2937,
+     -0.3463
+    ],
+    [
+     -0.1165,
+     0.105,
+     0.0865,
+     -0.0399
+    ],
+    [
+     -0.2937,
+     0.0865,
+     0.2925,
+     0.0443
+    ],
+    [
+     -0.3463,
+     -0.0399,
+     0.0443,
+     0.416
+    ]
+   ],
+   "gl": 96,
+   "crit": 1.985,
+   "i": 2,
+   "j": 3,
+   "c": 1,
+   "preguntas": [
+    {
+     "k": "cov",
+     "lab": "Cov estimada entre los coeficientes de h_puerta y h_redes",
+     "ans": 0.0443,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "th",
+     "lab": "θ̂ (la combinación que se testea)",
+     "ans": 2.56,
+     "dec": 2,
+     "pts": 2
+    },
+    {
+     "k": "var",
+     "lab": "Var(θ̂)",
+     "ans": 0.6199,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 3.25147,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "La covarianza está en la fila h_puerta y la columna h_redes: <b>0.0443</b>. En la diagonal están las varianzas: 0.2925 y 0.416.",
+    "H₀ equivale a θ = β(h_puerta) − β(h_redes) = 0, con θ̂ = 4.93 − 2.37 = <b>2.56</b>.",
+    "Var(θ̂) = 0.2925 + 0.416 − 2·0.0443 = <b>0.6199</b> (Clase 8, láminas 2 y 3).",
+    "t = 2.56/√0.6199 = 2.56/0.7873 = <b>3.25</b>.",
+    "|t| &gt; 1.985: <b>se rechaza</b> H₀."
+   ]
+  },
+  {
+   "id": "VC10",
+   "tipo": "vcovr",
+   "y": "kilos de paltas por árbol",
+   "uni": "decenas de litros",
+   "noms": [
+    "(Intercept)",
+    "riego_am",
+    "riego_pm",
+    "lluvia"
+   ],
+   "b": [
+    20.55,
+    2.21,
+    4.05,
+    2.47
+   ],
+   "V": [
+    [
+     6.3402,
+     0.0569,
+     -0.2642,
+     -0.124
+    ],
+    [
+     0.0569,
+     0.0267,
+     0.0212,
+     -0.0461
+    ],
+    [
+     -0.2642,
+     0.0212,
+     0.1515,
+     0.0429
+    ],
+    [
+     -0.124,
+     -0.0461,
+     0.0429,
+     0.3657
+    ]
+   ],
+   "gl": 76,
+   "crit": 1.9917,
+   "i": 1,
+   "j": 3,
+   "c": 1,
+   "preguntas": [
+    {
+     "k": "cov",
+     "lab": "Cov estimada entre los coeficientes de riego_am y lluvia",
+     "ans": -0.0461,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "th",
+     "lab": "θ̂ (la combinación que se testea)",
+     "ans": -0.26,
+     "dec": 2,
+     "pts": 2
+    },
+    {
+     "k": "var",
+     "lab": "Var(θ̂)",
+     "ans": 0.4846,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": -0.37349,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "La covarianza está en la fila riego_am y la columna lluvia: <b>-0.0461</b>. En la diagonal están las varianzas: 0.0267 y 0.3657.",
+    "H₀ equivale a θ = β(riego_am) − β(lluvia) = 0, con θ̂ = 2.21 − 2.47 = <b>-0.26</b>.",
+    "Var(θ̂) = 0.0267 + 0.3657 − 2·(-0.0461) = <b>0.4846</b> (Clase 8, láminas 2 y 3).",
+    "t = -0.26/√0.4846 = -0.26/0.6961 = <b>-0.37</b>.",
+    "|t| &lt; 1.992: <b>no se rechaza</b> H₀."
+   ]
+  },
+  {
+   "id": "VC11",
+   "tipo": "vcovr",
+   "y": "resistencia de un corredor (min)",
+   "uni": "kilómetros",
+   "noms": [
+    "(Intercept)",
+    "km_llano",
+    "km_cerro",
+    "km_pista"
+   ],
+   "b": [
+    20.95,
+    1.02,
+    1.41,
+    3.34
+   ],
+   "V": [
+    [
+     2.4808,
+     0.0937,
+     0.16,
+     0.3531
+    ],
+    [
+     0.0937,
+     0.4052,
+     0.0801,
+     -0.1734
+    ],
+    [
+     0.16,
+     0.0801,
+     0.071,
+     0.0139
+    ],
+    [
+     0.3531,
+     -0.1734,
+     0.0139,
+     0.4446
+    ]
+   ],
+   "gl": 46,
+   "crit": 2.0129,
+   "i": 3,
+   "j": 2,
+   "c": 1,
+   "preguntas": [
+    {
+     "k": "cov",
+     "lab": "Cov estimada entre los coeficientes de km_pista y km_cerro",
+     "ans": 0.0139,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "th",
+     "lab": "θ̂ (la combinación que se testea)",
+     "ans": 1.93,
+     "dec": 2,
+     "pts": 2
+    },
+    {
+     "k": "var",
+     "lab": "Var(θ̂)",
+     "ans": 0.4878,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": 2.76335,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "La covarianza está en la fila km_pista y la columna km_cerro: <b>0.0139</b>. En la diagonal están las varianzas: 0.4446 y 0.071.",
+    "H₀ equivale a θ = β(km_pista) − β(km_cerro) = 0, con θ̂ = 3.34 − 1.41 = <b>1.93</b>.",
+    "Var(θ̂) = 0.4446 + 0.071 − 2·0.0139 = <b>0.4878</b> (Clase 8, láminas 2 y 3).",
+    "t = 1.93/√0.4878 = 1.93/0.6984 = <b>2.76</b>.",
+    "|t| &gt; 2.013: <b>se rechaza</b> H₀."
+   ]
+  },
+  {
+   "id": "VC12",
+   "tipo": "vcovr",
+   "y": "masa muscular ganada (g)",
+   "uni": "gramos diarios",
+   "noms": [
+    "(Intercept)",
+    "prot_animal",
+    "prot_vegetal",
+    "prot_polvo"
+   ],
+   "b": [
+    13.49,
+    2.64,
+    1.51,
+    4.88
+   ],
+   "V": [
+    [
+     2.3481,
+     0.4027,
+     -0.2579,
+     0.31
+    ],
+    [
+     0.4027,
+     0.322,
+     -0.0269,
+     0.1382
+    ],
+    [
+     -0.2579,
+     -0.0269,
+     0.14,
+     0.0505
+    ],
+    [
+     0.31,
+     0.1382,
+     0.0505,
+     0.4187
+    ]
+   ],
+   "gl": 96,
+   "crit": 1.985,
+   "i": 1,
+   "j": 2,
+   "c": 2,
+   "preguntas": [
+    {
+     "k": "cov",
+     "lab": "Cov estimada entre los coeficientes de prot_animal y prot_vegetal",
+     "ans": -0.0269,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "th",
+     "lab": "θ̂ (la combinación que se testea)",
+     "ans": -0.38,
+     "dec": 2,
+     "pts": 2
+    },
+    {
+     "k": "var",
+     "lab": "Var(θ̂)",
+     "ans": 0.9896,
+     "dec": 4,
+     "pts": 4
+    },
+    {
+     "k": "t",
+     "lab": "Estadístico t",
+     "ans": -0.38199,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "La covarianza está en la fila prot_animal y la columna prot_vegetal: <b>-0.0269</b>. En la diagonal están las varianzas: 0.322 y 0.14.",
+    "H₀ equivale a θ = β(prot_animal) − 2·β(prot_vegetal) = 0, con θ̂ = 2.64 − 2·1.51 = <b>-0.38</b>.",
+    "Var(θ̂) = 0.322 + 2²·0.14 − 4·(-0.0269) = <b>0.9896</b> (Clase 8, láminas 6 y 7).",
+    "t = -0.38/√0.9896 = -0.38/0.9948 = <b>-0.38</b>.",
+    "|t| &lt; 1.985: <b>no se rechaza</b> H₀."
+   ]
+  }
+ ],
+ "anova": [
+  {
+   "id": "AN1",
+   "tipo": "anova",
+   "y": "la producción de miel de una colmena",
+   "n": 60,
+   "dfr": 56,
+   "dfu": 54,
+   "rssr": 588.8,
+   "rssu": 493.0,
+   "crit": 3.1682,
+   "jcrit": 2,
+   "preguntas": [
+    {
+     "k": "kk",
+     "lab": "Variables explicativas (k) del modelo 2",
+     "ans": 5,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "j",
+     "lab": "Df: número de restricciones",
+     "ans": 2,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "ss",
+     "lab": "Sum of Sq",
+     "ans": 95.8,
+     "dec": 1,
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "F",
+     "ans": 5.24665,
+     "dec": 2,
+     "pts": 4
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Res.Df es n − k − 1: en el modelo 2, 54 = 60 − k − 1, así que k = <b>5</b>.",
+    "Las restricciones son la diferencia entre los grados de libertad: 56 − 54 = <b>2</b>.",
+    "Sum of Sq es SSR_r − SSR_ur: 588.8 − 493.0 = <b>95.8</b>. Es lo que empeora el ajuste al imponer H₀.",
+    "F = (95.8/2)/(493.0/54) = <b>5.247</b> (Clase 9, lámina 9).",
+    "F &gt; 3.168: <b>se rechaza</b> que las variables excluidas tengan todas coeficiente cero."
+   ]
+  },
+  {
+   "id": "AN2",
+   "tipo": "anova",
+   "y": "el tiempo de viaje en bicicleta",
+   "n": 90,
+   "dfr": 88,
+   "dfu": 86,
+   "rssr": 335.2,
+   "rssu": 315.7,
+   "crit": 3.1026,
+   "jcrit": 2,
+   "preguntas": [
+    {
+     "k": "kk",
+     "lab": "Variables explicativas (k) del modelo 2",
+     "ans": 3,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "j",
+     "lab": "Df: número de restricciones",
+     "ans": 2,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "ss",
+     "lab": "Sum of Sq",
+     "ans": 19.5,
+     "dec": 1,
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "F",
+     "ans": 2.656,
+     "dec": 2,
+     "pts": 4
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Res.Df es n − k − 1: en el modelo 2, 86 = 90 − k − 1, así que k = <b>3</b>.",
+    "Las restricciones son la diferencia entre los grados de libertad: 88 − 86 = <b>2</b>.",
+    "Sum of Sq es SSR_r − SSR_ur: 335.2 − 315.7 = <b>19.5</b>. Es lo que empeora el ajuste al imponer H₀.",
+    "F = (19.5/2)/(315.7/86) = <b>2.656</b> (Clase 9, lámina 9).",
+    "F &lt; 3.103: <b>no se rechaza</b> que las variables excluidas tengan todas coeficiente cero."
+   ]
+  },
+  {
+   "id": "AN3",
+   "tipo": "anova",
+   "y": "el puntaje de una prueba de equilibrio",
+   "n": 120,
+   "dfr": 118,
+   "dfu": 116,
+   "rssr": 156.3,
+   "rssu": 133.4,
+   "crit": 3.0744,
+   "jcrit": 2,
+   "preguntas": [
+    {
+     "k": "kk",
+     "lab": "Variables explicativas (k) del modelo 2",
+     "ans": 3,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "j",
+     "lab": "Df: número de restricciones",
+     "ans": 2,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "ss",
+     "lab": "Sum of Sq",
+     "ans": 22.9,
+     "dec": 1,
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "F",
+     "ans": 9.95652,
+     "dec": 2,
+     "pts": 4
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Res.Df es n − k − 1: en el modelo 2, 116 = 120 − k − 1, así que k = <b>3</b>.",
+    "Las restricciones son la diferencia entre los grados de libertad: 118 − 116 = <b>2</b>.",
+    "Sum of Sq es SSR_r − SSR_ur: 156.3 − 133.4 = <b>22.9</b>. Es lo que empeora el ajuste al imponer H₀.",
+    "F = (22.9/2)/(133.4/116) = <b>9.957</b> (Clase 9, lámina 9).",
+    "F &gt; 3.074: <b>se rechaza</b> que las variables excluidas tengan todas coeficiente cero."
+   ]
+  },
+  {
+   "id": "AN4",
+   "tipo": "anova",
+   "y": "el consumo de agua de un hogar",
+   "n": 120,
+   "dfr": 116,
+   "dfu": 114,
+   "rssr": 550.0,
+   "rssu": 544.4,
+   "crit": 3.0759,
+   "jcrit": 2,
+   "preguntas": [
+    {
+     "k": "kk",
+     "lab": "Variables explicativas (k) del modelo 2",
+     "ans": 5,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "j",
+     "lab": "Df: número de restricciones",
+     "ans": 2,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "ss",
+     "lab": "Sum of Sq",
+     "ans": 5.6,
+     "dec": 1,
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "F",
+     "ans": 0.58633,
+     "dec": 2,
+     "pts": 4
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Res.Df es n − k − 1: en el modelo 2, 114 = 120 − k − 1, así que k = <b>5</b>.",
+    "Las restricciones son la diferencia entre los grados de libertad: 116 − 114 = <b>2</b>.",
+    "Sum of Sq es SSR_r − SSR_ur: 550.0 − 544.4 = <b>5.6</b>. Es lo que empeora el ajuste al imponer H₀.",
+    "F = (5.6/2)/(544.4/114) = <b>0.586</b> (Clase 9, lámina 9).",
+    "F &lt; 3.076: <b>no se rechaza</b> que las variables excluidas tengan todas coeficiente cero."
+   ]
+  },
+  {
+   "id": "AN5",
+   "tipo": "anova",
+   "y": "la altura de una planta",
+   "n": 45,
+   "dfr": 42,
+   "dfu": 40,
+   "rssr": 96.8,
+   "rssu": 88.3,
+   "crit": 3.2317,
+   "jcrit": 2,
+   "preguntas": [
+    {
+     "k": "kk",
+     "lab": "Variables explicativas (k) del modelo 2",
+     "ans": 4,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "j",
+     "lab": "Df: número de restricciones",
+     "ans": 2,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "ss",
+     "lab": "Sum of Sq",
+     "ans": 8.5,
+     "dec": 1,
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "F",
+     "ans": 1.92525,
+     "dec": 2,
+     "pts": 4
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Res.Df es n − k − 1: en el modelo 2, 40 = 45 − k − 1, así que k = <b>4</b>.",
+    "Las restricciones son la diferencia entre los grados de libertad: 42 − 40 = <b>2</b>.",
+    "Sum of Sq es SSR_r − SSR_ur: 96.8 − 88.3 = <b>8.5</b>. Es lo que empeora el ajuste al imponer H₀.",
+    "F = (8.5/2)/(88.3/40) = <b>1.925</b> (Clase 9, lámina 9).",
+    "F &lt; 3.232: <b>no se rechaza</b> que las variables excluidas tengan todas coeficiente cero."
+   ]
+  },
+  {
+   "id": "AN6",
+   "tipo": "anova",
+   "y": "las horas de sueño",
+   "n": 200,
+   "dfr": 198,
+   "dfu": 196,
+   "rssr": 473.5,
+   "rssu": 419.4,
+   "crit": 3.042,
+   "jcrit": 2,
+   "preguntas": [
+    {
+     "k": "kk",
+     "lab": "Variables explicativas (k) del modelo 2",
+     "ans": 3,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "j",
+     "lab": "Df: número de restricciones",
+     "ans": 2,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "ss",
+     "lab": "Sum of Sq",
+     "ans": 54.1,
+     "dec": 1,
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "F",
+     "ans": 12.64139,
+     "dec": 2,
+     "pts": 4
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Res.Df es n − k − 1: en el modelo 2, 196 = 200 − k − 1, así que k = <b>3</b>.",
+    "Las restricciones son la diferencia entre los grados de libertad: 198 − 196 = <b>2</b>.",
+    "Sum of Sq es SSR_r − SSR_ur: 473.5 − 419.4 = <b>54.1</b>. Es lo que empeora el ajuste al imponer H₀.",
+    "F = (54.1/2)/(419.4/196) = <b>12.641</b> (Clase 9, lámina 9).",
+    "F &gt; 3.042: <b>se rechaza</b> que las variables excluidas tengan todas coeficiente cero."
+   ]
+  },
+  {
+   "id": "AN7",
+   "tipo": "anova",
+   "y": "la producción de miel de una colmena",
+   "n": 45,
+   "dfr": 43,
+   "dfu": 41,
+   "rssr": 895.5,
+   "rssu": 837.6,
+   "crit": 3.2257,
+   "jcrit": 2,
+   "preguntas": [
+    {
+     "k": "kk",
+     "lab": "Variables explicativas (k) del modelo 2",
+     "ans": 3,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "j",
+     "lab": "Df: número de restricciones",
+     "ans": 2,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "ss",
+     "lab": "Sum of Sq",
+     "ans": 57.9,
+     "dec": 1,
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "F",
+     "ans": 1.41708,
+     "dec": 2,
+     "pts": 4
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Res.Df es n − k − 1: en el modelo 2, 41 = 45 − k − 1, así que k = <b>3</b>.",
+    "Las restricciones son la diferencia entre los grados de libertad: 43 − 41 = <b>2</b>.",
+    "Sum of Sq es SSR_r − SSR_ur: 895.5 − 837.6 = <b>57.9</b>. Es lo que empeora el ajuste al imponer H₀.",
+    "F = (57.9/2)/(837.6/41) = <b>1.417</b> (Clase 9, lámina 9).",
+    "F &lt; 3.226: <b>no se rechaza</b> que las variables excluidas tengan todas coeficiente cero."
+   ]
+  },
+  {
+   "id": "AN8",
+   "tipo": "anova",
+   "y": "el tiempo de viaje en bicicleta",
+   "n": 45,
+   "dfr": 41,
+   "dfu": 38,
+   "rssr": 231.5,
+   "rssu": 224.7,
+   "crit": 2.8517,
+   "jcrit": 3,
+   "preguntas": [
+    {
+     "k": "kk",
+     "lab": "Variables explicativas (k) del modelo 2",
+     "ans": 6,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "j",
+     "lab": "Df: número de restricciones",
+     "ans": 3,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "ss",
+     "lab": "Sum of Sq",
+     "ans": 6.8,
+     "dec": 1,
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "F",
+     "ans": 0.38333,
+     "dec": 2,
+     "pts": 4
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Res.Df es n − k − 1: en el modelo 2, 38 = 45 − k − 1, así que k = <b>6</b>.",
+    "Las restricciones son la diferencia entre los grados de libertad: 41 − 38 = <b>3</b>.",
+    "Sum of Sq es SSR_r − SSR_ur: 231.5 − 224.7 = <b>6.8</b>. Es lo que empeora el ajuste al imponer H₀.",
+    "F = (6.8/3)/(224.7/38) = <b>0.383</b> (Clase 9, lámina 9).",
+    "F &lt; 2.852: <b>no se rechaza</b> que las variables excluidas tengan todas coeficiente cero."
+   ]
+  },
+  {
+   "id": "AN9",
+   "tipo": "anova",
+   "y": "el puntaje de una prueba de equilibrio",
+   "n": 90,
+   "dfr": 87,
+   "dfu": 83,
+   "rssr": 560.0,
+   "rssu": 471.9,
+   "crit": 2.4817,
+   "jcrit": 4,
+   "preguntas": [
+    {
+     "k": "kk",
+     "lab": "Variables explicativas (k) del modelo 2",
+     "ans": 6,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "j",
+     "lab": "Df: número de restricciones",
+     "ans": 4,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "ss",
+     "lab": "Sum of Sq",
+     "ans": 88.1,
+     "dec": 1,
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "F",
+     "ans": 3.87386,
+     "dec": 2,
+     "pts": 4
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Res.Df es n − k − 1: en el modelo 2, 83 = 90 − k − 1, así que k = <b>6</b>.",
+    "Las restricciones son la diferencia entre los grados de libertad: 87 − 83 = <b>4</b>.",
+    "Sum of Sq es SSR_r − SSR_ur: 560.0 − 471.9 = <b>88.1</b>. Es lo que empeora el ajuste al imponer H₀.",
+    "F = (88.1/4)/(471.9/83) = <b>3.874</b> (Clase 9, lámina 9).",
+    "F &gt; 2.482: <b>se rechaza</b> que las variables excluidas tengan todas coeficiente cero."
+   ]
+  },
+  {
+   "id": "AN10",
+   "tipo": "anova",
+   "y": "el consumo de agua de un hogar",
+   "n": 60,
+   "dfr": 57,
+   "dfu": 56,
+   "rssr": 252.1,
+   "rssu": 245.0,
+   "crit": 4.013,
+   "jcrit": 1,
+   "preguntas": [
+    {
+     "k": "kk",
+     "lab": "Variables explicativas (k) del modelo 2",
+     "ans": 3,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "j",
+     "lab": "Df: número de restricciones",
+     "ans": 1,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "ss",
+     "lab": "Sum of Sq",
+     "ans": 7.1,
+     "dec": 1,
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "F",
+     "ans": 1.62286,
+     "dec": 2,
+     "pts": 4
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Res.Df es n − k − 1: en el modelo 2, 56 = 60 − k − 1, así que k = <b>3</b>.",
+    "Las restricciones son la diferencia entre los grados de libertad: 57 − 56 = <b>1</b>.",
+    "Sum of Sq es SSR_r − SSR_ur: 252.1 − 245.0 = <b>7.1</b>. Es lo que empeora el ajuste al imponer H₀.",
+    "F = (7.1/1)/(245.0/56) = <b>1.623</b> (Clase 9, lámina 9).",
+    "F &lt; 4.013: <b>no se rechaza</b> que las variables excluidas tengan todas coeficiente cero."
+   ]
+  },
+  {
+   "id": "AN11",
+   "tipo": "anova",
+   "y": "la altura de una planta",
+   "n": 200,
+   "dfr": 197,
+   "dfu": 195,
+   "rssr": 804.8,
+   "rssu": 775.3,
+   "crit": 3.0422,
+   "jcrit": 2,
+   "preguntas": [
+    {
+     "k": "kk",
+     "lab": "Variables explicativas (k) del modelo 2",
+     "ans": 4,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "j",
+     "lab": "Df: número de restricciones",
+     "ans": 2,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "ss",
+     "lab": "Sum of Sq",
+     "ans": 29.5,
+     "dec": 1,
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "F",
+     "ans": 3.70985,
+     "dec": 2,
+     "pts": 4
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Res.Df es n − k − 1: en el modelo 2, 195 = 200 − k − 1, así que k = <b>4</b>.",
+    "Las restricciones son la diferencia entre los grados de libertad: 197 − 195 = <b>2</b>.",
+    "Sum of Sq es SSR_r − SSR_ur: 804.8 − 775.3 = <b>29.5</b>. Es lo que empeora el ajuste al imponer H₀.",
+    "F = (29.5/2)/(775.3/195) = <b>3.71</b> (Clase 9, lámina 9).",
+    "F &gt; 3.042: <b>se rechaza</b> que las variables excluidas tengan todas coeficiente cero."
+   ]
+  },
+  {
+   "id": "AN12",
+   "tipo": "anova",
+   "y": "las horas de sueño",
+   "n": 60,
+   "dfr": 57,
+   "dfu": 53,
+   "rssr": 665.2,
+   "rssu": 623.3,
+   "crit": 2.5463,
+   "jcrit": 4,
+   "preguntas": [
+    {
+     "k": "kk",
+     "lab": "Variables explicativas (k) del modelo 2",
+     "ans": 6,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "j",
+     "lab": "Df: número de restricciones",
+     "ans": 4,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "ss",
+     "lab": "Sum of Sq",
+     "ans": 41.9,
+     "dec": 1,
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "F",
+     "ans": 0.8907,
+     "dec": 2,
+     "pts": 4
+    },
+    {
+     "k": "dec",
+     "lab": "¿Se rechaza H₀ al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    }
+   ],
+   "solucion": [
+    "Res.Df es n − k − 1: en el modelo 2, 53 = 60 − k − 1, así que k = <b>6</b>.",
+    "Las restricciones son la diferencia entre los grados de libertad: 57 − 53 = <b>4</b>.",
+    "Sum of Sq es SSR_r − SSR_ur: 665.2 − 623.3 = <b>41.9</b>. Es lo que empeora el ajuste al imponer H₀.",
+    "F = (41.9/4)/(623.3/53) = <b>0.891</b> (Clase 9, lámina 9).",
+    "F &lt; 2.546: <b>no se rechaza</b> que las variables excluidas tengan todas coeficiente cero."
+   ]
+  }
+ ],
+ "caso_salida": [
+  {
+   "id": "DS1",
+   "tipo": "caso_salida",
+   "y": "batería",
+   "desc": "horas de duración de la batería",
+   "vs": [
+    [
+     "brillo",
+     "brillo de pantalla (%)"
+    ],
+    [
+     "meses",
+     "meses de uso"
+    ],
+    [
+     "apps",
+     "apps abiertas"
+    ]
+   ],
+   "gl": 40,
+   "s": 2.161,
+   "r2": 0.3956,
+   "crit": 2.0211,
+   "fcr": 2.8387,
+   "filas": [
+    [
+     "(Intercept)",
+     16.6614,
+     1.3977,
+     11.921
+    ],
+    [
+     "brillo",
+     -0.0592,
+     0.0189,
+     null
+    ],
+    [
+     "meses",
+     -0.1119,
+     null,
+     -3.968
+    ],
+    [
+     "apps",
+     -0.0159,
+     0.0886,
+     null
+    ]
+   ],
+   "d1": 10,
+   "d3": 4,
+   "preguntas": [
+    {
+     "k": "n",
+     "lab": "a) Número de observaciones",
+     "ans": 44,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t1",
+     "lab": "b) t value de brillo",
+     "ans": -3.132275,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se2",
+     "lab": "c) Std. Error de meses",
+     "ans": 0.0282006,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "lo",
+     "lab": "d) Límite inferior del IC 95% de apps",
+     "ans": -0.1949673,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "hi",
+     "lab": "e) Límite superior",
+     "ans": 0.1631673,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "sig",
+     "lab": "f) ¿apps es significativa al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "g) F de significancia global",
+     "ans": 8.72711,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "ef",
+     "lab": "h) Cambio estimado en y si brillo sube 10 y apps sube 4",
+     "ans": -0.6556,
+     "dec": 3,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "a) gl = n − k − 1 con k = 3: n = 40 + 4 = <b>44</b>.",
+    "b) t = -0.0592/0.0189 = <b>-3.132</b>. c) se = -0.1119/(-3.968) = <b>0.0282</b>.",
+    "d–e) -0.0159 ± 2.021·0.0886 = <b>(-0.195; 0.1632)</b> (Clase 7, lámina 12).",
+    "f) El intervalo contiene el 0: <b>no</b> es significativa.",
+    "g) F = [R²/(1 − R²)]·[(n − k − 1)/k] = [0.3956/0.6044]·(40/3) = <b>8.73</b>, mayor que 2.839: el modelo es globalmente significativo (Clase 9, lámina 20).",
+    "h) Con meses constante: -0.0592·10 + (-0.0159)·4 = <b>-0.656</b>. Los cambios se suman porque el modelo es lineal en ambas variables."
+   ]
+  },
+  {
+   "id": "DS2",
+   "tipo": "caso_salida",
+   "y": "memoria",
+   "desc": "puntaje de un test de memoria",
+   "vs": [
+    [
+     "sueño",
+     "horas de sueño"
+    ],
+    [
+     "café",
+     "tazas de café"
+    ],
+    [
+     "ejercicio",
+     "minutos de ejercicio"
+    ]
+   ],
+   "gl": 60,
+   "s": 5.688,
+   "r2": 0.3585,
+   "crit": 2.0003,
+   "fcr": 2.7581,
+   "filas": [
+    [
+     "(Intercept)",
+     41.5127,
+     4.725,
+     8.786
+    ],
+    [
+     "sueño",
+     2.5148,
+     0.6384,
+     null
+    ],
+    [
+     "café",
+     0.6542,
+     null,
+     1.131
+    ],
+    [
+     "ejercicio",
+     0.113,
+     0.0306,
+     null
+    ]
+   ],
+   "d1": 1,
+   "d3": 20,
+   "preguntas": [
+    {
+     "k": "n",
+     "lab": "a) Número de observaciones",
+     "ans": 64,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t1",
+     "lab": "b) t value de sueño",
+     "ans": 3.939223,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se2",
+     "lab": "c) Std. Error de café",
+     "ans": 0.5784262,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "lo",
+     "lab": "d) Límite inferior del IC 95% de ejercicio",
+     "ans": 0.0517909,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "hi",
+     "lab": "e) Límite superior",
+     "ans": 0.1742091,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "sig",
+     "lab": "f) ¿ejercicio es significativa al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "g) F de significancia global",
+     "ans": 11.17693,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "ef",
+     "lab": "h) Cambio estimado en y si sueño sube 1 y ejercicio sube 20",
+     "ans": 4.7748,
+     "dec": 3,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "a) gl = n − k − 1 con k = 3: n = 60 + 4 = <b>64</b>.",
+    "b) t = 2.5148/0.6384 = <b>3.939</b>. c) se = 0.6542/1.131 = <b>0.5784</b>.",
+    "d–e) 0.113 ± 2·0.0306 = <b>(0.0518; 0.1742)</b> (Clase 7, lámina 12).",
+    "f) El intervalo no contiene el 0: <b>sí</b> es significativa.",
+    "g) F = [R²/(1 − R²)]·[(n − k − 1)/k] = [0.3585/0.6415]·(60/3) = <b>11.18</b>, mayor que 2.758: el modelo es globalmente significativo (Clase 9, lámina 20).",
+    "h) Con café constante: 2.5148·1 + 0.113·20 = <b>4.775</b>. Los cambios se suman porque el modelo es lineal en ambas variables."
+   ]
+  },
+  {
+   "id": "DS3",
+   "tipo": "caso_salida",
+   "y": "entrega",
+   "desc": "minutos de entrega",
+   "vs": [
+    [
+     "distancia",
+     "kilómetros"
+    ],
+    [
+     "pisos",
+     "pisos a subir"
+    ],
+    [
+     "paquetes",
+     "paquetes por viaje"
+    ]
+   ],
+   "gl": 40,
+   "s": 8.083,
+   "r2": 0.78,
+   "crit": 2.0211,
+   "fcr": 2.8387,
+   "filas": [
+    [
+     "(Intercept)",
+     -1.9653,
+     4.8216,
+     -0.408
+    ],
+    [
+     "distancia",
+     4.4748,
+     0.3856,
+     null
+    ],
+    [
+     "pisos",
+     1.7504,
+     null,
+     3.827
+    ],
+    [
+     "paquetes",
+     1.1147,
+     0.6762,
+     null
+    ]
+   ],
+   "d1": 2,
+   "d3": 3,
+   "preguntas": [
+    {
+     "k": "n",
+     "lab": "a) Número de observaciones",
+     "ans": 44,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t1",
+     "lab": "b) t value de distancia",
+     "ans": 11.604772,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se2",
+     "lab": "c) Std. Error de pisos",
+     "ans": 0.4573818,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "lo",
+     "lab": "d) Límite inferior del IC 95% de paquetes",
+     "ans": -0.2519512,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "hi",
+     "lab": "e) Límite superior",
+     "ans": 2.4813512,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "sig",
+     "lab": "f) ¿paquetes es significativa al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "g) F de significancia global",
+     "ans": 47.27273,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "ef",
+     "lab": "h) Cambio estimado en y si distancia sube 2 y paquetes sube 3",
+     "ans": 12.2937,
+     "dec": 3,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "a) gl = n − k − 1 con k = 3: n = 40 + 4 = <b>44</b>.",
+    "b) t = 4.4748/0.3856 = <b>11.605</b>. c) se = 1.7504/3.827 = <b>0.4574</b>.",
+    "d–e) 1.1147 ± 2.021·0.6762 = <b>(-0.252; 2.4814)</b> (Clase 7, lámina 12).",
+    "f) El intervalo contiene el 0: <b>no</b> es significativa.",
+    "g) F = [R²/(1 − R²)]·[(n − k − 1)/k] = [0.78/0.22]·(40/3) = <b>47.27</b>, mayor que 2.839: el modelo es globalmente significativo (Clase 9, lámina 20).",
+    "h) Con pisos constante: 4.4748·2 + 1.1147·3 = <b>12.294</b>. Los cambios se suman porque el modelo es lineal en ambas variables."
+   ]
+  },
+  {
+   "id": "DS4",
+   "tipo": "caso_salida",
+   "y": "leche",
+   "desc": "litros de leche al día",
+   "vs": [
+    [
+     "pastoreo",
+     "horas de pastoreo"
+    ],
+    [
+     "concentrado",
+     "kilos de concentrado"
+    ],
+    [
+     "calor",
+     "días de calor en el mes"
+    ]
+   ],
+   "gl": 120,
+   "s": 3.218,
+   "r2": 0.4829,
+   "crit": 1.9799,
+   "fcr": 2.6802,
+   "filas": [
+    [
+     "(Intercept)",
+     13.3562,
+     1.4292,
+     9.345
+    ],
+    [
+     "pastoreo",
+     0.4695,
+     0.1497,
+     null
+    ],
+    [
+     "concentrado",
+     1.2439,
+     null,
+     9.346
+    ],
+    [
+     "calor",
+     -0.2892,
+     0.0742,
+     null
+    ]
+   ],
+   "d1": 2,
+   "d3": 5,
+   "preguntas": [
+    {
+     "k": "n",
+     "lab": "a) Número de observaciones",
+     "ans": 124,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t1",
+     "lab": "b) t value de pastoreo",
+     "ans": 3.136273,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se2",
+     "lab": "c) Std. Error de concentrado",
+     "ans": 0.1330944,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "lo",
+     "lab": "d) Límite inferior del IC 95% de calor",
+     "ans": -0.4361108,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "hi",
+     "lab": "e) Límite superior",
+     "ans": -0.1422892,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "sig",
+     "lab": "f) ¿calor es significativa al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "g) F de significancia global",
+     "ans": 37.35448,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "ef",
+     "lab": "h) Cambio estimado en y si pastoreo sube 2 y calor sube 5",
+     "ans": -0.507,
+     "dec": 3,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "a) gl = n − k − 1 con k = 3: n = 120 + 4 = <b>124</b>.",
+    "b) t = 0.4695/0.1497 = <b>3.136</b>. c) se = 1.2439/9.346 = <b>0.1331</b>.",
+    "d–e) -0.2892 ± 1.98·0.0742 = <b>(-0.4361; -0.1423)</b> (Clase 7, lámina 12).",
+    "f) El intervalo no contiene el 0: <b>sí</b> es significativa.",
+    "g) F = [R²/(1 − R²)]·[(n − k − 1)/k] = [0.4829/0.5171]·(120/3) = <b>37.35</b>, mayor que 2.68: el modelo es globalmente significativo (Clase 9, lámina 20).",
+    "h) Con concentrado constante: 0.4695·2 + (-0.2892)·5 = <b>-0.507</b>. Los cambios se suman porque el modelo es lineal en ambas variables."
+   ]
+  },
+  {
+   "id": "DS5",
+   "tipo": "caso_salida",
+   "y": "presión",
+   "desc": "presión arterial (mmHg)",
+   "vs": [
+    [
+     "sal",
+     "gramos de sal al día"
+    ],
+    [
+     "caminata",
+     "minutos de caminata"
+    ],
+    [
+     "edad",
+     "años"
+    ]
+   ],
+   "gl": 60,
+   "s": 8.177,
+   "r2": 0.3406,
+   "crit": 2.0003,
+   "fcr": 2.7581,
+   "filas": [
+    [
+     "(Intercept)",
+     97.4423,
+     5.5726,
+     17.486
+    ],
+    [
+     "sal",
+     0.4753,
+     0.3428,
+     null
+    ],
+    [
+     "caminata",
+     -0.1344,
+     null,
+     -1.915
+    ],
+    [
+     "edad",
+     0.4113,
+     0.0856,
+     null
+    ]
+   ],
+   "d1": 3,
+   "d3": 10,
+   "preguntas": [
+    {
+     "k": "n",
+     "lab": "a) Número de observaciones",
+     "ans": 64,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t1",
+     "lab": "b) t value de sal",
+     "ans": 1.386523,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se2",
+     "lab": "c) Std. Error de caminata",
+     "ans": 0.0701828,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "lo",
+     "lab": "d) Límite inferior del IC 95% de edad",
+     "ans": 0.2400745,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "hi",
+     "lab": "e) Límite superior",
+     "ans": 0.5825255,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "sig",
+     "lab": "f) ¿edad es significativa al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "g) F de significancia global",
+     "ans": 10.3306,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "ef",
+     "lab": "h) Cambio estimado en y si sal sube 3 y edad sube 10",
+     "ans": 5.5389,
+     "dec": 3,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "a) gl = n − k − 1 con k = 3: n = 60 + 4 = <b>64</b>.",
+    "b) t = 0.4753/0.3428 = <b>1.387</b>. c) se = -0.1344/(-1.915) = <b>0.0702</b>.",
+    "d–e) 0.4113 ± 2·0.0856 = <b>(0.2401; 0.5825)</b> (Clase 7, lámina 12).",
+    "f) El intervalo no contiene el 0: <b>sí</b> es significativa.",
+    "g) F = [R²/(1 − R²)]·[(n − k − 1)/k] = [0.3406/0.6594]·(60/3) = <b>10.33</b>, mayor que 2.758: el modelo es globalmente significativo (Clase 9, lámina 20).",
+    "h) Con caminata constante: 0.4753·3 + 0.4113·10 = <b>5.539</b>. Los cambios se suman porque el modelo es lineal en ambas variables."
+   ]
+  },
+  {
+   "id": "DS6",
+   "tipo": "caso_salida",
+   "y": "paltas",
+   "desc": "kilos de paltas por árbol",
+   "vs": [
+    [
+     "riego",
+     "litros de riego al día"
+    ],
+    [
+     "abono",
+     "kilos de abono"
+    ],
+    [
+     "viento",
+     "días de viento fuerte"
+    ]
+   ],
+   "gl": 60,
+   "s": 11.402,
+   "r2": 0.3353,
+   "crit": 2.0003,
+   "fcr": 2.7581,
+   "filas": [
+    [
+     "(Intercept)",
+     15.965,
+     7.3414,
+     2.175
+    ],
+    [
+     "riego",
+     0.4173,
+     0.1002,
+     null
+    ],
+    [
+     "abono",
+     2.4879,
+     null,
+     3.732
+    ],
+    [
+     "viento",
+     -0.3591,
+     0.4269,
+     null
+    ]
+   ],
+   "d1": 10,
+   "d3": 2,
+   "preguntas": [
+    {
+     "k": "n",
+     "lab": "a) Número de observaciones",
+     "ans": 64,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t1",
+     "lab": "b) t value de riego",
+     "ans": 4.164671,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se2",
+     "lab": "c) Std. Error de abono",
+     "ans": 0.6666399,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "lo",
+     "lab": "d) Límite inferior del IC 95% de viento",
+     "ans": -1.2130271,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "hi",
+     "lab": "e) Límite superior",
+     "ans": 0.4948271,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "sig",
+     "lab": "f) ¿viento es significativa al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "g) F de significancia global",
+     "ans": 10.08876,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "ef",
+     "lab": "h) Cambio estimado en y si riego sube 10 y viento sube 2",
+     "ans": 3.4548,
+     "dec": 3,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "a) gl = n − k − 1 con k = 3: n = 60 + 4 = <b>64</b>.",
+    "b) t = 0.4173/0.1002 = <b>4.165</b>. c) se = 2.4879/3.732 = <b>0.6666</b>.",
+    "d–e) -0.3591 ± 2·0.4269 = <b>(-1.213; 0.4948)</b> (Clase 7, lámina 12).",
+    "f) El intervalo contiene el 0: <b>no</b> es significativa.",
+    "g) F = [R²/(1 − R²)]·[(n − k − 1)/k] = [0.3353/0.6647]·(60/3) = <b>10.09</b>, mayor que 2.758: el modelo es globalmente significativo (Clase 9, lámina 20).",
+    "h) Con abono constante: 0.4173·10 + (-0.3591)·2 = <b>3.455</b>. Los cambios se suman porque el modelo es lineal en ambas variables."
+   ]
+  },
+  {
+   "id": "DS7",
+   "tipo": "caso_salida",
+   "y": "maratón",
+   "desc": "minutos en la maratón",
+   "vs": [
+    [
+     "km",
+     "kilómetros por semana"
+    ],
+    [
+     "edad",
+     "años"
+    ],
+    [
+     "calor",
+     "°C en la carrera"
+    ]
+   ],
+   "gl": 120,
+   "s": 18.325,
+   "r2": 0.5327,
+   "crit": 1.9799,
+   "fcr": 2.6802,
+   "filas": [
+    [
+     "(Intercept)",
+     272.4564,
+     10.2417,
+     26.603
+    ],
+    [
+     "km",
+     -1.018,
+     0.0962,
+     null
+    ],
+    [
+     "edad",
+     0.3505,
+     null,
+     1.901
+    ],
+    [
+     "calor",
+     1.0738,
+     0.3074,
+     null
+    ]
+   ],
+   "d1": 10,
+   "d3": 5,
+   "preguntas": [
+    {
+     "k": "n",
+     "lab": "a) Número de observaciones",
+     "ans": 124,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t1",
+     "lab": "b) t value de km",
+     "ans": -10.582121,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se2",
+     "lab": "c) Std. Error de edad",
+     "ans": 0.1843766,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "lo",
+     "lab": "d) Límite inferior del IC 95% de calor",
+     "ans": 0.4651694,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "hi",
+     "lab": "e) Límite superior",
+     "ans": 1.6824306,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "sig",
+     "lab": "f) ¿calor es significativa al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "g) F de significancia global",
+     "ans": 45.59812,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "ef",
+     "lab": "h) Cambio estimado en y si km sube 10 y calor sube 5",
+     "ans": -4.811,
+     "dec": 3,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "a) gl = n − k − 1 con k = 3: n = 120 + 4 = <b>124</b>.",
+    "b) t = -1.018/0.0962 = <b>-10.582</b>. c) se = 0.3505/1.901 = <b>0.1844</b>.",
+    "d–e) 1.0738 ± 1.98·0.3074 = <b>(0.4652; 1.6824)</b> (Clase 7, lámina 12).",
+    "f) El intervalo no contiene el 0: <b>sí</b> es significativa.",
+    "g) F = [R²/(1 − R²)]·[(n − k − 1)/k] = [0.5327/0.4673]·(120/3) = <b>45.6</b>, mayor que 2.68: el modelo es globalmente significativo (Clase 9, lámina 20).",
+    "h) Con edad constante: -1.018·10 + 1.0738·5 = <b>-4.811</b>. Los cambios se suman porque el modelo es lineal en ambas variables."
+   ]
+  },
+  {
+   "id": "DS8",
+   "tipo": "caso_salida",
+   "y": "visitas",
+   "desc": "visitantes diarios de un parque",
+   "vs": [
+    [
+     "temperatura",
+     "°C"
+    ],
+    [
+     "lluvia",
+     "mm de lluvia"
+    ],
+    [
+     "distancia",
+     "km a la ciudad"
+    ]
+   ],
+   "gl": 60,
+   "s": 81.818,
+   "r2": 0.4715,
+   "crit": 2.0003,
+   "fcr": 2.7581,
+   "filas": [
+    [
+     "(Intercept)",
+     430.8809,
+     39.9436,
+     10.787
+    ],
+    [
+     "temperatura",
+     7.8154,
+     1.643,
+     null
+    ],
+    [
+     "lluvia",
+     -12.7772,
+     null,
+     -5.017
+    ],
+    [
+     "distancia",
+     -3.2183,
+     0.9944,
+     null
+    ]
+   ],
+   "d1": 5,
+   "d3": 10,
+   "preguntas": [
+    {
+     "k": "n",
+     "lab": "a) Número de observaciones",
+     "ans": 64,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t1",
+     "lab": "b) t value de temperatura",
+     "ans": 4.756786,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se2",
+     "lab": "c) Std. Error de lluvia",
+     "ans": 2.5467809,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "lo",
+     "lab": "d) Límite inferior del IC 95% de distancia",
+     "ans": -5.2073962,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "hi",
+     "lab": "e) Límite superior",
+     "ans": -1.2292038,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "sig",
+     "lab": "f) ¿distancia es significativa al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "g) F de significancia global",
+     "ans": 17.84295,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "ef",
+     "lab": "h) Cambio estimado en y si temperatura sube 5 y distancia sube 10",
+     "ans": 6.894,
+     "dec": 3,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "a) gl = n − k − 1 con k = 3: n = 60 + 4 = <b>64</b>.",
+    "b) t = 7.8154/1.643 = <b>4.757</b>. c) se = -12.7772/(-5.017) = <b>2.5468</b>.",
+    "d–e) -3.2183 ± 2·0.9944 = <b>(-5.2074; -1.2292)</b> (Clase 7, lámina 12).",
+    "f) El intervalo no contiene el 0: <b>sí</b> es significativa.",
+    "g) F = [R²/(1 − R²)]·[(n − k − 1)/k] = [0.4715/0.5285]·(60/3) = <b>17.84</b>, mayor que 2.758: el modelo es globalmente significativo (Clase 9, lámina 20).",
+    "h) Con lluvia constante: 7.8154·5 + (-3.2183)·10 = <b>6.894</b>. Los cambios se suman porque el modelo es lineal en ambas variables."
+   ]
+  },
+  {
+   "id": "DS9",
+   "tipo": "caso_salida",
+   "y": "miel",
+   "desc": "kilos de miel por colmena",
+   "vs": [
+    [
+     "flores",
+     "hectáreas con flores"
+    ],
+    [
+     "heladas",
+     "noches de helada"
+    ],
+    [
+     "edad",
+     "meses de la reina"
+    ]
+   ],
+   "gl": 60,
+   "s": 4.484,
+   "r2": 0.6847,
+   "crit": 2.0003,
+   "fcr": 2.7581,
+   "filas": [
+    [
+     "(Intercept)",
+     20.4914,
+     2.3272,
+     8.805
+    ],
+    [
+     "flores",
+     2.0107,
+     0.1939,
+     null
+    ],
+    [
+     "heladas",
+     -0.7407,
+     null,
+     -4.237
+    ],
+    [
+     "edad",
+     -0.0146,
+     0.0972,
+     null
+    ]
+   ],
+   "d1": 2,
+   "d3": 6,
+   "preguntas": [
+    {
+     "k": "n",
+     "lab": "a) Número de observaciones",
+     "ans": 64,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t1",
+     "lab": "b) t value de flores",
+     "ans": 10.369778,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se2",
+     "lab": "c) Std. Error de heladas",
+     "ans": 0.1748171,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "lo",
+     "lab": "d) Límite inferior del IC 95% de edad",
+     "ans": -0.2090289,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "hi",
+     "lab": "e) Límite superior",
+     "ans": 0.1798289,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "sig",
+     "lab": "f) ¿edad es significativa al 5%?",
+     "ans": "no",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "g) F de significancia global",
+     "ans": 43.43165,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "ef",
+     "lab": "h) Cambio estimado en y si flores sube 2 y edad sube 6",
+     "ans": 3.9338,
+     "dec": 3,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "a) gl = n − k − 1 con k = 3: n = 60 + 4 = <b>64</b>.",
+    "b) t = 2.0107/0.1939 = <b>10.37</b>. c) se = -0.7407/(-4.237) = <b>0.1748</b>.",
+    "d–e) -0.0146 ± 2·0.0972 = <b>(-0.209; 0.1798)</b> (Clase 7, lámina 12).",
+    "f) El intervalo contiene el 0: <b>no</b> es significativa.",
+    "g) F = [R²/(1 − R²)]·[(n − k − 1)/k] = [0.6847/0.3153]·(60/3) = <b>43.43</b>, mayor que 2.758: el modelo es globalmente significativo (Clase 9, lámina 20).",
+    "h) Con heladas constante: 2.0107·2 + (-0.0146)·6 = <b>3.934</b>. Los cambios se suman porque el modelo es lineal en ambas variables."
+   ]
+  },
+  {
+   "id": "DS10",
+   "tipo": "caso_salida",
+   "y": "puntaje",
+   "desc": "puntaje en una prueba de equilibrio",
+   "vs": [
+    [
+     "yoga",
+     "horas de yoga por semana"
+    ],
+    [
+     "edad",
+     "años"
+    ],
+    [
+     "calzado",
+     "altura del taco (cm)"
+    ]
+   ],
+   "gl": 120,
+   "s": 7.58,
+   "r2": 0.4092,
+   "crit": 1.9799,
+   "fcr": 2.6802,
+   "filas": [
+    [
+     "(Intercept)",
+     73.4455,
+     2.752,
+     26.688
+    ],
+    [
+     "yoga",
+     2.5082,
+     0.4392,
+     null
+    ],
+    [
+     "edad",
+     -0.3526,
+     null,
+     -7.038
+    ],
+    [
+     "calzado",
+     -1.7513,
+     0.5511,
+     null
+    ]
+   ],
+   "d1": 2,
+   "d3": 1,
+   "preguntas": [
+    {
+     "k": "n",
+     "lab": "a) Número de observaciones",
+     "ans": 124,
+     "dec": 0,
+     "pts": 2,
+     "exacto": true
+    },
+    {
+     "k": "t1",
+     "lab": "b) t value de yoga",
+     "ans": 5.710838,
+     "dec": 3,
+     "pts": 2
+    },
+    {
+     "k": "se2",
+     "lab": "c) Std. Error de edad",
+     "ans": 0.0500995,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "lo",
+     "lab": "d) Límite inferior del IC 95% de calzado",
+     "ans": -2.8424396,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "hi",
+     "lab": "e) Límite superior",
+     "ans": -0.6601604,
+     "dec": 4,
+     "pts": 2
+    },
+    {
+     "k": "sig",
+     "lab": "f) ¿calzado es significativa al 5%?",
+     "ans": "sí",
+     "opciones": [
+      "sí",
+      "no"
+     ],
+     "pts": 2
+    },
+    {
+     "k": "F",
+     "lab": "g) F de significancia global",
+     "ans": 27.70481,
+     "dec": 2,
+     "pts": 3
+    },
+    {
+     "k": "ef",
+     "lab": "h) Cambio estimado en y si yoga sube 2 y calzado sube 1",
+     "ans": 3.2651,
+     "dec": 3,
+     "pts": 3
+    }
+   ],
+   "solucion": [
+    "a) gl = n − k − 1 con k = 3: n = 120 + 4 = <b>124</b>.",
+    "b) t = 2.5082/0.4392 = <b>5.711</b>. c) se = -0.3526/(-7.038) = <b>0.0501</b>.",
+    "d–e) -1.7513 ± 1.98·0.5511 = <b>(-2.8424; -0.6602)</b> (Clase 7, lámina 12).",
+    "f) El intervalo no contiene el 0: <b>sí</b> es significativa.",
+    "g) F = [R²/(1 − R²)]·[(n − k − 1)/k] = [0.4092/0.5908]·(120/3) = <b>27.7</b>, mayor que 2.68: el modelo es globalmente significativo (Clase 9, lámina 20).",
+    "h) Con edad constante: 2.5082·2 + (-1.7513)·1 = <b>3.265</b>. Los cambios se suman porque el modelo es lineal en ambas variables."
+   ]
+  }
  ]
 }
