@@ -523,7 +523,7 @@
       "<p>El orden de filas y columnas es: intercepto, x₁, x₂.</p>",
     precision: (e) => `<p>Dos estudios estiman por regresión simple el efecto de <strong>${e.x}</strong> (x) sobre <strong>${e.y}</strong> (y), cada uno con su propia muestra:</p>` +
       tabla(["Estudio", "σ̂²", "Σ(xᵢ − x̄)²"], [["A", e.s2a, e.sa], ["B", e.s2b, e.sb]]),
-    supuesto: (e) => `<p>${e.txt}</p>`,
+    supuesto: (e) => `<p>${e.txt}</p><p class="pr-nota">Si el problema arrastra a más de un supuesto, marca el que falla en origen.</p>`,
     lectura: (e) => `<p>Se estimó <strong>${e.y}</strong> = β̂₀ ${e.b < 0 ? "−" : "+"} <strong>${f(Math.abs(e.b))}</strong>·(${e.x}).</p>` +
       (e.uy ? `<p class="pr-nota">La variable dependiente se mide en ${e.uy}.</p>` : ""),
     salida: (e) => `<p>Se explica <strong>${e.y}</strong> con ${e.vs.join(" y ")} (n = <strong>${e.n}</strong>). A la salida de R se le borraron algunas celdas:</p>` +
