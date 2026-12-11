@@ -15643,7 +15643,7 @@
   {
    "id": "SU6",
    "tipo": "supuesto",
-   "txt": "Un gimnasio quiere saber cuánto baja de peso quien se inscribe, y encuesta solo a quienes siguen asistiendo después de un año.",
+   "txt": "Un gimnasio quiere explicar cuánto baja de peso quien se inscribe según sus horas de ejercicio, y encuesta solo a quienes siguen asistiendo después de un año.",
    "preguntas": [
     {
      "k": "sup",
@@ -15787,7 +15787,7 @@
   {
    "id": "SU10",
    "tipo": "supuesto",
-   "txt": "La relación verdadera es y = β₀ + β₁·x^β₂ + u, con β₂ desconocido y distinto de 1, y se ajusta y = β₀ + β₁x + u.",
+   "txt": "La relación verdadera es y = β₀ + β₁·x^β₂ + u, con β₂ desconocido y distinto de 1 y E(u|x) = 0, pero se ajusta una recta y = β₀ + β₁x + u.",
    "preguntas": [
     {
      "k": "sup",
@@ -15823,7 +15823,7 @@
   {
    "id": "SU11",
    "tipo": "supuesto",
-   "txt": "Se sortea qué plantas reciben un fertilizante nuevo y se estima la altura sobre una variable que indica si lo recibió. La dispersión es igual en ambos grupos.",
+   "txt": "En una muestra aleatoria de plantas se sortea cuáles reciben un fertilizante nuevo, y se estima la altura sobre una variable que indica si lo recibió. La dispersión es igual en ambos grupos y se cumple todo lo demás.",
    "preguntas": [
     {
      "k": "sup",
@@ -15967,7 +15967,7 @@
   {
    "id": "SU15",
    "tipo": "supuesto",
-   "txt": "Se quiere medir el efecto del riego en la cosecha, pero todas las parcelas de la muestra se regaron exactamente 6 horas.",
+   "txt": "Se quiere medir el efecto del riego en la cosecha con un modelo con intercepto, pero todas las parcelas de la muestra se regaron exactamente 6 horas.",
    "preguntas": [
     {
      "k": "sup",
@@ -16003,7 +16003,7 @@
   {
    "id": "SU16",
    "tipo": "supuesto",
-   "txt": "Se estudia cómo afectan las horas de pantalla al sueño con un formulario que circuló solo en un foro de personas con insomnio.",
+   "txt": "Se quiere saber cómo afectan las horas de pantalla al sueño en la población general, con un formulario que circuló solo en un foro de personas con insomnio.",
    "preguntas": [
     {
      "k": "sup",

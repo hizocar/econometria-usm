@@ -31,6 +31,9 @@ repasar. Cuando te sientas listo, rinde un **precertamen** con tiempo. Otros blo
     - Criterio de los comentes: **Falso** si alguna parte es falsa o si dice "siempre" y hay contraejemplos;
       **Incierto** si la respuesta depende de condiciones que la afirmación no especifica.
 
+!!! tip "Para practicar el desarrollo escrito"
+    Los [problemas de desarrollo de las Clases 4 a 9](../ayudantias/repaso-clases4a9.md) traen puntaje y pauta paso a paso.
+
 ## 📐 Fórmulas útiles
 
 ??? note "Ver fórmulas"

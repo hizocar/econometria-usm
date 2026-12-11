@@ -38,6 +38,15 @@ Material de la **ayudantía**, que complementa la cátedra del viernes en otro d
 </div>
 
 <div class="usm-card" markdown>
+### 📘 Problemas de desarrollo · Clases 4 a 9
+**Repaso** · MCO con matrices · Logaritmos · Intervalos · Restricciones lineales · Test F
+
+📝 5 problemas con puntaje y pauta paso a paso
+
+[Ir a los problemas →](repaso-clases4a9.md) · Cátedra: [Clases 4 a 9](../clases/clases.md)
+</div>
+
+<div class="usm-card" markdown>
 ### 📘 Ayudantía 11 · Variables binarias y MPL
 **Semana 11** · Diferencias salariales entre industrias · Varianza del error en el MPL
 
