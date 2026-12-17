@@ -78,6 +78,7 @@ extra_javascript:
   - javascripts/practica3.js
   - javascripts/cuentas.js
   - javascripts/admin.js
+  - javascripts/notas.js
   - javascripts/quiz.js
   - javascripts/evaluaciones.js
   - javascripts/practica.js
@@ -127,6 +128,7 @@ nav:
       - "Ayudantía 12 · Test de White y errores robustos": ayudantias/ayudantia12.md
   - "📄 Evaluaciones":
       - evaluaciones/index.md
+      - "🎓 Mis notas": evaluaciones/notas.md
       - "Certamen 1": evaluaciones/certamen1.md
       - "Control 1 · Taller": evaluaciones/control1.md
       - "Control 2 · Clases 6 y 7": evaluaciones/control2.md

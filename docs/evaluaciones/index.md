@@ -2,6 +2,9 @@
 
 Enunciados y pautas de las evaluaciones ya rendidas, para que puedas revisarlas y practicar con ellas.
 
+!!! note "🎓 Tus notas"
+    Puedes ver tus notas de controles y certámenes en **[Mis notas](notas.md)**, con la misma cuenta de la Práctica.
+
 !!! tip "Cómo aprovecharlas"
     Cada evaluación se muestra como la hoja que recibiste. Arriba de la hoja puedes elegir **Solo enunciado** o
     **Con pauta**, e imprimirla o guardarla en PDF. Intenta cada pregunta **antes** de activar la pauta, con el tiempo

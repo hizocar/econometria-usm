@@ -105,3 +105,23 @@
 .md-typeset .ev-hoja mjx-container { font-size: 96% !important; }
 .md-typeset .ev-hoja mjx-container[display="true"] { font-size: 92% !important; }
 @media (max-width: 760px) { .md-typeset .ev-hoja mjx-container[display="true"] { font-size: 82% !important; } }
+
+/* ---------- Mis notas (notas.js) ---------- */
+.nt-area { margin-top: 1rem; }
+.nt-lista { display: grid; gap: 0.6rem; margin: 0.4rem 0 1rem; }
+.nt-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest); border-left: 4px solid var(--usm-blue, #1b2a5e); border-radius: 6px;
+  background: var(--md-default-bg-color); }
+.nt-ev { display: flex; flex-direction: column; gap: 0.15rem; }
+.nt-ev a { font-size: 0.7rem; }
+.nt-nota { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nt-item.is-pend, .nt-item.is-aus { border-left-color: var(--md-default-fg-color--lighter); }
+.nt-item.is-pend .nt-nota, .nt-item.is-aus .nt-nota { font-size: 0.85rem; font-weight: 600; color: var(--md-default-fg-color--light); }
+.nt-scroll { overflow-x: auto; }
+.md-typeset .nt-tabla { font-size: 0.74rem; min-width: 100%; }
+.md-typeset .nt-tabla td, .md-typeset .nt-tabla th { white-space: nowrap; text-align: center; }
+.md-typeset .nt-tabla td:first-child, .md-typeset .nt-tabla th:first-child { text-align: left; }
+.md-typeset .nt-tabla td:first-child .pr-sesion-mail { display: block; font-weight: 400; }
+.md-typeset .nt-tabla td.is-pend, .md-typeset .nt-tabla td.is-aus { color: var(--md-default-fg-color--light); font-size: 0.68rem; }
+.econ-notas .pr-sesion-t { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; }
+.econ-notas .pr-sesion-t > span:last-child { display: flex; flex-direction: column; line-height: 1.25; }
