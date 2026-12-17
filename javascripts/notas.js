@@ -5,12 +5,16 @@
    ========================================================================== */
 (function () {
   "use strict";
-  // Orden y enlaces de las evaluaciones (rutas relativas a la raíz del sitio)
+  // Orden cronológico. Tercer campo: ruta de la hoja con pauta (relativa a la raíz del sitio)
+  // o, si no se publica, un texto con la fecha (los talleres se rinden en clases y no se suben antes).
   const EVALS = [
-    ["control1", "Control 1 · Taller", "evaluaciones/control1/"],
+    ["control1", "Control 1", "evaluaciones/control1/"],
     ["certamen1", "Certamen 1", "evaluaciones/certamen1/"],
     ["control2", "Control 2", "evaluaciones/control2/"],
     ["certamen2", "Certamen 2", "evaluaciones/certamen2/"],
+    ["taller1", "Taller 1", { fecha: "Lunes 21 de diciembre · en clases" }],
+    ["taller2", "Taller 2", { fecha: "Lunes 28 de diciembre · en clases" }],
+    ["taller3", "Taller 3", { fecha: "Lunes 4 de enero · en clases" }],
   ];
   const fmt = (n) => Number(n).toLocaleString("es-CL", { maximumFractionDigits: 1 });
   const raiz = () => { try { return new URL(window.__md_scope || "/", location.href); } catch (e) { return new URL("/", location.href); } };
@@ -29,7 +33,7 @@
       const c = celda(por[k]);
       const item = h("div", "nt-item" + (c.cls ? " " + c.cls : ""));
       item.innerHTML = `<div class="nt-ev"><strong>${esc(lab)}</strong>` +
-        `<a href="${new URL(url, raiz()).href}">Ver enunciado y pauta</a></div>` +
+        (typeof url === "string" ? `<a href="${new URL(url, raiz()).href}">Ver enunciado y pauta</a>` : `<span class="nt-fecha">${esc(url.fecha)}</span>`) + "</div>" +
         `<div class="nt-nota">${esc(c.txt)}</div>`;
       lista.append(item);
     });
