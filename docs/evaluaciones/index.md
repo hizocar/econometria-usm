@@ -36,4 +36,13 @@ Log-salario con experiencia al cuadrado e interacción · Reescalamiento de vari
 [Ver control y pauta →](control2.md)
 </div>
 
+<div class="usm-card" markdown>
+### 📝 Certamen 2
+**III Trimestre 2026** · 100 minutos · 100 puntos
+
+Comentes sobre $\bar{R}^2$, multicolinealidad, heterocedasticidad, cuadráticas, interacciones y residuos · Test $t$ desde un intervalo, una cola y error tipo II · Formas funcionales con salidas de R · Variable omitida, $R_j^2$ y causalidad
+
+[Ver certamen y pauta →](certamen2.md)
+</div>
+
 </div>
