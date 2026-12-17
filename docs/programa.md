@@ -87,7 +87,7 @@ resolución de problemas en el taller de los lunes.
 | Certamen 2 | 20% | Lunes 14 de diciembre |
 | Certamen 3 | 20% | Lunes 18 de enero |
 | Controles de avance | 15% (en conjunto con talleres) | Control 1: semana 2 · Control 2: semana 9 |
-| Talleres | ↑ | Taller 1: semana 4 · Taller 2: semana 8 · Taller 3: semana 12 |
+| Talleres | ↑ | Taller 1: lunes 21 de diciembre · Taller 2: lunes 28 de diciembre · Taller 3: lunes 4 de enero (en clases, sobre lo que se enseñe ese día; no se publican antes) |
 | Trabajo práctico — 1ª entrega | 5% | Por confirmar |
 | Trabajo práctico — Informe final | 10% | Semana 14 |
 | Trabajo práctico — Presentaciones | 10% | Semana 14 |

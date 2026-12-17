@@ -17,6 +17,10 @@ medir relaciones, contrastar hipótesis y estimar efectos causales con datos rea
 <div class="usm-fact"><span class="usm-fact-label">Término</span><span class="usm-fact-value">22 de enero 2027</span></div>
 </div>
 
+!!! warning "🛠️ Talleres evaluados: lunes 21 y 28 de diciembre y lunes 4 de enero"
+    Esos tres lunes habrá **taller evaluado en clases**. Cada taller evalúa **lo que se enseñe en esa clase**
+    y **no se publica antes** en el sitio: no hay enunciado previo para descargar. Asiste y trae calculadora. Detalle en el [Calendario](calendario.md).
+
 > 🗓️ Revisa el detalle semana a semana en [**Calendario**](calendario.md) y el material de cada
 > sesión en [**Clases**](clases/clases.md) y [**Ayudantías**](ayudantias/index.md).
 
@@ -82,7 +86,7 @@ informe y presentación final (semana 14).
 | Certamen 1 | 20% | Lunes 16 de noviembre |
 | Certamen 2 | 20% | Lunes 14 de diciembre |
 | Certamen 3 | 20% | Lunes 18 de enero |
-| Controles (2) y Talleres (3) | 15% | Controles: semanas 2 y 9 · Talleres: semanas 4, 8 y 12 |
+| Controles (2) y Talleres (3) | 15% | Controles: semanas 2 y 9 · Talleres: lunes 21 y 28 de diciembre y lunes 4 de enero (en clases) |
 | Trabajo práctico | 25% | 1ª entrega (5%) · Informe final (10%) · Presentación (10%) — semana 14 |
 | Recuperativa | — | Viernes 22 de enero |
 

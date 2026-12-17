@@ -826,7 +826,6 @@ C4_CABECERA = """# Clase 4 · Regresión lineal múltiple
 <span>📅 Viernes 6 de noviembre de 2026</span>
 <span>⏱️ 18:40 – 21:25</span>
 <span class="usm-tag-gold">Semana 4 · Contenido 5 · Análisis de regresión múltiple</span>
-<span class="usm-tag-red">🛠️ Semana del Taller 1</span>
 </div>
 
 !!! info "Contenido oficial de la semana"
@@ -878,7 +877,7 @@ C4_CIERRE = """!!! abstract "🧠 Ideas clave"
 ## 📚 Para la próxima clase
 
 - **Wooldridge**, capítulo 3, secciones 3.1–3.2 (*Análisis de regresión múltiple: estimación*).
-- 🛠️ Esta semana es el **Taller 1**: en la **[Ayudantía 4](../ayudantias/ayudantia4.md)** se calcula a mano la inversa de $X^\\top X$; verifica tus cálculos con la calculadora matricial.
+- 🛠️ En la **[Ayudantía 4](../ayudantias/ayudantia4.md)** se calcula a mano la inversa de $X^\\top X$; verifica tus cálculos con la calculadora matricial.
 - Próxima clase: **Interpretación de la regresión múltiple**.
 """
 
@@ -1776,7 +1775,6 @@ A4_CABECERA = """# Ayudantía 4 · La inversa de XᵀX por cofactores
 
 <div class="usm-session-meta">
 <span>📘 Ayudantía · Semana 4</span>
-<span class="usm-tag-red">🛠️ Taller 1</span>
 <span class="usm-tag-gold">Complementa la Clase 4</span>
 </div>
 
@@ -2587,7 +2585,6 @@ C8_CABECERA = """# Clase 8 · Inferencia sobre un conjunto de parámetros
 <span>📅 Viernes 11 de diciembre de 2026</span>
 <span>⏱️ 18:40 – 21:25</span>
 <span class="usm-tag-gold">Semana 8 · Contenido 5 · Análisis de regresión múltiple</span>
-<span class="usm-tag-red">🛠️ Semana del Taller 2</span>
 </div>
 
 !!! info "Contenido oficial de la semana"
@@ -2713,7 +2710,7 @@ C8_TEMAS = [
             R_C8_T3, "testea H₀: β₁ = 8β₂. ¿Se rechaza?")),
 ]
 
-C8_AGENDA = "\n" + ruta(C8_TEMAS, (2, "19:55"), ("20:40", "🧪 Práctica guiada con R, preparación del Taller 2 y cierre"))
+C8_AGENDA = "\n" + ruta(C8_TEMAS, (2, "19:55"), ("20:40", "🧪 Práctica guiada con R y cierre"))
 
 C8_CIERRE = """!!! abstract "🧠 Ideas clave"
     - Hipótesis como $\\beta_1 = \\beta_2$ se reescriben como **combinaciones lineales**: $H_0: \\beta_1 - \\beta_2 = 0$.
@@ -2744,7 +2741,6 @@ C8_CIERRE = """!!! abstract "🧠 Ideas clave"
 ## 📚 Para la próxima clase
 
 - **Wooldridge**, capítulo 4, sección 4.4 (tests sobre una combinación lineal de parámetros).
-- 🛠️ Esta semana es el **Taller 2**: repasa los tests t sobre uno y varios parámetros con las calculadoras de las Clases 7 y 8.
 - Próxima clase: **Inferencia sobre un conjunto de parámetros: el test F**.
 """
 
@@ -3534,7 +3530,6 @@ C12_CABECERA = """# Clase 12 · Heterocedasticidad y variables instrumentales
 <div class="usm-session-meta">
 <span>📅 Fecha por confirmar (el viernes 1 de enero es feriado)</span>
 <span class="usm-tag-gold">Semana 12 · Heterocedasticidad, endogeneidad y variables instrumentales</span>
-<span class="usm-tag-red">🛠️ Semana del Taller 3</span>
 </div>
 
 !!! info "Contenido oficial de la semana"
@@ -3762,7 +3757,7 @@ C12_CIERRE = """!!! abstract "🧠 Ideas clave"
 ## 📚 Para la próxima clase
 
 - **Wooldridge**, capítulos 8 (heterocedasticidad) y 15 (variables instrumentales y MC2E).
-- 🛠️ Esta semana es el **Taller 3**. Ejercicios en la **[Ayudantía 12](../ayudantias/ayudantia12.md)**.
+- 🛠️ Ejercicios de la semana en la **[Ayudantía 12](../ayudantias/ayudantia12.md)**.
 - Próxima clase: **Series de tiempo**.
 """
 
@@ -3770,7 +3765,6 @@ A12_CABECERA = """# Ayudantía 12 · Heterocedasticidad: test de White y errores
 
 <div class="usm-session-meta">
 <span>📘 Ayudantía · Semana 12</span>
-<span class="usm-tag-red">🛠️ Taller 3</span>
 <span class="usm-tag-gold">Complementa la Clase 12</span>
 </div>
 

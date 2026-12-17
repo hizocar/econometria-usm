@@ -21,7 +21,7 @@ Material de la **ayudantía**, que complementa la cátedra del viernes en otro d
 
 <div class="usm-card" markdown>
 ### 📘 Ayudantía 4 · La inversa de XᵀX por cofactores
-**Semana 4 · 🛠️ Taller 1** · Menores, cofactores, adjunta, determinante e inversa · Cálculo de β̂
+**Semana 4** · Menores, cofactores, adjunta, determinante e inversa · Cálculo de β̂
 
 ✍️ 2 preguntas de práctica · 🧪 1 ejercicio de R · 🧮 calculadora de cofactores
 
@@ -57,7 +57,7 @@ Material de la **ayudantía**, que complementa la cátedra del viernes en otro d
 
 <div class="usm-card" markdown>
 ### 📘 Ayudantía 12 · Test de White y errores robustos
-**Semana 12 · 🛠️ Taller 3** · Grados de libertad del test de White · Errores usuales y robustos
+**Semana 12** · Grados de libertad del test de White · Errores usuales y robustos
 
 ✍️ 4 preguntas de práctica · 🧪 2 ejercicios de R
 

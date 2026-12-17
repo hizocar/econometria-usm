@@ -3,7 +3,7 @@ hide:
   - toc
 ---
 
-# 📝 Control 2 · Clases 6 y 7
+# 📝 Control 2
 
 Control de 30 minutos y 100 puntos sobre formas funcionales, interacciones e inferencia con el test $t$. Puedes ver la hoja tal como se entregó o activar la pauta de corrección.
 {.ev-intro}
@@ -12,12 +12,12 @@ Control de 30 minutos y 100 puntos sobre formas funcionales, interacciones e inf
 
 <div class="ev-hoja" markdown>
 
-<div class="ev-enc"><span>ICS-294 Econometría</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta de corrección · </span>Control Clases 6 y 7</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta de corrección · </span>Control 2</span></div>
 
 <div class="ev-titulo">
 <p class="ev-t1">Universidad Técnica Federico Santa María</p>
 <p>Departamento de Industrias · Ingeniería Comercial</p>
-<p class="ev-t2">ICS-294 Econometría — Control</p>
+<p class="ev-t2">ICS-294 Econometría — Control 2</p>
 <p class="ev-tpauta ev-solo-pauta">PAUTA DE CORRECCIÓN</p>
 <p>Primer Trimestre 2027</p>
 <p>Profesores: Sebastián Azócar · Iván Canales</p>
@@ -210,7 +210,7 @@ Criterios de corrección:
 
 <div class="ev-hoja" markdown>
 
-<div class="ev-enc"><span>ICS-294 Econometría</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta de corrección · </span>Control Clases 6 y 7</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta de corrección · </span>Control 2</span></div>
 
 ## Pregunta 2 <span class="ev-pts">(40 puntos)</span>
 
@@ -369,7 +369,7 @@ Criterios de corrección:
 
 <div class="ev-hoja" markdown>
 
-<div class="ev-enc"><span>ICS-294 Econometría</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta de corrección · </span>Control Clases 6 y 7</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta de corrección · </span>Control 2</span></div>
 
 ## Pregunta 3 <span class="ev-pts">(20 puntos)</span>
 

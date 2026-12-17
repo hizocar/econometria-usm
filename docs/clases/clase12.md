@@ -5,7 +5,6 @@
 <div class="usm-session-meta">
 <span>📅 Fecha por confirmar (el viernes 1 de enero es feriado)</span>
 <span class="usm-tag-gold">Semana 12 · Heterocedasticidad, endogeneidad y variables instrumentales</span>
-<span class="usm-tag-red">🛠️ Semana del Taller 3</span>
 </div>
 
 !!! info "Contenido oficial de la semana"
@@ -1332,5 +1331,5 @@ summary(lm(educ ~ z))$r.squared                     # R² de la primera etapa
 ## 📚 Para la próxima clase
 
 - **Wooldridge**, capítulos 8 (heterocedasticidad) y 15 (variables instrumentales y MC2E).
-- 🛠️ Esta semana es el **Taller 3**. Ejercicios en la **[Ayudantía 12](../ayudantias/ayudantia12.md)**.
+- 🛠️ Ejercicios de la semana en la **[Ayudantía 12](../ayudantias/ayudantia12.md)**.
 - Próxima clase: **Series de tiempo**.

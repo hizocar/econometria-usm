@@ -4,7 +4,6 @@
 
 <div class="usm-session-meta">
 <span>📘 Ayudantía · Semana 12</span>
-<span class="usm-tag-red">🛠️ Taller 3</span>
 <span class="usm-tag-gold">Complementa la Clase 12</span>
 </div>
 

@@ -6,7 +6,6 @@
 <span>📅 Viernes 11 de diciembre de 2026</span>
 <span>⏱️ 18:40 – 21:25</span>
 <span class="usm-tag-gold">Semana 8 · Contenido 5 · Análisis de regresión múltiple</span>
-<span class="usm-tag-red">🛠️ Semana del Taller 2</span>
 </div>
 
 !!! info "Contenido oficial de la semana"
@@ -35,7 +34,7 @@ Haz clic en un tema para ir directo a él.
 <li><span class="econ-ruta-h">19:20</span><a class="econ-ruta-a" href="#tema-2"><span class="econ-ruta-n">2</span><span class="econ-ruta-t">Ejemplo: β₁ = β₂</span><span class="econ-ruta-l">láminas 4–5 · ✍️ 2 preguntas · 🧪 R</span></a></li>
 <li class="is-break"><span class="econ-ruta-h">19:55</span><span class="econ-ruta-t">☕ Receso</span></li>
 <li><span class="econ-ruta-h">20:05</span><a class="econ-ruta-a" href="#tema-3"><span class="econ-ruta-n">3</span><span class="econ-ruta-t">Ejercicio: β₁ = 2β₂</span><span class="econ-ruta-l">láminas 6–7 · ✍️ 2 preguntas · 🧪 R</span></a></li>
-<li class="is-break"><span class="econ-ruta-h">20:40</span><span class="econ-ruta-t">🧪 Práctica guiada con R, preparación del Taller 2 y cierre</span></li>
+<li class="is-break"><span class="econ-ruta-h">20:40</span><span class="econ-ruta-t">🧪 Práctica guiada con R y cierre</span></li>
 </ol>
 
 ## Inferencia sobre un conjunto de parámetros { .econ-parte data-eyebrow="Parte 1 · Cátedra" data-toc-label="Parte 1 · Inferencia sobre un conjunto de parámetros" }
@@ -394,5 +393,4 @@ abs(drop(a %*% b) / sqrt(v)) > qt(0.975, 137)  # ¿se rechaza?
 ## 📚 Para la próxima clase
 
 - **Wooldridge**, capítulo 4, sección 4.4 (tests sobre una combinación lineal de parámetros).
-- 🛠️ Esta semana es el **Taller 2**: repasa los tests t sobre uno y varios parámetros con las calculadoras de las Clases 7 y 8.
 - Próxima clase: **Inferencia sobre un conjunto de parámetros: el test F**.

@@ -5,6 +5,10 @@
 > ⚠️ **Nota:** la distribución de contenidos por semana es la planificación oficial del trimestre
 > y puede ajustarse según el avance del curso. Los cambios se informarán en clases y en esta página.
 
+!!! warning "🛠️ Talleres evaluados: lunes 21 y 28 de diciembre y lunes 4 de enero"
+    Esos tres lunes habrá **taller evaluado en clases**. Cada taller evalúa **lo que se enseñe en esa clase**
+    y **no se publica antes** en el sitio: no hay enunciado previo para descargar. Asiste y trae calculadora.
+
 !!! danger "Viernes sin cátedra en diciembre y enero"
     Por feriados, **no hay cátedra los viernes 25 de diciembre (Navidad), 1 de enero (Año Nuevo) ni 8
     de enero (Día del Funcionario)**. Los contenidos de las semanas 11 a 13 se reorganizarán
@@ -34,8 +38,8 @@
 - *Sábado 31 — feriado (Iglesias Evangélicas y Protestantes).*
 </div>
 
-<div class="econ-week is-eval" markdown>
-### Semana 4 · 2 al 7 de noviembre <span class="econ-pill">Taller 1</span>
+<div class="econ-week" markdown>
+### Semana 4 · 2 al 7 de noviembre
 - **Lunes 2** — Taller.
 - **Viernes 6** — [Clase 4 · Regresión lineal múltiple](clases/clase4.md): estimación MCO, notación matricial, $R^2$ y $R^2$ ajustado.
 - **Ayudantía/taller** — [📘 Ayudantía 4 · La inversa de $X^\top X$ por cofactores](ayudantias/ayudantia4.md).
@@ -65,8 +69,8 @@
 - **Viernes 27** — Taller (Iván).
 </div>
 
-<div class="econ-week is-eval" markdown>
-### Semana 8 · 30 de noviembre al 5 de diciembre <span class="econ-pill">Taller 2</span>
+<div class="econ-week" markdown>
+### Semana 8 · 30 de noviembre al 5 de diciembre
 - **Lunes 30** — Taller.
 - **Viernes 4** — Clase de ejercicios.
 </div>
@@ -84,25 +88,25 @@
 - **Viernes 18** — [Clase 10 · Propiedades asintóticas](clases/clase10.md): consistencia y normalidad asintótica.
 </div>
 
-<div class="econ-week" markdown>
-### Semana 11 · 21 al 26 de diciembre
-- **Lunes 21** — Taller.
+<div class="econ-week is-eval" markdown>
+### Semana 11 · 21 al 26 de diciembre <span class="econ-pill">Taller 1</span>
+- **Lunes 21** — 🛠️ **Taller 1 evaluado** en clases, sobre lo que se enseñe ese día.
 - **Viernes 25** — 🎄 Feriado (Navidad): sin cátedra. *Jueves 24 sin clases.*
 - Contenido de la semana: [Clase 11 · Variables binarias, test de Chow y MPL](clases/clase11.md) (fecha por confirmar)
   y [📘 Ayudantía 11](ayudantias/ayudantia11.md).
 </div>
 
 <div class="econ-week is-eval" markdown>
-### Semana 12 · 28 de diciembre al 2 de enero <span class="econ-pill">Taller 3</span>
-- **Lunes 28** — Taller.
+### Semana 12 · 28 de diciembre al 2 de enero <span class="econ-pill">Taller 2</span>
+- **Lunes 28** — 🛠️ **Taller 2 evaluado** en clases, sobre lo que se enseñe ese día.
 - **Viernes 1 de enero** — 🎆 Feriado (Año Nuevo): sin cátedra. *Jueves 31 sin clases.*
 - Contenido de la semana: [Clase 12 · Heterocedasticidad y variables instrumentales](clases/clase12.md) (fecha por confirmar)
   y [📘 Ayudantía 12](ayudantias/ayudantia12.md).
 </div>
 
-<div class="econ-week" markdown>
-### Semana 13 · 4 al 9 de enero
-- **Lunes 4** — Taller.
+<div class="econ-week is-eval" markdown>
+### Semana 13 · 4 al 9 de enero <span class="econ-pill">Taller 3</span>
+- **Lunes 4** — 🛠️ **Taller 3 evaluado** en clases, sobre lo que se enseñe ese día.
 - **Viernes 8** — 🚫 Sin clases (Día del Funcionario).
 - Contenido de la semana: Series de tiempo.
 </div>

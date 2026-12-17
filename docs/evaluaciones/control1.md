@@ -3,20 +3,20 @@ hide:
   - toc
 ---
 
-# 🛠️ Control 1 · Taller de Econometría
+# 📝 Control 1
 
-Control del taller (30 minutos): lectura de código en R, regresión simple con ANOVA y efectos de un tratamiento. Puedes ver la hoja tal como se entregó o activar la pauta.
+Control de 30 minutos: lectura de código en R, regresión simple con ANOVA y efectos de un tratamiento. Puedes ver la hoja tal como se entregó o activar la pauta.
 {.ev-intro}
 
 <div class="ev-papel" markdown>
 
 <div class="ev-hoja" markdown>
 
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Control 1 · Taller de Econometría</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría</span><span class="ev-enc-der">Control 1</span></div>
 
 <div class="ev-titulo">
 <p class="ev-t1">Universidad Técnica Federico Santa María</p>
-<p class="ev-t2">Control 1 — Taller de Econometría</p>
+<p class="ev-t2">ICS-294 Econometría — Control 1</p>
 <p class="ev-tpauta ev-solo-pauta">PAUTA</p>
 <p>Programación, regresión y efectos de un tratamiento · 30 minutos</p>
 </div>
@@ -78,7 +78,7 @@ Por ejemplo, en la posición 2 (par) se guarda $2 \cdot 2 = 4$, y en la posició
 
 <div class="ev-hoja" markdown>
 
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Control 1 · Taller de Econometría</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría</span><span class="ev-enc-der">Control 1</span></div>
 
 ## Pregunta 2 · Regresión simple, correlación y ANOVA <span class="ev-pts">(10 minutos)</span>
 
@@ -145,7 +145,7 @@ $n - 2 = 30$ grados de libertad.
 
 <div class="ev-hoja" markdown>
 
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Control 1 · Taller de Econometría</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría</span><span class="ev-enc-der">Control 1</span></div>
 
 ## Pregunta 3 · Efectos de un tratamiento <span class="ev-pts">(10 minutos)</span>
 

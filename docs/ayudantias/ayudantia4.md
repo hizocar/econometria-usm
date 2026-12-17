@@ -4,7 +4,6 @@
 
 <div class="usm-session-meta">
 <span>📘 Ayudantía · Semana 4</span>
-<span class="usm-tag-red">🛠️ Taller 1</span>
 <span class="usm-tag-gold">Complementa la Clase 4</span>
 </div>
 

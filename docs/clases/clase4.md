@@ -6,7 +6,6 @@
 <span>📅 Viernes 6 de noviembre de 2026</span>
 <span>⏱️ 18:40 – 21:25</span>
 <span class="usm-tag-gold">Semana 4 · Contenido 5 · Análisis de regresión múltiple</span>
-<span class="usm-tag-red">🛠️ Semana del Taller 1</span>
 </div>
 
 !!! info "Contenido oficial de la semana"
@@ -1164,5 +1163,5 @@ fitted(m)                  # ŷ = X beta gorro
 ## 📚 Para la próxima clase
 
 - **Wooldridge**, capítulo 3, secciones 3.1–3.2 (*Análisis de regresión múltiple: estimación*).
-- 🛠️ Esta semana es el **Taller 1**: en la **[Ayudantía 4](../ayudantias/ayudantia4.md)** se calcula a mano la inversa de $X^\top X$; verifica tus cálculos con la calculadora matricial.
+- 🛠️ En la **[Ayudantía 4](../ayudantias/ayudantia4.md)** se calcula a mano la inversa de $X^\top X$; verifica tus cálculos con la calculadora matricial.
 - Próxima clase: **Interpretación de la regresión múltiple**.

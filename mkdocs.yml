@@ -130,8 +130,8 @@ nav:
       - evaluaciones/index.md
       - "🎓 Mis notas": evaluaciones/notas.md
       - "Certamen 1": evaluaciones/certamen1.md
-      - "Control 1 · Taller": evaluaciones/control1.md
-      - "Control 2 · Clases 6 y 7": evaluaciones/control2.md
+      - "Control 1": evaluaciones/control1.md
+      - "Control 2": evaluaciones/control2.md
       - "Certamen 2": evaluaciones/certamen2.md
 
 not_in_nav: |

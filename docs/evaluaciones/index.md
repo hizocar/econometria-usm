@@ -22,8 +22,8 @@ Comentes sobre R², Gauss-Markov, aleatorización, variabilidad de $x$ e interce
 </div>
 
 <div class="usm-card" markdown>
-### 🛠️ Control 1 · Taller
-**Taller de Econometría** · 30 minutos
+### 📝 Control 1
+**III Trimestre 2026** · 30 minutos
 
 Lectura de código en R · Regresión simple, correlación y ANOVA · Efectos de un tratamiento (ATE y ATT)
 
@@ -31,8 +31,8 @@ Lectura de código en R · Regresión simple, correlación y ANOVA · Efectos de
 </div>
 
 <div class="usm-card" markdown>
-### 📝 Control 2 · Clases 6 y 7
-**Control de cátedra** · 30 minutos · 100 puntos
+### 📝 Control 2
+**III Trimestre 2026** · 30 minutos · 100 puntos
 
 Log-salario con experiencia al cuadrado e interacción · Reescalamiento de variables · Elasticidades, test $t$ de una y dos colas, valor-p e intervalos · Comentes de Gauss-Markov y error tipo I
 

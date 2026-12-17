@@ -49,7 +49,7 @@ complementan con el **taller de los lunes** (Iván), que tiene su propia secció
 **Viernes 6 de noviembre** · Interpretación *ceteris paribus* · MCO con k variables · Notación matricial · R² ajustado<br>
 📘 Ayudantía: [la inversa de XᵀX por cofactores](../ayudantias/ayudantia4.md)
 
-🧮 6 casos interactivos (plano 3D, calculadora matricial, la trampa del R², la salida de R explicada…) · 🛠️ Semana del Taller 1
+🧮 6 casos interactivos (plano 3D, calculadora matricial, la trampa del R², la salida de R explicada…)
 
 [Ir a la clase →](clase4.md)
 </div>
@@ -123,7 +123,7 @@ complementan con el **taller de los lunes** (Iván), que tiene su propia secció
 **Fecha por confirmar** · Breusch-Pagan y White · Errores robustos · Endogeneidad · VI y MC2E<br>
 📘 Ayudantía: [test de White y errores robustos](../ayudantias/ayudantia12.md)
 
-🎯 Cobertura con errores usuales y robustos · 🔧 instrumentos buenos, débiles e inválidos · 🛠️ Semana del Taller 3
+🎯 Cobertura con errores usuales y robustos · 🔧 instrumentos buenos, débiles e inválidos
 
 [Ir a la clase →](clase12.md)
 </div>
