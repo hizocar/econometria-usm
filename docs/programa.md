@@ -76,7 +76,7 @@ realizados en cualquier software y en el idioma inglés.
 8. Análisis de regresión con datos de series de tiempo.
 
 **Metodología:** clases expositivas teóricas con análisis de ejemplos, herramientas computacionales
-y medios audiovisuales; talleres de aplicación grupales; un proyecto en equipo con datos reales; y
+y medios audiovisuales; talleres de aplicación grupales; un proyecto en equipos de 2 personas con datos reales; y
 resolución de problemas en el taller de los lunes.
 
 ## 5. Evaluación
@@ -88,9 +88,9 @@ resolución de problemas en el taller de los lunes.
 | Certamen 3 | 20% | Lunes 18 de enero |
 | Controles de avance | 15% (en conjunto con talleres) | Control 1: semana 2 · Control 2: semana 9 |
 | Talleres | ↑ | Taller 1: lunes 21 de diciembre · Taller 2: lunes 28 de diciembre · Taller 3: lunes 4 de enero (en clases, sobre lo que se enseñe ese día; no se publican antes) |
-| Trabajo práctico — 1ª entrega | 5% | Por confirmar |
-| Trabajo práctico — Informe final | 10% | Semana 14 |
-| Trabajo práctico — Presentaciones | 10% | Semana 14 |
+| Trabajo práctico — 1ª entrega | 5% | Domingo 3 de enero, 23:59 hrs |
+| Trabajo práctico — Informe final | 10% | Domingo 10 de enero, 23:59 hrs |
+| Trabajo práctico — Presentaciones | 10% | Lunes 11 de enero |
 | **Total** | **100%** | |
 
 !!! warning "Requisitos de aprobación"

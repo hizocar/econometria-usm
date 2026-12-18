@@ -9,6 +9,13 @@
     Esos tres lunes habrá **taller evaluado en clases**. Cada taller evalúa **lo que se enseñe en esa clase**
     y **no se publica antes** en el sitio: no hay enunciado previo para descargar. Asiste y trae calculadora.
 
+!!! warning "📊 Trabajo práctico: equipos de 2 personas"
+    - **1ª entrega (5%):** hasta el **domingo 3 de enero, 23:59 hrs**.
+    - **Informe final (10%):** hasta el **domingo 10 de enero, 23:59 hrs**.
+    - **Presentaciones (10%):** **lunes 11 de enero**, en clases.
+
+    Las instrucciones se publican el viernes 18 de diciembre.
+
 !!! danger "Viernes sin cátedra en diciembre y enero"
     Por feriados, **no hay cátedra los viernes 25 de diciembre (Navidad), 1 de enero (Año Nuevo) ni 8
     de enero (Día del Funcionario)**. Los contenidos de las semanas 11 a 13 se reorganizarán
@@ -97,25 +104,26 @@
 </div>
 
 <div class="econ-week is-eval" markdown>
-### Semana 12 · 28 de diciembre al 2 de enero <span class="econ-pill">Taller 2</span>
+### Semana 12 · 28 de diciembre al 2 de enero <span class="econ-pill">Taller 2</span> <span class="econ-pill">1ª entrega del trabajo</span>
 - **Lunes 28** — 🛠️ **Taller 2 evaluado** en clases, sobre lo que se enseñe ese día.
 - **Viernes 1 de enero** — 🎆 Feriado (Año Nuevo): sin cátedra. *Jueves 31 sin clases.*
+- **Domingo 3 de enero, 23:59 hrs** — 📤 **1ª entrega del trabajo práctico.**
 - Contenido de la semana: [Clase 12 · Heterocedasticidad y variables instrumentales](clases/clase12.md) (fecha por confirmar)
   y [📘 Ayudantía 12](ayudantias/ayudantia12.md).
 </div>
 
 <div class="econ-week is-eval" markdown>
-### Semana 13 · 4 al 9 de enero <span class="econ-pill">Taller 3</span>
+### Semana 13 · 4 al 9 de enero <span class="econ-pill">Taller 3</span> <span class="econ-pill">Informe final</span>
 - **Lunes 4** — 🛠️ **Taller 3 evaluado** en clases, sobre lo que se enseñe ese día.
 - **Viernes 8** — 🚫 Sin clases (Día del Funcionario).
+- **Domingo 10, 23:59 hrs** — 📤 **Entrega del informe final del trabajo práctico.**
 - Contenido de la semana: Series de tiempo.
 </div>
 
 <div class="econ-week is-eval" markdown>
-### Semana 14 · 11 al 16 de enero <span class="econ-pill">Trabajo práctico</span>
-- **Lunes 11** — Taller.
+### Semana 14 · 11 al 16 de enero <span class="econ-pill">Presentaciones</span>
+- **Lunes 11** — 🎤 **Presentaciones del trabajo práctico** (no hay taller).
 - **Viernes 15** — Series de tiempo (continuación).
-- 📤 **Entrega del trabajo práctico y presentaciones.**
 </div>
 
 <div class="econ-week is-eval" markdown>

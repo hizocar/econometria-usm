@@ -21,6 +21,13 @@ medir relaciones, contrastar hipótesis y estimar efectos causales con datos rea
     Esos tres lunes habrá **taller evaluado en clases**. Cada taller evalúa **lo que se enseñe en esa clase**
     y **no se publica antes** en el sitio: no hay enunciado previo para descargar. Asiste y trae calculadora. Detalle en el [Calendario](calendario.md).
 
+!!! warning "📊 Trabajo práctico: equipos de 2 personas"
+    - **1ª entrega (5%):** hasta el **domingo 3 de enero, 23:59 hrs**.
+    - **Informe final (10%):** hasta el **domingo 10 de enero, 23:59 hrs**.
+    - **Presentaciones (10%):** **lunes 11 de enero**, en clases.
+
+    Las instrucciones se publican el viernes 18 de diciembre.
+
 > 🗓️ Revisa el detalle semana a semana en [**Calendario**](calendario.md) y el material de cada
 > sesión en [**Clases**](clases/clases.md) y [**Ayudantías**](ayudantias/index.md).
 
@@ -73,8 +80,8 @@ los **talleres evaluados** del curso. Su material está en [**Ayudantías**](ayu
 
 <div class="usm-card" markdown>
 ### 📊 Trabajo práctico
-Proyecto en equipo aplicando lo aprendido a una **pregunta con datos reales**, con entrega de
-informe y presentación final (semana 14).
+Proyecto en **equipos de 2 personas** aplicando lo aprendido a una **pregunta con datos reales**, con entrega de
+informe y presentación final el lunes 11 de enero.
 </div>
 
 </div>
@@ -87,7 +94,7 @@ informe y presentación final (semana 14).
 | Certamen 2 | 20% | Lunes 14 de diciembre |
 | Certamen 3 | 20% | Lunes 18 de enero |
 | Controles (2) y Talleres (3) | 15% | Controles: semanas 2 y 9 · Talleres: lunes 21 y 28 de diciembre y lunes 4 de enero (en clases) |
-| Trabajo práctico | 25% | 1ª entrega (5%) · Informe final (10%) · Presentación (10%) — semana 14 |
+| Trabajo práctico | 25% | 1ª entrega (5%): domingo 3 de enero, 23:59 · Informe final (10%): domingo 10 de enero, 23:59 · Presentación (10%): lunes 11 de enero |
 | Recuperativa | — | Viernes 22 de enero |
 
 Detalles y requisitos de aprobación en el [Programa](programa.md#5-evaluacion).
