@@ -11,8 +11,9 @@
     try { modo = localStorage.getItem(clave) || "enunciado"; } catch (e) { /* nada */ }
     const ctl = document.createElement("div");
     ctl.className = "ev-controles";
-    ctl.innerHTML = '<div class="ev-modo" role="group" aria-label="Qué mostrar"><button type="button" data-m="enunciado">Solo enunciado</button>' +
-      '<button type="button" data-m="pauta">Con pauta</button></div><button type="button" class="econ-btn econ-btn-ghost econ-btn-sm">Imprimir o guardar PDF</button>';
+    const conPauta = !!papel.querySelector(".ev-pauta");
+    ctl.innerHTML = (conPauta ? '<div class="ev-modo" role="group" aria-label="Qué mostrar"><button type="button" data-m="enunciado">Solo enunciado</button>' +
+      '<button type="button" data-m="pauta">Con pauta</button></div>' : '') + '<button type="button" class="econ-btn econ-btn-ghost econ-btn-sm">Imprimir o guardar PDF</button>';
     papel.before(ctl);
     const aplicar = (m) => {
       modo = m;
