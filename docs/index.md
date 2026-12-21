@@ -26,7 +26,8 @@ medir relaciones, contrastar hipótesis y estimar efectos causales con datos rea
     - **Informe final (10%):** hasta el **domingo 10 de enero, 23:59 hrs**.
     - **Presentaciones (10%):** **lunes 11 de enero**, en clases.
 
-    Las instrucciones se publican el viernes 18 de diciembre.
+    **Instrucciones y pautas:** [Trabajo práctico](evaluaciones/trabajo.md). Cada equipo trabaja con **su propia base de datos**;
+    inscríbanse en la planilla (enlace en Aula) hasta el **domingo 27 de diciembre, 23:59 hrs**. Las entregas son por **Aula**.
 
 > 🗓️ Revisa el detalle semana a semana en [**Calendario**](calendario.md) y el material de cada
 > sesión en [**Clases**](clases/clases.md) y [**Ayudantías**](ayudantias/index.md).
@@ -81,7 +82,9 @@ los **talleres evaluados** del curso. Su material está en [**Ayudantías**](ayu
 <div class="usm-card" markdown>
 ### 📊 Trabajo práctico
 Proyecto en **equipos de 2 personas** aplicando lo aprendido a una **pregunta con datos reales**, con entrega de
-informe y presentación final el lunes 11 de enero.
+informe y presentación final el lunes 11 de enero. Cada equipo usa **su propia base de datos**.
+
+[Ver instrucciones →](evaluaciones/trabajo.md)
 </div>
 
 </div>

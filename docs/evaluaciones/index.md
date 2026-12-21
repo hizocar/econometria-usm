@@ -13,6 +13,15 @@ Enunciados y pautas de las evaluaciones ya rendidas, para que puedas revisarlas 
 <div class="usm-card-grid" markdown>
 
 <div class="usm-card" markdown>
+### 📊 Trabajo práctico
+**Equipos de 2** · base de datos propia · entregas por Aula
+
+1ª entrega: domingo 3 de enero · Informe final: domingo 10 de enero · Presentación: lunes 11 de enero
+
+[Ver instrucciones y pautas →](trabajo.md)
+</div>
+
+<div class="usm-card" markdown>
 ### 📝 Certamen 1
 **III Trimestre 2026** · 100 minutos · 100 puntos
 

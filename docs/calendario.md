@@ -14,7 +14,8 @@
     - **Informe final (10%):** hasta el **domingo 10 de enero, 23:59 hrs**.
     - **Presentaciones (10%):** **lunes 11 de enero**, en clases.
 
-    Las instrucciones se publican el viernes 18 de diciembre.
+    **Instrucciones y pautas:** [Trabajo práctico](evaluaciones/trabajo.md). Cada equipo trabaja con **su propia base de datos**;
+    inscríbanse en la planilla (enlace en Aula) hasta el **domingo 27 de diciembre, 23:59 hrs**. Las entregas son por **Aula**.
 
 !!! danger "Viernes sin cátedra en diciembre y enero"
     Por feriados, **no hay cátedra los viernes 25 de diciembre (Navidad), 1 de enero (Año Nuevo) ni 8
@@ -99,6 +100,7 @@
 ### Semana 11 · 21 al 26 de diciembre <span class="econ-pill">Taller 1</span>
 - **Lunes 21** — 🛠️ **Taller 1 evaluado** en clases, sobre lo que se enseñe ese día.
 - **Viernes 25** — 🎄 Feriado (Navidad): sin cátedra. *Jueves 24 sin clases.*
+- **Domingo 27, 23:59 hrs** — 👥 Plazo para inscribir el equipo y la base de datos del [trabajo práctico](evaluaciones/trabajo.md) (planilla en Aula).
 - Contenido de la semana: [Clase 11 · Variables binarias, test de Chow y MPL](clases/clase11.md) (fecha por confirmar)
   y [📘 Ayudantía 11](ayudantias/ayudantia11.md).
 </div>
@@ -107,7 +109,7 @@
 ### Semana 12 · 28 de diciembre al 2 de enero <span class="econ-pill">Taller 2</span> <span class="econ-pill">1ª entrega del trabajo</span>
 - **Lunes 28** — 🛠️ **Taller 2 evaluado** en clases, sobre lo que se enseñe ese día.
 - **Viernes 1 de enero** — 🎆 Feriado (Año Nuevo): sin cátedra. *Jueves 31 sin clases.*
-- **Domingo 3 de enero, 23:59 hrs** — 📤 **1ª entrega del trabajo práctico.**
+- **Domingo 3 de enero, 23:59 hrs** — 📤 **1ª entrega del [trabajo práctico](evaluaciones/trabajo.md)** (por Aula).
 - Contenido de la semana: [Clase 12 · Heterocedasticidad y variables instrumentales](clases/clase12.md) (fecha por confirmar)
   y [📘 Ayudantía 12](ayudantias/ayudantia12.md).
 </div>
@@ -116,7 +118,7 @@
 ### Semana 13 · 4 al 9 de enero <span class="econ-pill">Taller 3</span> <span class="econ-pill">Informe final</span>
 - **Lunes 4** — 🛠️ **Taller 3 evaluado** en clases, sobre lo que se enseñe ese día.
 - **Viernes 8** — 🚫 Sin clases (Día del Funcionario).
-- **Domingo 10, 23:59 hrs** — 📤 **Entrega del informe final del trabajo práctico.**
+- **Domingo 10, 23:59 hrs** — 📤 **Entrega del informe final del [trabajo práctico](evaluaciones/trabajo.md)** (por Aula).
 - Contenido de la semana: Series de tiempo.
 </div>
 
