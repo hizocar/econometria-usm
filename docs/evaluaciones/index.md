@@ -22,6 +22,15 @@ Enunciados y pautas de las evaluaciones ya rendidas, para que puedas revisarlas 
 </div>
 
 <div class="usm-card" markdown>
+### 🛠️ Taller 1
+**Lunes 21 de diciembre** · en clases · 60 minutos · 100 puntos
+
+Test $F$ de restricciones de exclusión · Consistencia y normalidad asintótica de MCO (Clases 9 y 10)
+
+[Ver enunciado →](taller1.md)
+</div>
+
+<div class="usm-card" markdown>
 ### 📝 Certamen 1
 **III Trimestre 2026** · 100 minutos · 100 puntos
 

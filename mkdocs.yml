@@ -134,6 +134,7 @@ nav:
       - "Control 2": evaluaciones/control2.md
       - "Certamen 2": evaluaciones/certamen2.md
       - "📊 Trabajo práctico": evaluaciones/trabajo.md
+      - "Taller 1": evaluaciones/taller1.md
 
 not_in_nav: |
   practica/panel.md
