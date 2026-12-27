@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../images/usm_favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -61,7 +61,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/evaluaciones.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2100,11 +2100,12 @@
 <h1 id="taller-1-test-f-y-propiedades-asintoticas">Taller 1 · Test F y propiedades asintóticas</h1>
 <div class="ev-papel">
 <div class="ev-hoja">
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Taller 1 · Clases 9 y 10</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta · </span>Taller 1 · Clases 9 y 10</span></div>
 <div class="ev-titulo">
 <p class="ev-t1">Universidad Técnica Federico Santa María</p>
 <p>Departamento de Industrias · Ingeniería Comercial</p>
 <p class="ev-t2">Taller 1 — Interpretación de salidas de R</p>
+<p class="ev-tpauta ev-solo-pauta">PAUTA DE CORRECCIÓN</p>
 <p>Test F y propiedades asintóticas de MCO (Clases 9 y 10)</p>
 </div>
 <div class="ev-nombre ev-solo-enunciado">Integrantes: <span></span></div>
@@ -2178,7 +2179,7 @@
 <div class="ev-pie">1</div>
 </div>
 <div class="ev-hoja">
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Taller 1 · Clases 9 y 10</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta · </span>Taller 1 · Clases 9 y 10</span></div>
 <p><strong>Salida 2.</strong> Modelo sin las variables de enseñanza media, sumas de cuadrados residuales y comparación de modelos.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&gt; r1 &lt;- lm(prom1 ~ paes_mat + paes_len + trabajo, data = est)
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>&gt; summary(r1)
@@ -2228,20 +2229,108 @@
 <h2 id="pregunta-1-el-test-f-45-puntos">Pregunta 1 · El test F <span class="ev-pts">(45 puntos)</span></h2>
 <h3 id="a-8-pts">a) (8 pts)</h3>
 <p>Según la Salida 1, ¿son <code>nem</code> y <code>ranking</code> individualmente significativas al 10%? Un directivo concluye: "el desempeño en la enseñanza media no ayuda a predecir el rendimiento universitario". ¿Puede sostenerse esa conclusión solo con los tests <span class="arithmatex">\(t\)</span>?</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<p>Ninguna es significativa por separado: <code>nem</code> tiene <span class="arithmatex">\(t = 0.85\)</span> (valor-p 0.3981) y <code>ranking</code> tiene <span class="arithmatex">\(t = 0.72\)</span> (valor-p 0.4707), ambos valores-p mayores que 0.10.</p>
+<p>La conclusión del directivo <strong>no</strong> se sostiene. Cada test <span class="arithmatex">\(t\)</span> pregunta si una variable aporta <em>dado que la otra ya está en el modelo</em>. La afirmación del directivo es conjunta (<span class="arithmatex">\(\beta_{nem} = 0\)</span> <strong>y</strong> <span class="arithmatex">\(\beta_{ranking} = 0\)</span>) y exige un test <span class="arithmatex">\(F\)</span>.</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>3 pts: lectura correcta de los dos tests <span class="arithmatex">\(t\)</span>.</li>
+<li>5 pts: distingue la hipótesis individual de la conjunta y señala que se requiere un test <span class="arithmatex">\(F\)</span>.</li>
+</ul>
+</div>
+</div>
 <h3 id="b-12-pts">b) (12 pts)</h3>
 <p>Contraste <span class="arithmatex">\(H_0: \beta_{nem} = 0,\ \beta_{ranking} = 0\)</span> al 1%. Identifique el modelo restringido y calcule el estadístico <span class="arithmatex">\(F\)</span> con las sumas de cuadrados residuales de la Salida 2.</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<p><span class="arithmatex">\(H_1\)</span>: al menos uno de los dos coeficientes es distinto de cero. El modelo restringido es el de la Salida 2 (sin <code>nem</code> ni <code>ranking</code>). Hay <span class="arithmatex">\(q = 2\)</span> restricciones y <span class="arithmatex">\(n - k - 1 = 226 - 5 - 1 = 220\)</span> gl en el modelo no restringido.</p>
+<div class="arithmatex">\[
+F = \frac{(SSR_r - SSR_{ur})/q}{SSR_{ur}/(n-k-1)} = \frac{(59.221 - 40.296)/2}{40.296/220} = \frac{9.4625}{0.18316} = 51.66 .
+\]</div>
+<p>El valor crítico al 1% es <span class="arithmatex">\(F_{2,220} = 4.70\)</span> (Salida 3). Como <span class="arithmatex">\(51.66 &gt; 4.70\)</span>, se <strong>rechaza</strong> <span class="arithmatex">\(H_0\)</span>: las variables de enseñanza media son conjuntamente significativas.</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>2 pts: hipótesis alternativa y modelo restringido.</li>
+<li>2 pts: <span class="arithmatex">\(q\)</span> y grados de libertad.</li>
+<li>5 pts: estadístico <span class="arithmatex">\(F\)</span> (si invierte <span class="arithmatex">\(SSR_r\)</span> y <span class="arithmatex">\(SSR_{ur}\)</span>: 2 pts).</li>
+<li>3 pts: valor crítico y decisión.</li>
+</ul>
+</div>
+</div>
 <h3 id="c-6-pts">c) (6 pts)</h3>
 <p>Verifique el resultado anterior de dos maneras: con la fórmula del <span class="arithmatex">\(F\)</span> en términos de <span class="arithmatex">\(R^2\)</span> y con la tabla que entrega <code>anova(r1, ur)</code>. Indique qué es cada columna de esa tabla.</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<div class="arithmatex">\[
+F = \frac{(R^2_{ur} - R^2_r)/q}{(1 - R^2_{ur})/(n-k-1)} = \frac{(0.5850 - 0.3901)/2}{(1 - 0.5850)/220} = 51.66 .
+\]</div>
+<p>Coincide con (b), salvo redondeo. En la tabla de <code>anova</code>: <code>Res.Df</code> son los grados de libertad de cada modelo (222 y 220); <code>RSS</code> es la suma de cuadrados residual (<span class="arithmatex">\(SSR_r\)</span> y <span class="arithmatex">\(SSR_{ur}\)</span>); <code>Df</code> es el número de restricciones <span class="arithmatex">\(q = 2\)</span>; <code>Sum of Sq</code> es <span class="arithmatex">\(SSR_r - SSR_{ur}\)</span>; <code>F</code> es el estadístico (51.66) y <code>Pr(&gt;F)</code> su valor-p, prácticamente cero.</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>3 pts: fórmula con <span class="arithmatex">\(R^2\)</span> y coincidencia.</li>
+<li>3 pts: lectura de las columnas de <code>anova</code>.</li>
+</ul>
+</div>
+</div>
 <div class="ev-pie">2</div>
 </div>
 <div class="ev-hoja">
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Taller 1 · Clases 9 y 10</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta · </span>Taller 1 · Clases 9 y 10</span></div>
 <h3 id="d-7-pts">d) (7 pts)</h3>
 <p>Explique la aparente contradicción entre (a) y (b). Use la correlación de la Salida 1 y compare los errores estándar de <code>nem</code> y <code>ranking</code> con los de las demás variables.</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<p><code>nem</code> y <code>ranking</code> están muy correlacionadas (<span class="arithmatex">\(r = 0.989\)</span>): el ranking se construye a partir de las notas. Hay <strong>multicolinealidad</strong>: como casi no varían por separado, los datos no permiten distinguir cuánto aporta cada una, y sus errores estándar son grandes (0.3276 y 0.1406, frente a 0.0288 de <code>paes_mat</code>). Por eso cada <span class="arithmatex">\(t\)</span> es pequeño.</p>
+<p>En cambio, el test <span class="arithmatex">\(F\)</span> pregunta por el aporte del <strong>par</strong>: al quitar ambas, la <span class="arithmatex">\(SSR\)</span> sube de 40.296 a 59.221 y el <span class="arithmatex">\(R^2\)</span> cae de 0.5850 a 0.3901. El conjunto importa mucho, aunque no se pueda atribuir el efecto a una u otra.</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>3 pts: identifica la multicolinealidad con la correlación.</li>
+<li>2 pts: la relaciona con los errores estándar grandes.</li>
+<li>2 pts: explica por qué el <span class="arithmatex">\(F\)</span> no se ve afectado.</li>
+</ul>
+</div>
+</div>
 <h3 id="e-7-pts">e) (7 pts)</h3>
 <p>Contraste al 1% que los puntajes PAES no aportan una vez que se controla por las variables de enseñanza media y el trabajo: <span class="arithmatex">\(H_0: \beta_{mat} = 0,\ \beta_{len} = 0\)</span>. Use la Salida 3.</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<p>El modelo restringido es <code>r2</code>, con <span class="arithmatex">\(R^2_r = 0.3676\)</span>; <span class="arithmatex">\(q = 2\)</span>.</p>
+<div class="arithmatex">\[
+F = \frac{(0.5850 - 0.3676)/2}{(1 - 0.5850)/220} \approx 57.6 &gt; 4.70 .
+\]</div>
+<p>Se rechaza <span class="arithmatex">\(H_0\)</span> al 1%: los puntajes PAES son conjuntamente significativos. En este caso no hay sorpresa, porque <code>paes_mat</code> ya era muy significativa por sí sola.</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>2 pts: modelo restringido y <span class="arithmatex">\(q\)</span>.</li>
+<li>3 pts: estadístico con la fórmula de <span class="arithmatex">\(R^2\)</span>.</li>
+<li>2 pts: decisión.</li>
+</ul>
+</div>
+</div>
 <h3 id="f-5-pts">f) (5 pts)</h3>
 <p>La última línea de la Salida 1 informa <code>F-statistic: 62.03 on 5 and 220 DF</code>. ¿Qué hipótesis contrasta? Verifique el valor con el <span class="arithmatex">\(R^2\)</span> y concluya.</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<p>Es el test de <strong>significancia global</strong>: <span class="arithmatex">\(H_0: \beta_1 = \beta_2 = \dots = \beta_5 = 0\)</span> (ninguna variable explica <code>prom1</code>). El modelo restringido solo tiene intercepto, con <span class="arithmatex">\(R^2_r = 0\)</span>:</p>
+<div class="arithmatex">\[
+F = \frac{R^2/k}{(1-R^2)/(n-k-1)} = \frac{0.5850/5}{(1-0.5850)/220} \approx 62.0 .
+\]</div>
+<p>Coincide con el 62.03 de la salida, salvo redondeo. Como supera con holgura el crítico <span class="arithmatex">\(F_{5,220}\)</span> al 1% (3.10), se rechaza <span class="arithmatex">\(H_0\)</span>: el modelo es globalmente significativo.</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>2 pts: hipótesis de significancia global.</li>
+<li>2 pts: verificación con <span class="arithmatex">\(R^2\)</span>.</li>
+<li>1 pt: decisión.</li>
+</ul>
+</div>
+</div>
 <h2 id="pregunta-2-consistencia-30-puntos">Pregunta 2 · Consistencia <span class="ev-pts">(30 puntos)</span></h2>
 <p>Se simulan 2000 muestras para cada tamaño <span class="arithmatex">\(n\)</span>. En todas, la pendiente verdadera de <span class="arithmatex">\(x\)</span> es <strong>2</strong>. En el modelo A, <span class="arithmatex">\(x\)</span> es exógena; en el modelo B, la variable <span class="arithmatex">\(z\)</span> afecta a <span class="arithmatex">\(y\)</span> y está correlacionada con <span class="arithmatex">\(x\)</span>, pero se deja fuera de la regresión.</p>
 <p><strong>Salida 4.</strong> Código de la simulación y media y desviación estándar de las 2000 pendientes estimadas para cada <span class="arithmatex">\(n\)</span>.</p>
@@ -2269,15 +2358,94 @@
 <div class="ev-pie">3</div>
 </div>
 <div class="ev-hoja">
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Taller 1 · Clases 9 y 10</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta · </span>Taller 1 · Clases 9 y 10</span></div>
 <h3 id="a-8-pts_1">a) (8 pts)</h3>
 <p>Con las columnas del modelo A, explique qué evidencia hay de que el estimador es insesgado y qué evidencia hay de que es consistente. ¿Son la misma propiedad?</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<ul>
+<li><strong>Insesgamiento:</strong> <code>media_A</code> es prácticamente 2 para <strong>todos</strong> los tamaños, incluso con <span class="arithmatex">\(n = 25\)</span> (1.9978). Es una propiedad que vale para cada <span class="arithmatex">\(n\)</span> fijo: <span class="arithmatex">\(E(\hat\beta_1) = \beta_1\)</span>.</li>
+<li><strong>Consistencia:</strong> <code>de_A</code> cae de 0.1760 a 0.0111 al aumentar <span class="arithmatex">\(n\)</span>. La distribución de <span class="arithmatex">\(\hat\beta_1\)</span> se concentra cada vez más en torno a 2: <span class="arithmatex">\(\text{plim}\,\hat\beta_1 = \beta_1\)</span>.</li>
+</ul>
+<p>No son la misma propiedad: el insesgamiento habla del centro de la distribución para un <span class="arithmatex">\(n\)</span> dado; la consistencia, de lo que pasa con toda la distribución cuando <span class="arithmatex">\(n \to \infty\)</span>.</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>3 pts: insesgamiento con la columna de medias.</li>
+<li>3 pts: consistencia con la columna de desviaciones estándar.</li>
+<li>2 pts: distingue ambas propiedades.</li>
+</ul>
+</div>
+</div>
 <h3 id="b-8-pts">b) (8 pts)</h3>
 <p>¿Qué pasa con <code>de_A</code> cada vez que <span class="arithmatex">\(n\)</span> se multiplica por 4? Calcule <code>de_A</code> <span class="arithmatex">\(\times \sqrt{n}\)</span> para cada fila. ¿Qué tamaño de muestra se necesitaría para que la desviación estándar fuera 0.005?</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<p>Cada vez que <span class="arithmatex">\(n\)</span> se multiplica por 4, la desviación estándar cae aproximadamente a la <strong>mitad</strong> (por ejemplo, de 0.0868 a 0.0438: razón 1.98). Es la tasa <span class="arithmatex">\(\sqrt{n}\)</span>: <span class="arithmatex">\(sd(\hat\beta_1) \approx c/\sqrt{n}\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="arithmatex">\(n\)</span></th>
+<th style="text-align: center;">25</th>
+<th style="text-align: center;">100</th>
+<th style="text-align: center;">400</th>
+<th style="text-align: center;">1600</th>
+<th style="text-align: center;">6400</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>de_A</code> <span class="arithmatex">\(\times \sqrt{n}\)</span></td>
+<td style="text-align: center;">0.88</td>
+<td style="text-align: center;">0.87</td>
+<td style="text-align: center;">0.88</td>
+<td style="text-align: center;">0.84</td>
+<td style="text-align: center;">0.89</td>
+</tr>
+</tbody>
+</table>
+<p>El producto es casi constante (cerca de 0.87), como predice la normalidad asintótica: <span class="arithmatex">\(\sqrt{n}(\hat\beta_1 - \beta_1)\)</span> tiene una distribución que no se degenera.</p>
+<p>Para una desviación estándar de 0.005: <span class="arithmatex">\(0.87/\sqrt{n} = 0.005 \Rightarrow n = (0.87/0.005)^2 \approx 30276\)</span>. Ganar precisión es caro: reducir el error a la mitad exige cuatro veces más datos.</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>3 pts: reconoce que la desviación estándar se reduce a la mitad (tasa <span class="arithmatex">\(\sqrt{n}\)</span>).</li>
+<li>3 pts: tabla con el producto aproximadamente constante.</li>
+<li>2 pts: tamaño de muestra requerido (se acepta cualquier valor cercano a 30.000).</li>
+</ul>
+</div>
+</div>
 <h3 id="c-8-pts">c) (8 pts)</h3>
 <p>En el modelo B, ¿a qué valor converge el estimador? Obténgalo teóricamente con la fórmula del sesgo por variable omitida, sabiendo que <span class="arithmatex">\(Cov(x, z) = 0.6\)</span> y <span class="arithmatex">\(Var(x) = 1.36\)</span>. ¿Se soluciona el problema con más datos?</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<p><code>media_B</code> se estabiliza cerca de 2.66 y <code>de_B</code> tiende a cero: el estimador converge, pero a un valor <strong>equivocado</strong>.</p>
+<div class="arithmatex">\[
+\text{plim}\,\tilde\beta_1 = \beta_1 + \beta_z \frac{Cov(x,z)}{Var(x)} = 2 + 1.5 \cdot \frac{0.6}{1.36} = 2 + 0.662 = 2.662 .
+\]</div>
+<p>Coincide con la simulación. El estimador es <strong>inconsistente</strong>: el sesgo asintótico de 0.662 no depende de <span class="arithmatex">\(n\)</span>. Con más datos solo se obtiene una estimación cada vez más precisa del valor incorrecto (con <span class="arithmatex">\(n = 6400\)</span>, <code>de_B</code> es apenas 0.0173).</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>2 pts: lectura de la salida (converge a 2.66).</li>
+<li>4 pts: cálculo teórico del límite en probabilidad.</li>
+<li>2 pts: más datos no corrigen la inconsistencia.</li>
+</ul>
+</div>
+</div>
 <h3 id="d-6-pts">d) (6 pts)</h3>
 <p>¿Qué supuesto de la consistencia de MCO falla en el modelo B? Relacione su respuesta con el código de la Salida 4.</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<p>Falla la exogeneidad: se requiere <span class="arithmatex">\(E(u) = 0\)</span> y <span class="arithmatex">\(Cov(x, u) = 0\)</span> (supuesto 4'). En el modelo B, el error de la regresión de <span class="arithmatex">\(y\)</span> sobre <span class="arithmatex">\(x\)</span> es <span class="arithmatex">\(1.5z + u\)</span>, y en el código <code>x &lt;- 0.6 * z + rnorm(n)</code>: <span class="arithmatex">\(x\)</span> contiene a <span class="arithmatex">\(z\)</span>, así que <span class="arithmatex">\(Cov(x, \text{error}) = 1.5 \times 0.6 = 0.9 \neq 0\)</span>. En el modelo A el error es solo <span class="arithmatex">\(u\)</span>, generado de forma independiente de <span class="arithmatex">\(x\)</span>.</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>3 pts: identifica el supuesto de exogeneidad.</li>
+<li>3 pts: lo justifica con el código (la variable <span class="arithmatex">\(z\)</span> está en <span class="arithmatex">\(x\)</span> y en el error).</li>
+</ul>
+</div>
+</div>
 <h2 id="pregunta-3-normalidad-asintotica-25-puntos">Pregunta 3 · Normalidad asintótica <span class="ev-pts">(25 puntos)</span></h2>
 <p>Ahora el error <strong>no es normal</strong>: sigue una distribución muy asimétrica (chi-cuadrado con 1 gl, centrada en cero). Para cada <span class="arithmatex">\(n\)</span> se simulan 4000 muestras con <span class="arithmatex">\(H_0: \beta_1 = 2\)</span> <strong>verdadera</strong> y se calcula <span class="arithmatex">\(t = (\hat\beta_1 - 2)/se(\hat\beta_1)\)</span>.</p>
 <p><strong>Salida 5.</strong> Código de la simulación y proporción de muestras en que se rechaza <span class="arithmatex">\(H_0\)</span> al 5% con los valores críticos de la <span class="arithmatex">\(t_{n-2}\)</span>: en un test de cola izquierda, en uno de cola derecha y en uno de dos colas.</p>
@@ -2305,13 +2473,58 @@
 <div class="ev-pie">4</div>
 </div>
 <div class="ev-hoja">
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Taller 1 · Clases 9 y 10</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta · </span>Taller 1 · Clases 9 y 10</span></div>
 <h3 id="a-8-pts_2">a) (8 pts)</h3>
 <p>Si el error fuera normal, el estadístico seguiría exactamente una <span class="arithmatex">\(t_{n-2}\)</span>. ¿Qué valores deberían aparecer entonces en cada columna? Compare con la fila <span class="arithmatex">\(n = 10\)</span>: ¿qué ocurre con la probabilidad de error tipo I de un test de cola derecha "al 5%"? ¿Y con uno de cola izquierda?</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<p>Con errores normales, las tres columnas valdrían 0.05 para cualquier <span class="arithmatex">\(n\)</span>: la distribución <span class="arithmatex">\(t\)</span> sería exacta.</p>
+<p>Con <span class="arithmatex">\(n = 10\)</span> se observa 0.013, 0.090 y 0.066. Las colas son muy <strong>asimétricas</strong>, reflejo de la asimetría del error:</p>
+<ul>
+<li>Un test de cola derecha "al 5%" rechaza una <span class="arithmatex">\(H_0\)</span> verdadera en el 9.0% de las muestras: su error tipo I real es casi el doble del nominal.</li>
+<li>Un test de cola izquierda rechaza solo en el 1.3%: es demasiado conservador (y pierde poder).</li>
+<li>En el test de dos colas ambos errores se compensan en parte, y la tasa (0.066) queda más cerca de 0.05.</li>
+</ul>
+<p>Con muestras pequeñas y errores no normales, los valores críticos de la <span class="arithmatex">\(t\)</span> no entregan el nivel de significancia que prometen.</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>2 pts: valores teóricos (0.05 en cada columna).</li>
+<li>4 pts: identifica que el error tipo I real del test de cola derecha supera al nominal, y que el de cola izquierda es menor.</li>
+<li>2 pts: atribuye la asimetría de las colas a la asimetría del error.</li>
+</ul>
+</div>
+</div>
 <h3 id="b-9-pts">b) (9 pts)</h3>
 <p>Describa qué ocurre con las tres columnas a medida que <span class="arithmatex">\(n\)</span> crece y explique qué resultado teórico lo justifica. ¿Fue necesario suponer que el error es normal?</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<p>Las tres proporciones se acercan a 0.05: con <span class="arithmatex">\(n = 2000\)</span> son 0.043, 0.055 y 0.048. La tasa de dos colas se normaliza rápido (con <span class="arithmatex">\(n = 30\)</span> ya es 0.053), mientras que cada cola por separado tarda más: con <span class="arithmatex">\(n = 500\)</span> todavía son 0.040 y 0.060.</p>
+<p>Lo justifica la <strong>normalidad asintótica</strong> de MCO: por el Teorema Central del Límite, <span class="arithmatex">\(\sqrt{n}(\hat\beta_1 - \beta_1)\)</span> se distribuye aproximadamente normal en muestras grandes, de modo que el estadístico <span class="arithmatex">\(t\)</span> se comporta como si el error fuera normal, <strong>cualquiera sea la distribución del error</strong> (con varianza finita). No se necesitó el supuesto 6 de normalidad: ese supuesto solo hace falta para que la distribución <span class="arithmatex">\(t\)</span> sea <em>exacta</em> en muestras pequeñas.</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>3 pts: describe la convergencia a 5%.</li>
+<li>4 pts: la atribuye a la normalidad asintótica y al TCL.</li>
+<li>2 pts: señala que no se requiere normalidad del error.</li>
+</ul>
+</div>
+</div>
 <h3 id="c-8-pts_1">c) (8 pts)</h3>
 <p>Comente: "En la Pregunta 1 nadie verificó que los errores fueran normales; por lo tanto, los tests <span class="arithmatex">\(t\)</span> y <span class="arithmatex">\(F\)</span> de esas salidas no tienen validez."</p>
+<div class="ev-pauta">
+<p class="ev-pauta-t">Respuesta esperada</p>
+<p><strong>Falso</strong> (se acepta <strong>incierto</strong> bien justificado). Sin normalidad, los tests <span class="arithmatex">\(t\)</span> y <span class="arithmatex">\(F\)</span> dejan de ser exactos, pero siguen siendo válidos de forma <strong>aproximada</strong> en muestras grandes, por la normalidad asintótica. Con <span class="arithmatex">\(n = 226\)</span> la aproximación es razonable: en la Salida 5, con un error mucho más asimétrico que lo habitual, la tasa de rechazo de dos colas ya es cercana a 5% desde <span class="arithmatex">\(n = 100\)</span> (0.049). Además, las conclusiones de la Pregunta 1 no están "en el límite" (el <span class="arithmatex">\(F\)</span> de 51.66 supera largamente al crítico de 4.70), así que una pequeña distorsión no las cambiaría.</p>
+<p>Lo que la muestra grande <strong>no</strong> arregla son otros problemas: una variable omitida (Pregunta 2) o la heterocedasticidad, bajo la cual MCO sigue siendo consistente, pero deja de ser eficiente.</p>
+<div class="ev-criterios">
+<p>Criterios de corrección:</p>
+<ul>
+<li>4 pts: validez aproximada en muestras grandes por normalidad asintótica.</li>
+<li>2 pts: usa la evidencia de la Salida 5 o el tamaño de la muestra.</li>
+<li>2 pts: menciona qué problemas no se resuelven con <span class="arithmatex">\(n\)</span> grande.</li>
+</ul>
+</div>
+</div>
 <div class="ev-pie">5</div>
 </div>
 </div>
