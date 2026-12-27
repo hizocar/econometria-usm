@@ -31,6 +31,15 @@ Test $F$ de restricciones de exclusión · Consistencia y normalidad asintótica
 </div>
 
 <div class="usm-card" markdown>
+### 🛠️ Taller 2
+**Lunes 28 de diciembre** · en clases · 60 minutos · 100 puntos
+
+Variables binarias y varias categorías · Interacciones · Test de Chow · Modelo de probabilidad lineal (Clase 11)
+
+[Ver enunciado →](taller2.md)
+</div>
+
+<div class="usm-card" markdown>
 ### 📝 Certamen 1
 **III Trimestre 2026** · 100 minutos · 100 puntos
 
