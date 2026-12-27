@@ -113,6 +113,8 @@ nav:
       - "Clase 10 · Propiedades asintóticas": clases/clase10.md
       - "Clase 11 · Variables binarias, Chow y MPL": clases/clase11.md
       - "Clase 12 · Heterocedasticidad y variables instrumentales": clases/clase12.md
+      - "Clase 13 · Multicolinealidad, autocorrelación y series de tiempo": clases/clase13.md
+      - "Clase 14 · Raíz unitaria y test de Dickey-Fuller": clases/clase14.md
   - "📝 Quiz": quiz/index.md
   - "🎮 Práctica":
       - "Primer bloque · Clases 1 a 5": practica/index.md

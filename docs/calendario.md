@@ -119,13 +119,13 @@
 - **Lunes 4** — 🛠️ **Taller 3 evaluado** en clases, sobre lo que se enseñe ese día.
 - **Viernes 8** — 🚫 Sin clases (Día del Funcionario).
 - **Domingo 10, 23:59 hrs** — 📤 **Entrega del informe final del [trabajo práctico](evaluaciones/trabajo.md)** (por Aula).
-- Contenido de la semana: Series de tiempo.
+- Contenido de la semana: [Clase 13 · Multicolinealidad, autocorrelación y series de tiempo](clases/clase13.md) (fecha por confirmar).
 </div>
 
 <div class="econ-week is-eval" markdown>
 ### Semana 14 · 11 al 16 de enero <span class="econ-pill">Presentaciones</span>
 - **Lunes 11** — 🎤 **Presentaciones del trabajo práctico** (no hay taller).
-- **Viernes 15** — Series de tiempo (continuación).
+- **Viernes 15** — [Clase 14 · Raíz unitaria, tendencias y test de Dickey-Fuller](clases/clase14.md).
 </div>
 
 <div class="econ-week is-eval" markdown>

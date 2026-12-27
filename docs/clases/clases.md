@@ -128,6 +128,23 @@ complementan con el **taller de los lunes** (Iván), que tiene su propia secció
 [Ir a la clase →](clase12.md)
 </div>
 
+<div class="usm-card" markdown>
+### 1️⃣3️⃣ Multicolinealidad, autocorrelación y series de tiempo
+**Fecha por confirmar** · VIF · Errores correlacionados · Newey-West · Estacionariedad · AR y MA
+
+🎚️ Simulador de multicolinealidad · 📉 correlogramas de ruido blanco, AR(1) y MA(1)
+
+[Ir a la clase →](clase13.md)
 </div>
 
-> 🚧 Las clases 13 en adelante (series de tiempo) se irán publicando aquí a medida que avanza el trimestre.
+<div class="usm-card" markdown>
+### 1️⃣4️⃣ Raíz unitaria, tendencias y test de Dickey-Fuller
+**Viernes 15 de enero** · Caminata aleatoria · Tendencias · Regresión espuria · Dickey-Fuller
+
+🎲 Regresiones espurias por simulación · 🇨🇱 ¿tiene raíz unitaria el PIB chileno?
+
+[Ir a la clase →](clase14.md)
+</div>
+
+</div>
+

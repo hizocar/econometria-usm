@@ -244,6 +244,7 @@ TITULOS = {
     ("sem1/clase1.tex", 20): "Estadística descriptiva e inferencial",
     ("sem11/ejercicio_dummy_hete.tex", 1): "Ejercicios: modelo de probabilidad lineal",
     ("sem12/guia_heterocedasticidad.tex", 1): "Guía de ejercicios de heterocedasticidad",
+    ("sem14/clase17.tex", 1): "Series de tiempo: los datos están ordenados",
 }
 
 TIKZ = {
@@ -3850,6 +3851,476 @@ A12_CIERRE = """!!! abstract "🧠 Ideas clave"
 """
 
 
+# --------------------------------------------------------------------------------------------
+# Clase 13 · Semana 13 · Multicolinealidad, autocorrelación y series de tiempo
+# --------------------------------------------------------------------------------------------
+S13m, S13a, S13s = "sem13/clase16.tex", "sem14/clase17.tex", "sem14/clase18.tex"
+
+C13_CABECERA = """# Clase 13 · Multicolinealidad, autocorrelación e introducción a series de tiempo
+
+<div class="usm-session-meta">
+<span>📅 Fecha por confirmar (el viernes 8 de enero no hay clases)</span>
+<span class="usm-tag-gold">Semana 13 · Multicolinealidad, errores correlacionados y series de tiempo</span>
+</div>
+
+!!! info "Contenido oficial de la semana"
+    Esta página reproduce **íntegras y en orden** las diapositivas de la cátedra: `sem13/clase16.tex` (Parte 1),
+    `sem14/clase17.tex` (Parte 2) y `sem14/clase18.tex` (Parte 3). Los bloques **Interactivo** y las preguntas
+    son material adicional para estudiar.
+
+<!--COMO-ESTUDIAR-->
+
+## 🎯 Objetivos de la sesión
+
+- Reconocer la **multicolinealidad**, sus efectos sobre los errores estándar y detectarla con la matriz de correlación y el **VIF**.
+- Entender qué pasa con MCO cuando los **errores están correlacionados** (autocorrelación serial).
+- Corregir la inferencia con **errores robustos HAC de Newey-West**.
+- Conocer los conceptos básicos de **series de tiempo**: componentes, proceso estocástico, estacionariedad, ruido blanco, AR y MA.
+
+## 🗓️ Agenda de la cátedra (3 horas)
+
+La fecha se confirmará porque el viernes de la semana no hay clases. Haz clic en un tema para ir directo a él.
+"""
+
+C13_INSERTAR = {
+    (S13m, 3): widget("multicolinealidad"),
+}
+
+R_C13_T1 = r'''
+set.seed(41)
+n  <- 200
+x1 <- rnorm(n)
+x2 <- 0.95 * x1 + sqrt(1 - 0.95^2) * rnorm(n)    # x2 muy parecida a x1
+y  <- 1 + 0.5 * x1 + 0.5 * x2 + rnorm(n)
+
+m <- lm(y ~ x1 + x2)
+summary(m)$coefficients                          # errores estándar grandes
+cor(x1, x2)
+
+# VIF de x1: 1 / (1 − R²) de la regresión de x1 sobre las demás x (lámina 5)
+R2_1 <- summary(lm(x1 ~ x2))$r.squared
+c(R2_1 = R2_1, VIF_x1 = 1 / (1 - R2_1))
+summary(m)$fstatistic                            # pero el conjunto sí explica y
+'''
+
+R_C13_T2 = r'''
+set.seed(42)
+T <- 200
+e <- rnorm(T); u <- numeric(T)
+for (t in 2:T) u[t] <- 0.8 * u[t - 1] + e[t]     # error AR(1): Cov(u_t, u_t-1) ≠ 0
+x <- cumsum(rnorm(T, sd = 0.3))
+y <- 2 + 1 * x + u
+m <- lm(y ~ x)
+res <- resid(m)
+plot(res, type = "l", main = "Residuos en el tiempo", ylab = "residuo"); abline(h = 0, lty = 2)
+cor(res[-1], res[-T])                            # correlación entre residuos consecutivos
+'''
+
+R_C13_T3 = r'''
+set.seed(43)
+T <- 300
+ar1 <- function(rho) { z <- numeric(T); e <- rnorm(T); for (t in 2:T) z[t] <- rho * z[t - 1] + e[t]; z }
+x <- ar1(0.8); u <- ar1(0.8)
+y <- 1 + 0.5 * x + u
+m <- lm(y ~ x)
+X <- model.matrix(m); uh <- resid(m); XtXi <- solve(t(X) %*% X)
+
+# Newey-West con L rezagos y pesos de Bartlett w_l = 1 − l/(L + 1) (lámina 7)
+L <- 6
+S <- t(X * uh) %*% (X * uh)
+for (l in 1:L) {
+  w  <- 1 - l / (L + 1)
+  G  <- t(X[(l + 1):T, ] * uh[(l + 1):T]) %*% (X[1:(T - l), ] * uh[1:(T - l)])
+  S  <- S + w * (G + t(G))
+}
+V_hac   <- XtXi %*% S %*% XtXi
+V_usual <- sum(uh^2) / (T - 2) * XtXi
+cbind(se_usual = sqrt(diag(V_usual)), se_HAC = sqrt(diag(V_hac)))
+'''
+
+R_C13_T4 = r'''
+set.seed(44)
+meses <- 1:96                                     # 8 años de datos mensuales
+tendencia <- 100 + 0.8 * meses
+estacion  <- 15 * sin(2 * pi * meses / 12)        # más ventas en verano
+ventas <- ts(tendencia + estacion + rnorm(96, sd = 4), start = c(2018, 1), frequency = 12)
+plot(decompose(ventas))                           # modelo aditivo: Y = T + E + A
+'''
+
+R_C13_T5 = r'''
+set.seed(45)
+T  <- 300
+rb <- rnorm(T)                                     # ruido blanco
+ar <- as.numeric(filter(rb, 0.8, method = "recursive"))  # AR(1): Y_t = 0.8 Y_t-1 + e_t
+ma <- rb + 0.8 * c(0, rb[-T])                      # MA(1): Y_t = e_t + 0.8 e_t-1
+op <- par(mfrow = c(3, 2), mar = c(3, 3, 2, 1))
+plot(rb, type = "l", main = "Ruido blanco"); acf(rb, main = "")
+plot(ar, type = "l", main = "AR(1), phi = 0.8"); acf(ar, main = "")
+plot(ma, type = "l", main = "MA(1), theta = 0.8"); acf(ma, main = "")
+par(op)
+'''
+
+C13_TEMAS = [
+    dict(n=1, hora="18:40", inicio=(S13m, 1), fin=(S13m, 7), laminas="Parte 1 · láminas 1–7",
+         titulo="Multicolinealidad: efectos, detección y qué hacer", corto="Multicolinealidad",
+         pregunta="¿Qué pasa cuando las variables explicativas se parecen demasiado?",
+         quiz=[
+             ("Con multicolinealidad alta (pero no perfecta), ¿qué le pasa a β̂ de MCO?",
+              ["Sigue siendo insesgado, pero sus errores estándar aumentan.",
+               ("Queda sesgado.", "La multicolinealidad imperfecta no rompe ningún supuesto de insesgamiento."),
+               ("No se puede calcular.", "Eso solo ocurre con multicolinealidad perfecta.")], 0,
+              "Láminas 2 y 3."),
+             ("Si la regresión de x₃ sobre las demás x tiene R² = 0.95, ¿cuánto vale el VIF de x₃?",
+              ["20",
+               ("0.95", "VIF = 1/(1 − R²ⱼ), no R²ⱼ."),
+               ("1.05", "Es 1/(1 − 0.95) = 1/0.05.")], 0,
+              "Lámina 5: VIF > 10 indica multicolinealidad alta."),
+             ("¿Por qué la matriz de correlación puede no detectar la multicolinealidad?",
+              ["Solo mira pares de variables, no combinaciones lineales de varias.",
+               ("Porque solo sirve con dos variables.", "Sirve con muchas variables, pero de a pares."),
+               ("Porque las correlaciones siempre son bajas.", "No: puede haber correlaciones altas entre pares.")], 0,
+              "Lámina 4."),
+         ],
+         r=("El VIF a mano",
+            "Simula dos regresores muy correlacionados y calcula el VIF con la regresión auxiliar.",
+            R_C13_T1, "cambia `0.95` por `0.3` en las dos apariciones. ¿Qué pasa con el VIF y con los errores estándar?")),
+    dict(n=2, hora="19:10", inicio=(S13a, 1), fin=(S13a, 5), laminas="Parte 2 · láminas 1–5",
+         titulo="Errores correlacionados y autocorrelación serial", corto="Autocorrelación",
+         pregunta="¿Qué se rompe si las observaciones no son independientes?",
+         quiz=[
+             ("En series de tiempo, ¿qué supuesto de Gauss-Markov se viola cuando Cov(uₜ, uₜ₋₁) ≠ 0?",
+              ["El de muestreo aleatorio (observaciones independientes).",
+               ("El de colinealidad imperfecta.", "Ese supuesto se refiere a las x, no a los errores."),
+               ("El de linealidad en los parámetros.", "El modelo puede seguir siendo lineal.")], 0,
+              "Láminas 2 y 3."),
+             ("Con errores autocorrelacionados (y x exógenas), ¿qué le pasa a β̂ de MCO?",
+              ["Sigue insesgado, pero sus errores estándar usuales no son válidos.",
+               ("Queda sesgado.", "La lámina 5 dice explícitamente que no hay sesgo."),
+               ("Nada: los tests t siguen siendo válidos.", "Los errores estándar usuales están sesgados.")], 0,
+              "Lámina 5: problema de eficiencia, no de sesgo."),
+             ("Con homocedasticidad y dependencia, ¿cómo es la matriz Σ = E(UU′)?",
+              ["Tiene σ² en la diagonal y términos σ²ρᵢⱼ fuera de ella.",
+               ("Es diagonal con σ² constante.", "Ese es el caso clásico, sin dependencia."),
+               ("Es diagonal con σ²ᵢ distintos.", "Ese es el caso con heterocedasticidad y sin dependencia.")], 0,
+              "Lámina 4."),
+         ],
+         r=("Residuos que se arrastran",
+            "Simula una regresión con error AR(1) y mira cómo los residuos consecutivos se parecen.",
+            R_C13_T2, "cambia `0.8` por `0` en el error. ¿Qué pasa con la correlación entre residuos consecutivos?")),
+    dict(n=3, hora="19:35", inicio=(S13a, 6), fin=(S13a, 7), laminas="Parte 2 · láminas 6–7",
+         titulo="Errores robustos HAC de Newey-West", corto="Newey-West",
+         pregunta="¿Cómo hacemos inferencia válida con autocorrelación?",
+         quiz=[
+             ("¿A qué son robustos los errores HAC de Newey-West?",
+              ["A la heterocedasticidad y a la autocorrelación.",
+               ("Solo a la heterocedasticidad.", "Esos son los errores de White."),
+               ("A la multicolinealidad.", "La multicolinealidad no se corrige con errores robustos.")], 0,
+              "Lámina 6."),
+             ("En Newey-West, ¿qué hacen los pesos que disminuyen linealmente con el rezago?",
+              ["Dan menos importancia a las correlaciones lejanas, para que el estimador sea más estable.",
+               ("Eliminan la autocorrelación de los datos.", "Los datos no cambian: solo cambia la varianza estimada."),
+               ("Cambian los coeficientes β̂.", "β̂ sigue siendo el de MCO.")], 0,
+              "Lámina 7."),
+         ],
+         r=("Newey-West con matrices",
+            "Calcula los errores estándar usuales y los HAC de Newey-West con la fórmula sándwich.",
+            R_C13_T3, "cambia los dos `ar1(0.8)` por `ar1(0)`. ¿Se parecen ahora ambos errores estándar?")),
+    dict(n=4, hora="20:15", inicio=(S13s, 1), fin=(S13s, 8), laminas="Parte 3 · láminas 1–8",
+         titulo="Series de tiempo: componentes y procesos estocásticos", corto="Componentes y procesos",
+         pregunta="¿Qué tiene de especial una serie de tiempo?",
+         quiz=[
+             ("Las ventas de helado suben cada verano y bajan cada invierno. ¿Qué componente es?",
+              ["Estacionalidad.",
+               ("Tendencia.", "La tendencia es la evolución de largo plazo."),
+               ("Ciclo.", "El ciclo son fluctuaciones de largo plazo no periódicas.")], 0,
+              "Lámina 5."),
+             ("¿Qué es la serie de tiempo observada respecto del proceso estocástico?",
+              ["Una realización: la trayectoria que efectivamente ocurrió.",
+               ("El proceso completo.", "El proceso incluye todas las trayectorias posibles."),
+               ("El promedio de todas las trayectorias.", "Se observa una sola trayectoria, no un promedio.")], 0,
+              "Láminas 6 a 8."),
+         ],
+         r=("Descomponer una serie",
+            "Simula ventas mensuales con tendencia y estacionalidad, y descomponlas con `decompose()`.",
+            R_C13_T4, "cambia `0.8 * meses` por `0 * meses`. ¿Qué cambia en el panel de la tendencia?")),
+    dict(n=5, hora="20:45", inicio=(S13s, 9), fin=(S13s, 13), laminas="Parte 3 · láminas 9–13",
+         titulo="Estacionariedad, ruido blanco, AR y MA", corto="Estacionariedad, AR y MA",
+         pregunta="¿Cómo describimos la dependencia de una serie consigo misma?",
+         quiz=[
+             ("¿Qué condiciones definen un proceso débilmente estacionario?",
+              ["Media y varianza constantes, y covarianzas que dependen solo del rezago.",
+               ("Que la serie no tenga ruido.", "Un ruido blanco es estacionario."),
+               ("Que la serie crezca a tasa constante.", "Una serie con tendencia no tiene media constante.")], 0,
+              "Lámina 9."),
+             ("En un modelo MA(1), Yₜ = εₜ + θεₜ₋₁, ¿de qué depende Yₜ?",
+              ["Del error actual y del error del período anterior.",
+               ("De Yₜ₋₁.", "Ese es un modelo AR(1)."),
+               ("Solo de εₜ.", "Eso sería un ruido blanco.")], 0,
+              "Lámina 12."),
+             ("¿Qué muestra un correlograma?",
+              ["La autocorrelación ρ(h) para cada rezago h.",
+               ("La serie en el tiempo.", "Eso es el gráfico de la serie."),
+               ("La correlación entre dos series distintas.", "Es la correlación de la serie consigo misma.")], 0,
+              "Láminas 9 y 13."),
+         ],
+         r=("Ruido blanco, AR(1) y MA(1)",
+            "Simula los tres procesos y compara sus correlogramas.",
+            R_C13_T5, "cambia `0.8` por `0.98` en el AR(1). ¿Cómo cambia su correlograma?")),
+]
+
+C13_AGENDA = "\n" + ruta(C13_TEMAS, (3, "20:00"), ("21:15", "✅ Ideas clave, autoevaluación y cierre"))
+
+C13_CIERRE = """!!! abstract "🧠 Ideas clave"
+    - Con **multicolinealidad** alta, MCO sigue insesgado, pero los errores estándar crecen y los coeficientes se vuelven inestables. Se detecta con la matriz de correlación y el **VIF**, $1/(1-R_j^2)$.
+    - Con **errores correlacionados**, MCO sigue insesgado, pero los errores estándar usuales (y los tests t) no son válidos.
+    - Los errores **HAC de Newey-West** son robustos a la heterocedasticidad y a la autocorrelación: $(X'X)^{-1}\\hat{\\Omega}(X'X)^{-1}$.
+    - Una serie de tiempo es una realización de un proceso estocástico. Es **estacionaria** si su media, su varianza y sus autocovarianzas no dependen de $t$.
+
+## ✅ Autoevaluación
+
+""" + "\n\n".join([
+    quiz("Dos regresores tienen correlación 0.98. Sus coeficientes no son significativos por separado, pero el F conjunto rechaza. ¿Qué ocurre?",
+         ["Multicolinealidad: el par importa, pero los datos no permiten separar el efecto de cada uno.",
+          ("Ninguna de las dos variables explica y.", "El F conjunto dice lo contrario."),
+          ("MCO está sesgado.", "La multicolinealidad no produce sesgo.")], 0,
+         "Parte 1, láminas 3 y 5."),
+    quiz("En una regresión de series de tiempo, los residuos consecutivos tienen correlación 0.7. ¿Qué haces?",
+         ["Reportar errores estándar HAC de Newey-West.",
+          ("Nada: β̂ es insesgado.", "β̂ sí, pero los errores estándar usuales no son válidos."),
+          ("Usar errores de White.", "White corrige solo la heterocedasticidad.")], 0,
+         "Parte 2, láminas 6 y 7."),
+    quiz("Una serie tiene media creciente en el tiempo. ¿Es estacionaria?",
+         ["No: su esperanza no es constante.",
+          ("Sí, si su varianza es constante.", "Se requieren ambas condiciones, y también la de las covarianzas."),
+          ("Sí, si es un AR(1).", "Un AR(1) es estacionario solo si |φ| < 1 y no tiene tendencia.")], 0,
+         "Parte 3, lámina 9."),
+]) + """
+
+## 📚 Para la próxima clase
+
+- **Wooldridge**, capítulos 10 y 12 (series de tiempo y correlación serial).
+- Próxima clase: **[Clase 14 · Raíz unitaria, tendencias y test de Dickey-Fuller](clase14.md)**.
+"""
+
+# --------------------------------------------------------------------------------------------
+# Clase 14 · Semana 14 · Raíz unitaria, tendencias y test de Dickey-Fuller
+# --------------------------------------------------------------------------------------------
+S14 = "sem14/clase19.tex"
+
+C14_CABECERA = """# Clase 14 · Raíz unitaria, tendencias y test de Dickey-Fuller
+
+<div class="usm-session-meta">
+<span>📅 Viernes 15 de enero de 2027</span>
+<span class="usm-tag-gold">Semana 14 · Series de tiempo (continuación)</span>
+</div>
+
+!!! info "Contenido oficial de la semana"
+    Esta página reproduce **íntegras y en orden** las diapositivas de la cátedra de la semana 14
+    (`sem14/clase19.tex`, 22 láminas). Las preguntas y los ejercicios de R son material adicional
+    para estudiar.
+
+<!--COMO-ESTUDIAR-->
+
+## 🎯 Objetivos de la sesión
+
+- Distinguir una serie **estacionaria** de una **caminata aleatoria** (raíz unitaria, integrada de orden 1).
+- Incluir **tendencias determinísticas** en un modelo y entender la **regresión espuria**.
+- Corregir el problema de la raíz unitaria **diferenciando** las variables.
+- Aplicar el **test de Dickey-Fuller** con los valores críticos correctos (ejemplo: el PIB chileno).
+
+## 🗓️ Agenda de la cátedra (3 horas)
+
+Haz clic en un tema para ir directo a él.
+"""
+
+C14_INSERTAR = {}
+
+R_C14_T1 = r'''
+set.seed(51)
+T  <- 200
+e  <- rnorm(T)
+ar <- as.numeric(filter(e, 0.5, method = "recursive"))   # AR(1) estacionario, rho = 0.5
+rw <- cumsum(e)                                            # caminata aleatoria, rho = 1
+op <- par(mfrow = c(3, 1), mar = c(3, 3, 2, 1))
+plot(ar, type = "l", main = "AR(1) con rho = 0.5")
+plot(rw, type = "l", main = "Caminata aleatoria (rho = 1)")
+plot(diff(rw), type = "l", main = "Primera diferencia de la caminata")
+par(op)
+'''
+
+R_C14_T2 = r'''
+set.seed(52)
+t <- 1:60
+x <- 10 + 0.5 * t + rnorm(60, sd = 2)     # x crece en el tiempo
+y <- 5  + 0.8 * t + rnorm(60, sd = 2)     # y también, pero no depende de x
+coef(summary(lm(y ~ x)))["x", ]           # sin tendencia: x "explica" y
+coef(summary(lm(y ~ x + t)))["x", ]       # con tendencia: la relación desaparece
+'''
+
+R_C14_T3 = r'''
+set.seed(53)
+T <- 100
+espuria <- function() {
+  y <- cumsum(rnorm(T)); x <- cumsum(rnorm(T))      # dos caminatas INDEPENDIENTES
+  c(niveles     = summary(lm(y ~ x))$coefficients[2, 4] < 0.05,
+    diferencias = summary(lm(diff(y) ~ diff(x)))$coefficients[2, 4] < 0.05)
+}
+rowMeans(replicate(1000, espuria()))      # proporción de rechazos de beta1 = 0 al 5%
+'''
+
+R_C14_T4 = r'''
+set.seed(54)
+T  <- 100
+y  <- cumsum(rnorm(T))                    # caminata aleatoria: H0 verdadera
+dy <- diff(y); ylag <- y[-T]
+m  <- lm(dy ~ ylag)                       # Δy_t = α + φ y_t-1 + ε_t (lámina 12)
+t_phi <- coef(summary(m))["ylag", "t value"]
+c(t_phi = t_phi, critico_DF_5 = -2.89, critico_normal_5 = -1.645)
+# DF (solo constante, n = 100): se rechaza H0 solo si t < −2.89
+'''
+
+R_C14_T5 = r'''
+# El test de D-F del PIB chileno (láminas 20 y 21)
+phi_hat <- -0.0373029
+se_phi  <- 0.0228403
+t_phi   <- phi_hat / se_phi
+c(t = t_phi, critico_DF_tendencia_n50 = -3.50)
+t_phi < -3.50          # ¿se rechaza la raíz unitaria al 5%?
+'''
+
+C14_TEMAS = [
+    dict(n=1, hora="18:40", inicio=(S14, 1), fin=(S14, 5), laminas="Láminas 1–5",
+         titulo="Caminata aleatoria y series integradas", corto="Caminata aleatoria",
+         pregunta="¿Qué pasa cuando una serie es tan persistente que ρ = 1?",
+         quiz=[
+             ("En yₜ = ρyₜ₋₁ + εₜ, ¿cuándo es la serie una caminata aleatoria?",
+              ["Cuando ρ = 1.",
+               ("Cuando |ρ| < 1.", "En ese caso el proceso es estacionario."),
+               ("Cuando ρ = 0.", "Eso es un ruido blanco.")], 0,
+              "Lámina 1."),
+             ("¿Qué se obtiene al tomar la primera diferencia de una caminata aleatoria?",
+              ["Δyₜ = εₜ, un ruido blanco: una serie estacionaria.",
+               ("Otra caminata aleatoria.", "La diferencia elimina la raíz unitaria."),
+               ("Una tendencia determinística.", "La diferencia de una caminata no tiene tendencia.")], 0,
+              "Láminas 2 y 5."),
+         ],
+         r=("AR(1) versus caminata aleatoria",
+            "Simula un AR(1) estacionario y una caminata aleatoria con los mismos shocks, y diferencia la caminata.",
+            R_C14_T1, "cambia `0.5` por `0.95`. ¿A cuál de las dos series se parece más el AR(1)?")),
+    dict(n=2, hora="19:05", inicio=(S14, 6), fin=(S14, 7), laminas="Láminas 6–7",
+         titulo="Tendencias determinísticas", corto="Tendencias",
+         pregunta="¿Cómo evitamos confundir crecimiento común con una relación causal?",
+         quiz=[
+             ("En yₜ = α₀ + α₁xₜ + α₂t + εₜ, ¿qué mide α₁?",
+              ["La relación entre x e y después de quitarles la tendencia.",
+               ("La tendencia de y.", "Eso lo mide α₂."),
+               ("El crecimiento de x.", "α₁ relaciona x con y.")], 0,
+              "Lámina 7."),
+             ("¿Por qué se dice que la tendencia es como una variable omitida?",
+              ["Si x e y crecen en el tiempo y no se incluye t, MCO atribuye a x lo que es crecimiento común.",
+               ("Porque la tendencia es endógena.", "La tendencia es determinística: depende solo del tiempo."),
+               ("Porque t está correlacionada con el error por construcción.", "No: el problema es omitirla.")], 0,
+              "Lámina 6."),
+         ],
+         r=("La tendencia como variable omitida",
+            "Simula dos series que crecen en el tiempo sin relación entre ellas y estima con y sin tendencia.",
+            R_C14_T2, "cambia `0.5 * t` por `0 * t` en x. ¿Sigue apareciendo una relación sin la tendencia?")),
+    dict(n=3, hora="19:30", inicio=(S14, 8), fin=(S14, 10), laminas="Láminas 8–10",
+         titulo="Regresión espuria y modelos en diferencias", corto="Regresión espuria",
+         pregunta="¿Por qué dos caminatas independientes parecen relacionadas?",
+         quiz=[
+             ("Se regresa una caminata aleatoria sobre otra independiente. ¿Qué suele ocurrir?",
+              ["β̂₁ sale significativo aunque no haya relación: regresión espuria.",
+               ("β̂₁ es cero exactamente.", "Las dos series se mueven mucho y MCO encuentra relación."),
+               ("Se rechaza H₀ en el 5% de los casos.", "Se rechaza mucho más que el 5%.")], 0,
+              "Lámina 8."),
+             ("¿Cómo se soluciona la regresión espuria por raíz unitaria?",
+              ["Estimando el modelo en primeras diferencias: ΔYₜ sobre ΔXₜ.",
+               ("Agregando más observaciones.", "Con más datos el problema no desaparece."),
+               ("Usando errores robustos de White.", "El problema no es la heterocedasticidad.")], 0,
+              "Láminas 9 y 10."),
+         ],
+         r=("Regresiones espurias por simulación",
+            "Repite 1 000 veces la regresión de dos caminatas independientes, en niveles y en diferencias.",
+            R_C14_T3, "cambia `T <- 100` por `T <- 500`. ¿Mejora la regresión en niveles con más datos?")),
+    dict(n=4, hora="20:10", inicio=(S14, 11), fin=(S14, 16), laminas="Láminas 11–16",
+         titulo="El test de Dickey-Fuller", corto="Dickey-Fuller",
+         pregunta="¿Cómo testeamos si ρ = 1?",
+         quiz=[
+             ("En Δyₜ = α + φyₜ₋₁ + εₜ, ¿cuál es la hipótesis nula del test de D-F?",
+              ["φ = 0, es decir, ρ = 1: hay raíz unitaria.",
+               ("φ < 0: la serie es estacionaria.", "Esa es la alternativa."),
+               ("α = 0.", "El test es sobre φ.")], 0,
+              "Lámina 12."),
+             ("¿Por qué no se usan los valores críticos de la t de Student?",
+              ["Bajo H₀ el estadístico no sigue una t ni una normal, ni siquiera en muestras grandes.",
+               ("Porque el test es de dos colas.", "Es de una cola, pero ese no es el motivo."),
+               ("Porque n siempre es pequeño.", "El problema persiste con muestras grandes.")], 0,
+              "Láminas 11 y 13."),
+             ("¿De qué dependen los valores críticos de D-F?",
+              ["De la alternativa (solo constante o constante y tendencia) y del tamaño muestral.",
+               ("Solo del nivel de significancia.", "También del modelo y del tamaño de la muestra."),
+               ("De la varianza de la serie.", "No dependen de σ².")], 0,
+              "Láminas 14 y 15."),
+         ],
+         r=("Dickey-Fuller a mano",
+            "Simula una caminata aleatoria y calcula el estadístico t de φ en la regresión de D-F.",
+            R_C14_T4, "cambia `y <- cumsum(rnorm(T))` por `y <- as.numeric(filter(rnorm(T), 0.5, method = \"recursive\"))`. ¿Se rechaza ahora la raíz unitaria?")),
+    dict(n=5, hora="20:40", inicio=(S14, 17), fin=(S14, 22), laminas="Láminas 17–22",
+         titulo="Aplicación: el PIB chileno", corto="El PIB chileno",
+         pregunta="¿Tiene el PIB chileno una raíz unitaria?",
+         quiz=[
+             ("¿Por qué se usa el modelo con tendencia en el test de D-F del PIB?",
+              ["Porque el gráfico muestra que el PIB crece en el tiempo.",
+               ("Porque siempre se usa tendencia.", "Depende de lo que muestren los datos."),
+               ("Porque la primera diferencia tiene tendencia.", "La decisión se basa en el nivel de la serie.")], 0,
+              "Láminas 17 y 20."),
+             ("Con t = −1.63 y valor crítico −3.50, ¿qué se concluye?",
+              ["No se rechaza H₀: hay evidencia de raíz unitaria y conviene trabajar en diferencias.",
+               ("Se rechaza H₀: el PIB es estacionario.", "−1.63 no es menor que −3.50."),
+               ("No se puede concluir sin el valor-p.", "Basta comparar con el valor crítico.")], 0,
+              "Lámina 21."),
+         ],
+         r=("El test del PIB chileno",
+            "Reproduce el cálculo del estadístico t de la lámina 21 y compáralo con el valor crítico de D-F.",
+            R_C14_T5, "¿qué valor de φ̂ (con el mismo error estándar) haría rechazar la raíz unitaria al 5%?")),
+]
+
+C14_AGENDA = "\n" + ruta(C14_TEMAS, (3, "19:55"), ("21:15", "✅ Ideas clave, autoevaluación y cierre"))
+
+C14_CIERRE = """!!! abstract "🧠 Ideas clave"
+    - Si $\\rho = 1$, la serie es una **caminata aleatoria**: tiene raíz unitaria y no es estacionaria. Su primera diferencia sí lo es.
+    - Una **tendencia determinística** se controla agregando $t$ al modelo.
+    - Regresar dos series con raíz unitaria produce **regresiones espurias**; se corrige estimando **en diferencias**.
+    - El **test de Dickey-Fuller** contrasta $H_0: \\phi = 0$ en $\\Delta y_t = \\alpha + \\phi y_{t-1} + \\varepsilon_t$ con valores críticos propios, que dependen del modelo alternativo y de $n$.
+
+## ✅ Autoevaluación
+
+""" + "\n\n".join([
+    quiz("El salario y la productividad tienen raíz unitaria. ¿Qué modelo conviene estimar?",
+         ["Δsalarioₜ = β₀ + β₁Δproductividadₜ + uₜ",
+          ("salarioₜ = β₀ + β₁productividadₜ + uₜ, con errores robustos.", "Los errores robustos no corrigen la regresión espuria."),
+          ("salarioₜ = β₀ + β₁productividadₜ + uₜ, con más datos.", "Más datos no eliminan el problema.")], 0,
+         "Lámina 10."),
+    quiz("En el test de D-F (constante y tendencia, n = 50), t = −4.1. ¿Qué concluyes al 5%?",
+         ["Se rechaza la raíz unitaria: −4.1 < −3.50, la serie es estacionaria en torno a una tendencia.",
+          ("No se rechaza, porque |−4.1| > 1.96.", "La regla es rechazar si t es menor que el valor crítico de D-F."),
+          ("Hay que usar la normal.", "Bajo H₀ el estadístico no es normal.")], 0,
+         "Láminas 15 y 21."),
+    quiz("Una serie con raíz unitaria graficada en el tiempo puede parecer que tiene tendencia. ¿Cómo se llama esto?",
+         ["Tendencia estocástica.",
+          ("Tendencia determinística.", "Esa depende solo de t y es predecible."),
+          ("Estacionalidad.", "La estacionalidad es periódica.")], 0,
+         "Lámina 4."),
+]) + """
+
+## 📚 Para repasar
+
+- **Wooldridge**, capítulos 10, 11 y 18 (tendencias, procesos persistentes y raíces unitarias).
+- Repasa también la [Clase 13](clase13.md): autocorrelación, estacionariedad, AR y MA.
+"""
+
+
 CLASES = {
     1: dict(out="docs/clases/clase1.md", cabecera=C1_CABECERA + C1_AGENDA, cierre=C1_CIERRE, temas=C1_TEMAS,
             fuentes=[("sem1/clase1.tex", "Parte 1 · Introducción a la econometría"),
@@ -3902,6 +4373,14 @@ CLASES = {
                       (A12a, "Parte 1 · Ayudantía · Grados de libertad del test de White"),
                       (A12b, "Parte 2 · Ayudantía · Guía de heterocedasticidad")],
              insertar=C12_INSERTAR, plegar={}, ayudantia=dict(cabecera=A12_CABECERA, cierre=A12_CIERRE)),
+    13: dict(out="docs/clases/clase13.md", cabecera=C13_CABECERA + C13_AGENDA, cierre=C13_CIERRE, temas=C13_TEMAS,
+             fuentes=[(S13m, "Parte 1 · Multicolinealidad"),
+                      (S13a, "Parte 2 · Dependencia de los errores en series de tiempo"),
+                      (S13s, "Parte 3 · Introducción a las series de tiempo")],
+             insertar=C13_INSERTAR, plegar={}),
+    14: dict(out="docs/clases/clase14.md", cabecera=C14_CABECERA + C14_AGENDA, cierre=C14_CIERRE, temas=C14_TEMAS,
+             fuentes=[(S14, "Parte 1 · Raíz unitaria, tendencias y test de Dickey-Fuller")],
+             insertar=C14_INSERTAR, plegar={}),
 }
 
 
