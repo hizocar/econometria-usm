@@ -27,7 +27,7 @@ Enunciados y pautas de las evaluaciones ya rendidas, para que puedas revisarlas 
 
 Test $F$ de restricciones de exclusión · Consistencia y normalidad asintótica de MCO (Clases 9 y 10)
 
-[Ver enunciado →](taller1.md)
+[Ver taller y pauta →](taller1.md)
 </div>
 
 <div class="usm-card" markdown>

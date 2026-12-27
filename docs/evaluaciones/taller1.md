@@ -9,12 +9,13 @@ hide:
 
 <div class="ev-hoja" markdown>
 
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Taller 1 · Clases 9 y 10</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta · </span>Taller 1 · Clases 9 y 10</span></div>
 
 <div class="ev-titulo">
 <p class="ev-t1">Universidad Técnica Federico Santa María</p>
 <p>Departamento de Industrias · Ingeniería Comercial</p>
 <p class="ev-t2">Taller 1 — Interpretación de salidas de R</p>
+<p class="ev-tpauta ev-solo-pauta">PAUTA DE CORRECCIÓN</p>
 <p>Test F y propiedades asintóticas de MCO (Clases 9 y 10)</p>
 </div>
 
@@ -73,7 +74,7 @@ F-statistic: 62.03 on 5 and 220 DF,  p-value: < 2.2e-16
 
 <div class="ev-hoja" markdown>
 
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Taller 1 · Clases 9 y 10</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta · </span>Taller 1 · Clases 9 y 10</span></div>
 
 **Salida 2.** Modelo sin las variables de enseñanza media, sumas de cuadrados residuales y comparación de modelos.
 
@@ -133,32 +134,141 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 
 Según la Salida 1, ¿son `nem` y `ranking` individualmente significativas al 10%? Un directivo concluye: "el desempeño en la enseñanza media no ayuda a predecir el rendimiento universitario". ¿Puede sostenerse esa conclusión solo con los tests $t$?
 
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+Ninguna es significativa por separado: `nem` tiene $t = 0.85$ (valor-p 0.3981) y `ranking` tiene $t = 0.72$ (valor-p 0.4707), ambos valores-p mayores que 0.10.
+
+La conclusión del directivo **no** se sostiene. Cada test $t$ pregunta si una variable aporta *dado que la otra ya está en el modelo*. La afirmación del directivo es conjunta ($\beta_{nem} = 0$ **y** $\beta_{ranking} = 0$) y exige un test $F$.
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 3 pts: lectura correcta de los dos tests $t$.
+- 5 pts: distingue la hipótesis individual de la conjunta y señala que se requiere un test $F$.
+</div>
+</div>
+
 ### b) (12 pts)
 
 Contraste $H_0: \beta_{nem} = 0,\ \beta_{ranking} = 0$ al 1%. Identifique el modelo restringido y calcule el estadístico $F$ con las sumas de cuadrados residuales de la Salida 2.
 
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+$H_1$: al menos uno de los dos coeficientes es distinto de cero. El modelo restringido es el de la Salida 2 (sin `nem` ni `ranking`). Hay $q = 2$ restricciones y $n - k - 1 = 226 - 5 - 1 = 220$ gl en el modelo no restringido.
+
+$$
+F = \frac{(SSR_r - SSR_{ur})/q}{SSR_{ur}/(n-k-1)} = \frac{(59.221 - 40.296)/2}{40.296/220} = \frac{9.4625}{0.18316} = 51.66 .
+$$
+
+El valor crítico al 1% es $F_{2,220} = 4.70$ (Salida 3). Como $51.66 > 4.70$, se **rechaza** $H_0$: las variables de enseñanza media son conjuntamente significativas.
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 2 pts: hipótesis alternativa y modelo restringido.
+- 2 pts: $q$ y grados de libertad.
+- 5 pts: estadístico $F$ (si invierte $SSR_r$ y $SSR_{ur}$: 2 pts).
+- 3 pts: valor crítico y decisión.
+</div>
+</div>
+
 ### c) (6 pts)
 
 Verifique el resultado anterior de dos maneras: con la fórmula del $F$ en términos de $R^2$ y con la tabla que entrega `anova(r1, ur)`. Indique qué es cada columna de esa tabla.
+
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+$$
+F = \frac{(R^2_{ur} - R^2_r)/q}{(1 - R^2_{ur})/(n-k-1)} = \frac{(0.5850 - 0.3901)/2}{(1 - 0.5850)/220} = 51.66 .
+$$
+
+Coincide con (b), salvo redondeo. En la tabla de `anova`: `Res.Df` son los grados de libertad de cada modelo (222 y 220); `RSS` es la suma de cuadrados residual ($SSR_r$ y $SSR_{ur}$); `Df` es el número de restricciones $q = 2$; `Sum of Sq` es $SSR_r - SSR_{ur}$; `F` es el estadístico (51.66) y `Pr(>F)` su valor-p, prácticamente cero.
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 3 pts: fórmula con $R^2$ y coincidencia.
+- 3 pts: lectura de las columnas de `anova`.
+</div>
+</div>
 
 <div class="ev-pie">2</div>
 </div>
 
 <div class="ev-hoja" markdown>
 
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Taller 1 · Clases 9 y 10</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta · </span>Taller 1 · Clases 9 y 10</span></div>
 
 ### d) (7 pts)
 
 Explique la aparente contradicción entre (a) y (b). Use la correlación de la Salida 1 y compare los errores estándar de `nem` y `ranking` con los de las demás variables.
 
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+`nem` y `ranking` están muy correlacionadas ($r = 0.989$): el ranking se construye a partir de las notas. Hay **multicolinealidad**: como casi no varían por separado, los datos no permiten distinguir cuánto aporta cada una, y sus errores estándar son grandes (0.3276 y 0.1406, frente a 0.0288 de `paes_mat`). Por eso cada $t$ es pequeño.
+
+En cambio, el test $F$ pregunta por el aporte del **par**: al quitar ambas, la $SSR$ sube de 40.296 a 59.221 y el $R^2$ cae de 0.5850 a 0.3901. El conjunto importa mucho, aunque no se pueda atribuir el efecto a una u otra.
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 3 pts: identifica la multicolinealidad con la correlación.
+- 2 pts: la relaciona con los errores estándar grandes.
+- 2 pts: explica por qué el $F$ no se ve afectado.
+</div>
+</div>
+
 ### e) (7 pts)
 
 Contraste al 1% que los puntajes PAES no aportan una vez que se controla por las variables de enseñanza media y el trabajo: $H_0: \beta_{mat} = 0,\ \beta_{len} = 0$. Use la Salida 3.
 
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+El modelo restringido es `r2`, con $R^2_r = 0.3676$; $q = 2$.
+
+$$
+F = \frac{(0.5850 - 0.3676)/2}{(1 - 0.5850)/220} \approx 57.6 > 4.70 .
+$$
+
+Se rechaza $H_0$ al 1%: los puntajes PAES son conjuntamente significativos. En este caso no hay sorpresa, porque `paes_mat` ya era muy significativa por sí sola.
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 2 pts: modelo restringido y $q$.
+- 3 pts: estadístico con la fórmula de $R^2$.
+- 2 pts: decisión.
+</div>
+</div>
+
 ### f) (5 pts)
 
 La última línea de la Salida 1 informa `F-statistic: 62.03 on 5 and 220 DF`. ¿Qué hipótesis contrasta? Verifique el valor con el $R^2$ y concluya.
+
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+Es el test de **significancia global**: $H_0: \beta_1 = \beta_2 = \dots = \beta_5 = 0$ (ninguna variable explica `prom1`). El modelo restringido solo tiene intercepto, con $R^2_r = 0$:
+
+$$
+F = \frac{R^2/k}{(1-R^2)/(n-k-1)} = \frac{0.5850/5}{(1-0.5850)/220} \approx 62.0 .
+$$
+
+Coincide con el 62.03 de la salida, salvo redondeo. Como supera con holgura el crítico $F_{5,220}$ al 1% (3.10), se rechaza $H_0$: el modelo es globalmente significativo.
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 2 pts: hipótesis de significancia global.
+- 2 pts: verificación con $R^2$.
+- 1 pt: decisión.
+</div>
+</div>
 
 ## Pregunta 2 · Consistencia <span class="ev-pts">(30 puntos)</span>
 
@@ -194,23 +304,95 @@ Se simulan 2000 muestras para cada tamaño $n$. En todas, la pendiente verdadera
 
 <div class="ev-hoja" markdown>
 
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Taller 1 · Clases 9 y 10</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta · </span>Taller 1 · Clases 9 y 10</span></div>
 
 ### a) (8 pts)
 
 Con las columnas del modelo A, explique qué evidencia hay de que el estimador es insesgado y qué evidencia hay de que es consistente. ¿Son la misma propiedad?
 
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+- **Insesgamiento:** `media_A` es prácticamente 2 para **todos** los tamaños, incluso con $n = 25$ (1.9978). Es una propiedad que vale para cada $n$ fijo: $E(\hat\beta_1) = \beta_1$.
+- **Consistencia:** `de_A` cae de 0.1760 a 0.0111 al aumentar $n$. La distribución de $\hat\beta_1$ se concentra cada vez más en torno a 2: $\text{plim}\,\hat\beta_1 = \beta_1$.
+
+No son la misma propiedad: el insesgamiento habla del centro de la distribución para un $n$ dado; la consistencia, de lo que pasa con toda la distribución cuando $n \to \infty$.
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 3 pts: insesgamiento con la columna de medias.
+- 3 pts: consistencia con la columna de desviaciones estándar.
+- 2 pts: distingue ambas propiedades.
+</div>
+</div>
+
 ### b) (8 pts)
 
 ¿Qué pasa con `de_A` cada vez que $n$ se multiplica por 4? Calcule `de_A` $\times \sqrt{n}$ para cada fila. ¿Qué tamaño de muestra se necesitaría para que la desviación estándar fuera 0.005?
+
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+Cada vez que $n$ se multiplica por 4, la desviación estándar cae aproximadamente a la **mitad** (por ejemplo, de 0.0868 a 0.0438: razón 1.98). Es la tasa $\sqrt{n}$: $sd(\hat\beta_1) \approx c/\sqrt{n}$.
+
+| $n$ | 25 | 100 | 400 | 1600 | 6400 |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| `de_A` $\times \sqrt{n}$ | 0.88 | 0.87 | 0.88 | 0.84 | 0.89 |
+
+El producto es casi constante (cerca de 0.87), como predice la normalidad asintótica: $\sqrt{n}(\hat\beta_1 - \beta_1)$ tiene una distribución que no se degenera.
+
+Para una desviación estándar de 0.005: $0.87/\sqrt{n} = 0.005 \Rightarrow n = (0.87/0.005)^2 \approx 30276$. Ganar precisión es caro: reducir el error a la mitad exige cuatro veces más datos.
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 3 pts: reconoce que la desviación estándar se reduce a la mitad (tasa $\sqrt{n}$).
+- 3 pts: tabla con el producto aproximadamente constante.
+- 2 pts: tamaño de muestra requerido (se acepta cualquier valor cercano a 30.000).
+</div>
+</div>
 
 ### c) (8 pts)
 
 En el modelo B, ¿a qué valor converge el estimador? Obténgalo teóricamente con la fórmula del sesgo por variable omitida, sabiendo que $Cov(x, z) = 0.6$ y $Var(x) = 1.36$. ¿Se soluciona el problema con más datos?
 
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+`media_B` se estabiliza cerca de 2.66 y `de_B` tiende a cero: el estimador converge, pero a un valor **equivocado**.
+
+$$
+\text{plim}\,\tilde\beta_1 = \beta_1 + \beta_z \frac{Cov(x,z)}{Var(x)} = 2 + 1.5 \cdot \frac{0.6}{1.36} = 2 + 0.662 = 2.662 .
+$$
+
+Coincide con la simulación. El estimador es **inconsistente**: el sesgo asintótico de 0.662 no depende de $n$. Con más datos solo se obtiene una estimación cada vez más precisa del valor incorrecto (con $n = 6400$, `de_B` es apenas 0.0173).
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 2 pts: lectura de la salida (converge a 2.66).
+- 4 pts: cálculo teórico del límite en probabilidad.
+- 2 pts: más datos no corrigen la inconsistencia.
+</div>
+</div>
+
 ### d) (6 pts)
 
 ¿Qué supuesto de la consistencia de MCO falla en el modelo B? Relacione su respuesta con el código de la Salida 4.
+
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+Falla la exogeneidad: se requiere $E(u) = 0$ y $Cov(x, u) = 0$ (supuesto 4'). En el modelo B, el error de la regresión de $y$ sobre $x$ es $1.5z + u$, y en el código `x <- 0.6 * z + rnorm(n)`: $x$ contiene a $z$, así que $Cov(x, \text{error}) = 1.5 \times 0.6 = 0.9 \neq 0$. En el modelo A el error es solo $u$, generado de forma independiente de $x$.
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 3 pts: identifica el supuesto de exogeneidad.
+- 3 pts: lo justifica con el código (la variable $z$ está en $x$ y en el error).
+</div>
+</div>
 
 ## Pregunta 3 · Normalidad asintótica <span class="ev-pts">(25 puntos)</span>
 
@@ -246,19 +428,73 @@ Ahora el error **no es normal**: sigue una distribución muy asimétrica (chi-cu
 
 <div class="ev-hoja" markdown>
 
-<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der">Taller 1 · Clases 9 y 10</span></div>
+<div class="ev-enc"><span>ICS-294 Econometría · Taller</span><span class="ev-enc-der"><span class="ev-solo-pauta">Pauta · </span>Taller 1 · Clases 9 y 10</span></div>
 
 ### a) (8 pts)
 
 Si el error fuera normal, el estadístico seguiría exactamente una $t_{n-2}$. ¿Qué valores deberían aparecer entonces en cada columna? Compare con la fila $n = 10$: ¿qué ocurre con la probabilidad de error tipo I de un test de cola derecha "al 5%"? ¿Y con uno de cola izquierda?
 
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+Con errores normales, las tres columnas valdrían 0.05 para cualquier $n$: la distribución $t$ sería exacta.
+
+Con $n = 10$ se observa 0.013, 0.090 y 0.066. Las colas son muy **asimétricas**, reflejo de la asimetría del error:
+
+- Un test de cola derecha "al 5%" rechaza una $H_0$ verdadera en el 9.0% de las muestras: su error tipo I real es casi el doble del nominal.
+- Un test de cola izquierda rechaza solo en el 1.3%: es demasiado conservador (y pierde poder).
+- En el test de dos colas ambos errores se compensan en parte, y la tasa (0.066) queda más cerca de 0.05.
+
+Con muestras pequeñas y errores no normales, los valores críticos de la $t$ no entregan el nivel de significancia que prometen.
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 2 pts: valores teóricos (0.05 en cada columna).
+- 4 pts: identifica que el error tipo I real del test de cola derecha supera al nominal, y que el de cola izquierda es menor.
+- 2 pts: atribuye la asimetría de las colas a la asimetría del error.
+</div>
+</div>
+
 ### b) (9 pts)
 
 Describa qué ocurre con las tres columnas a medida que $n$ crece y explique qué resultado teórico lo justifica. ¿Fue necesario suponer que el error es normal?
 
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+Las tres proporciones se acercan a 0.05: con $n = 2000$ son 0.043, 0.055 y 0.048. La tasa de dos colas se normaliza rápido (con $n = 30$ ya es 0.053), mientras que cada cola por separado tarda más: con $n = 500$ todavía son 0.040 y 0.060.
+
+Lo justifica la **normalidad asintótica** de MCO: por el Teorema Central del Límite, $\sqrt{n}(\hat\beta_1 - \beta_1)$ se distribuye aproximadamente normal en muestras grandes, de modo que el estadístico $t$ se comporta como si el error fuera normal, **cualquiera sea la distribución del error** (con varianza finita). No se necesitó el supuesto 6 de normalidad: ese supuesto solo hace falta para que la distribución $t$ sea *exacta* en muestras pequeñas.
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 3 pts: describe la convergencia a 5%.
+- 4 pts: la atribuye a la normalidad asintótica y al TCL.
+- 2 pts: señala que no se requiere normalidad del error.
+</div>
+</div>
+
 ### c) (8 pts)
 
 Comente: "En la Pregunta 1 nadie verificó que los errores fueran normales; por lo tanto, los tests $t$ y $F$ de esas salidas no tienen validez."
+
+<div class="ev-pauta" markdown>
+<p class="ev-pauta-t">Respuesta esperada</p>
+
+**Falso** (se acepta **incierto** bien justificado). Sin normalidad, los tests $t$ y $F$ dejan de ser exactos, pero siguen siendo válidos de forma **aproximada** en muestras grandes, por la normalidad asintótica. Con $n = 226$ la aproximación es razonable: en la Salida 5, con un error mucho más asimétrico que lo habitual, la tasa de rechazo de dos colas ya es cercana a 5% desde $n = 100$ (0.049). Además, las conclusiones de la Pregunta 1 no están "en el límite" (el $F$ de 51.66 supera largamente al crítico de 4.70), así que una pequeña distorsión no las cambiaría.
+
+Lo que la muestra grande **no** arregla son otros problemas: una variable omitida (Pregunta 2) o la heterocedasticidad, bajo la cual MCO sigue siendo consistente, pero deja de ser eficiente.
+
+<div class="ev-criterios" markdown>
+Criterios de corrección:
+
+- 4 pts: validez aproximada en muestras grandes por normalidad asintótica.
+- 2 pts: usa la evidencia de la Salida 5 o el tamaño de la muestra.
+- 2 pts: menciona qué problemas no se resuelven con $n$ grande.
+</div>
+</div>
 
 <div class="ev-pie">5</div>
 </div>
