@@ -13,7 +13,7 @@
     ["control2", "Control 2", "evaluaciones/control2/"],
     ["certamen2", "Certamen 2", "evaluaciones/certamen2/"],
     ["taller1", "Taller 1", "evaluaciones/taller1/"],
-    ["taller2", "Taller 2", { fecha: "Lunes 28 de diciembre · en clases" }],
+    ["taller2", "Taller 2", "evaluaciones/taller2/"],
     ["taller3", "Taller 3", { fecha: "Lunes 4 de enero · en clases" }],
   ];
   const fmt = (n) => Number(n).toLocaleString("es-CL", { maximumFractionDigits: 1 });
