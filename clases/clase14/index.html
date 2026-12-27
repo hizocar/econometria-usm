@@ -1,0 +1,3313 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="ICS-294 - Econometría (USM) · Trimestre 3, 2026">
+      
+      
+        <meta name="author" content="Sebastian Azocar">
+      
+      
+        <link rel="canonical" href="https://hizocar.github.io/econometria-usm/clases/clase14/">
+      
+      
+        <link rel="prev" href="../clase13/">
+      
+      
+        <link rel="next" href="../../quiz/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/usm_favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Clase 14 · Raíz unitaria y test de Dickey-Fuller - Econometría ICS-294</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/practica.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/computer-modern@0.1.2/cmu-serif.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/evaluaciones.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#clase-14-raiz-unitaria-tendencias-y-test-de-dickey-fuller" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Econometría ICS-294" class="md-header__button md-logo" aria-label="Econometría ICS-294" data-md-component="logo">
+      
+  <img src="../../images/usm_shield.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Econometría ICS-294
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Clase 14 · Raíz unitaria y test de Dickey-Fuller
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../programa/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Programa
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../calendario/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Calendario
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../clases/" class="md-tabs__link">
+          
+  
+  
+  Clases
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../quiz/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  📝 Quiz
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../practica/" class="md-tabs__link">
+          
+  
+  
+  🎮 Práctica
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ayudantias/" class="md-tabs__link">
+          
+  
+  
+  Ayudantías
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../evaluaciones/" class="md-tabs__link">
+          
+  
+  
+  📄 Evaluaciones
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Econometría ICS-294" class="md-nav__button md-logo" aria-label="Econometría ICS-294" data-md-component="logo">
+      
+  <img src="../../images/usm_shield.png" alt="logo">
+
+    </a>
+    Econometría ICS-294
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../calendario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calendario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Clases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🏫 Clases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 1 · Introducción y repaso de estadística
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 2 · Regresión lineal simple
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 3 · Causalidad y variable omitida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 4 · Regresión lineal múltiple
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 5 · Propiedades estadísticas del estimador MCO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 6 · Interpretación: logaritmos, cuadráticas e interacciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 7 · Inferencia sobre un parámetro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 8 · Inferencia sobre un conjunto de parámetros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 9 · El test F
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 10 · Propiedades asintóticas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 11 · Variables binarias, Chow y MPL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 12 · Heterocedasticidad y variables instrumentales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 13 · Multicolinealidad, autocorrelación y series de tiempo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 14 · Raíz unitaria y test de Dickey-Fuller
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 14 · Raíz unitaria y test de Dickey-Fuller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objetivos-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Objetivos de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agenda-de-la-catedra-3-horas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗓️ Agenda de la cátedra (3 horas)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raiz-unitaria-tendencias-y-test-de-dickey-fuller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 1 · Raíz unitaria, tendencias y test de Dickey-Fuller
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 1 · Raíz unitaria, tendencias y test de Dickey-Fuller">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tema-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 1 · Caminata aleatoria
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 1 · Caminata aleatoria">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#caminata-aleatoria-random-walk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caminata aleatoria (random walk)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caminata-aleatoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caminata aleatoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exploracion-grafica-i1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exploración gráfica - I(1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caminata-aleatoria_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caminata aleatoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exploracion-grafica-primera-diferencia-de-una-i1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exploración gráfica - Primera diferencia de una I(1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tema-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 2 · Tendencias
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 2 · Tendencias">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inclusion-de-tendencias-en-los-modelos-de-series-temporales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inclusión de tendencias en los modelos de series temporales
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tema-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 3 · Regresión espuria
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 3 · Regresión espuria">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#raices-unitarias-tendencia-estocastica-y-regresion-espuria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raíces unitarias, tendencia estocástica y regresión espuria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solucion-al-problema-de-regresion-espuria-por-raiz-unitaria-diferenciar-las-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solución al problema de regresión espuria por raíz unitaria: diferenciar las variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tema-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 4 · Dickey-Fuller
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 4 · Dickey-Fuller">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#como-saber-si-rho-1-test-visual-y-test-de-d-f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Cómo saber si rho = 1? Test visual y Test de D-F
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-de-raices-unitarias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test de raíces unitarias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#distribuciones-de-d-f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distribuciones de D-F
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#valores-criticos-de-las-distribuciones-de-d-f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Valores críticos de las distribuciones de D-F
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tema-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 5 · El PIB chileno
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 5 · El PIB chileno">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-pib-chileno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El PIB Chileno
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-pib-chileno-primera-diferencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El PIB Chileno - Primera Diferencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-pib-chileno-ambas-graficas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El PIB Chileno - Ambas Gráficas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-pib-chileno-test-de-df" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El PIB Chileno - Test de DF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conclusiones-y-repaso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusiones y Repaso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#para-repasar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Para repasar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quiz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Quiz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎮 Práctica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🎮 Práctica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primer bloque · Clases 1 a 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practica/bloque2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segundo bloque · Clases 6 a 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practica/bloque3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tercer bloque · Clases 10 a 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayudantías
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ayudantías
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📘 Ayudantías
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/ayudantia1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayudantía 1 · Repaso de estadística
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/ayudantia4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayudantía 4 · La inversa de XᵀX por cofactores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/ayudantia-clases6y7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayudantía · Clases 6 y 7: interpretación e inferencia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/repaso-clases4a9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problemas de desarrollo · Clases 4 a 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/ayudantia11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayudantía 11 · Variables binarias y MPL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/ayudantia12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayudantía 12 · Test de White y errores robustos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📄 Evaluaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    📄 Evaluaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📄 Evaluaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/notas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎓 Mis notas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/certamen1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certamen 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/control1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/control2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/certamen2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certamen 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/trabajo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📊 Trabajo práctico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/taller1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Taller 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objetivos-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Objetivos de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agenda-de-la-catedra-3-horas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗓️ Agenda de la cátedra (3 horas)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raiz-unitaria-tendencias-y-test-de-dickey-fuller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 1 · Raíz unitaria, tendencias y test de Dickey-Fuller
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 1 · Raíz unitaria, tendencias y test de Dickey-Fuller">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tema-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 1 · Caminata aleatoria
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 1 · Caminata aleatoria">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#caminata-aleatoria-random-walk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caminata aleatoria (random walk)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caminata-aleatoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caminata aleatoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exploracion-grafica-i1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exploración gráfica - I(1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caminata-aleatoria_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caminata aleatoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exploracion-grafica-primera-diferencia-de-una-i1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exploración gráfica - Primera diferencia de una I(1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tema-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 2 · Tendencias
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 2 · Tendencias">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inclusion-de-tendencias-en-los-modelos-de-series-temporales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inclusión de tendencias en los modelos de series temporales
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tema-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 3 · Regresión espuria
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 3 · Regresión espuria">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#raices-unitarias-tendencia-estocastica-y-regresion-espuria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raíces unitarias, tendencia estocástica y regresión espuria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solucion-al-problema-de-regresion-espuria-por-raiz-unitaria-diferenciar-las-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solución al problema de regresión espuria por raíz unitaria: diferenciar las variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tema-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 4 · Dickey-Fuller
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 4 · Dickey-Fuller">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#como-saber-si-rho-1-test-visual-y-test-de-d-f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Cómo saber si rho = 1? Test visual y Test de D-F
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-de-raices-unitarias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test de raíces unitarias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#distribuciones-de-d-f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distribuciones de D-F
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#valores-criticos-de-las-distribuciones-de-d-f" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Valores críticos de las distribuciones de D-F
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tema-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 5 · El PIB chileno
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 5 · El PIB chileno">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#el-pib-chileno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El PIB Chileno
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-pib-chileno-primera-diferencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El PIB Chileno - Primera Diferencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-pib-chileno-ambas-graficas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El PIB Chileno - Ambas Gráficas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-pib-chileno-test-de-df" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El PIB Chileno - Test de DF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conclusiones-y-repaso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusiones y Repaso
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#para-repasar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Para repasar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- ARCHIVO GENERADO por tools/clases.py a partir de las diapositivas oficiales. No editar a mano: modifica tools/clases.py o el .tex y vuelve a generar. -->
+
+<h1 id="clase-14-raiz-unitaria-tendencias-y-test-de-dickey-fuller">Clase 14 · Raíz unitaria, tendencias y test de Dickey-Fuller</h1>
+<div class="usm-session-meta">
+<span>📅 Viernes 15 de enero de 2027</span>
+<span class="usm-tag-gold">Semana 14 · Series de tiempo (continuación)</span>
+</div>
+
+<div class="admonition info">
+<p class="admonition-title">Contenido oficial de la semana</p>
+<p>Esta página reproduce <strong>íntegras y en orden</strong> las diapositivas de la cátedra de la semana 14
+(<code>sem14/clase19.tex</code>, 22 láminas). Las preguntas y los ejercicios de R son material adicional
+para estudiar.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Cómo estudiar esta página</p>
+<p>La clase está ordenada en <strong>5 temas</strong>. Cada tema parte con una <strong>pregunta guía</strong>, sigue con las láminas
+y los simuladores, y termina con <strong>✍️ preguntas de selección múltiple</strong> (cada alternativa incorrecta explica
+por qué no lo es) y un <strong>🧪 ejercicio de R</strong> que puedes editar y ejecutar aquí mismo, sin instalar nada.
+Los 5 ejercicios de R en un solo archivo: <a href="../../r/clase14.R">📥 clase14.R</a>.</p>
+</div>
+<h2 id="objetivos-de-la-sesion">🎯 Objetivos de la sesión</h2>
+<ul>
+<li>Distinguir una serie <strong>estacionaria</strong> de una <strong>caminata aleatoria</strong> (raíz unitaria, integrada de orden 1).</li>
+<li>Incluir <strong>tendencias determinísticas</strong> en un modelo y entender la <strong>regresión espuria</strong>.</li>
+<li>Corregir el problema de la raíz unitaria <strong>diferenciando</strong> las variables.</li>
+<li>Aplicar el <strong>test de Dickey-Fuller</strong> con los valores críticos correctos (ejemplo: el PIB chileno).</li>
+</ul>
+<h2 id="agenda-de-la-catedra-3-horas">🗓️ Agenda de la cátedra (3 horas)</h2>
+<p>Haz clic en un tema para ir directo a él.</p>
+<ol class="econ-ruta">
+<li><span class="econ-ruta-h">18:40</span><a class="econ-ruta-a" href="#tema-1"><span class="econ-ruta-n">1</span><span class="econ-ruta-t">Caminata aleatoria y series integradas</span><span class="econ-ruta-l">Láminas 1–5 · ✍️ 2 preguntas · 🧪 R</span></a></li>
+<li><span class="econ-ruta-h">19:05</span><a class="econ-ruta-a" href="#tema-2"><span class="econ-ruta-n">2</span><span class="econ-ruta-t">Tendencias determinísticas</span><span class="econ-ruta-l">Láminas 6–7 · ✍️ 2 preguntas · 🧪 R</span></a></li>
+<li><span class="econ-ruta-h">19:30</span><a class="econ-ruta-a" href="#tema-3"><span class="econ-ruta-n">3</span><span class="econ-ruta-t">Regresión espuria y modelos en diferencias</span><span class="econ-ruta-l">Láminas 8–10 · ✍️ 2 preguntas · 🧪 R</span></a></li>
+<li class="is-break"><span class="econ-ruta-h">19:55</span><span class="econ-ruta-t">☕ Receso</span></li>
+<li><span class="econ-ruta-h">20:10</span><a class="econ-ruta-a" href="#tema-4"><span class="econ-ruta-n">4</span><span class="econ-ruta-t">El test de Dickey-Fuller</span><span class="econ-ruta-l">Láminas 11–16 · ✍️ 3 preguntas · 🧪 R</span></a></li>
+<li><span class="econ-ruta-h">20:40</span><a class="econ-ruta-a" href="#tema-5"><span class="econ-ruta-n">5</span><span class="econ-ruta-t">Aplicación: el PIB chileno</span><span class="econ-ruta-l">Láminas 17–22 · ✍️ 2 preguntas · 🧪 R</span></a></li>
+<li class="is-break"><span class="econ-ruta-h">21:15</span><span class="econ-ruta-t">✅ Ideas clave, autoevaluación y cierre</span></li>
+</ol>
+
+<h2 class="econ-parte" data-eyebrow="Parte 1 · Cátedra" id="raiz-unitaria-tendencias-y-test-de-dickey-fuller">Raíz unitaria, tendencias y test de Dickey-Fuller</h2>
+<p class="econ-source">📄 Diapositivas: <code>sem14/clase19.tex</code> · 22 láminas</p>
+
+<h3 class="econ-tema" data-laminas="Láminas 1–5" data-num="1" id="tema-1">Caminata aleatoria y series integradas</h3>
+<p class="econ-tema-q">¿Qué pasa cuando una serie es tan persistente que ρ = 1?</p>
+
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 1" id="caminata-aleatoria-random-walk">Caminata aleatoria (random walk)</h4>
+<!-- sem14/clase19.tex · lámina 1 -->
+<ul>
+<li>
+<p>Muchas veces, las variables del modelo tienen persistencia: <span class="arithmatex">\(y_t = \rho y_{t-1} + \epsilon_t\)</span>.</p>
+</li>
+<li>
+<p>Si <span class="arithmatex">\(\rho = 1\)</span>, es una <strong>caminata aleatoria</strong>:</p>
+<ul>
+<li>
+<p>Tiene una raíz unitaria o que es <strong>integrada de orden 1.</strong></p>
+</li>
+<li>
+<p>Es un proceso no estacionario.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Cuando <span class="arithmatex">\(|\rho| &lt; 1\)</span></p>
+<ul>
+<li>
+<p>El proceso es estacionario.</p>
+</li>
+<li>
+<p>En este caso, podemos usar MCO sin inconveniente.</p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 2" id="caminata-aleatoria">Caminata aleatoria</h4>
+<!-- sem14/clase19.tex · lámina 2 -->
+<ul>
+<li>
+<p>Si las series consideradas en una regresión <span class="arithmatex">\(\rho = 1\)</span>, usar estas variables va a introducir correlación espuria entre las series.</p>
+</li>
+<li>
+<p>Lo vamos a solucionar tomando la primera diferencia de la serie problemática: <span class="arithmatex">\(\Delta y_t = y_t - y_{t-1} = \epsilon_t\)</span> y se trabaja con la diferencia y no el nivel.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 3" id="exploracion-grafica-i1">Exploración gráfica - I(1)</h4>
+<!-- sem14/clase19.tex · lámina 3 -->
+<ul>
+<li>
+<p>AR(1) con <span class="arithmatex">\(\rho = 1\)</span></p>
+<p><img alt="Exploración gráfica - I(1)" class="econ-slide-img" src="../../images/slides/sem14_images_ar1.png" /></p>
+</li>
+<li>
+<p>La persistencia es muy alta.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 4" id="caminata-aleatoria_1">Caminata aleatoria</h4>
+<!-- sem14/clase19.tex · lámina 4 -->
+<ul>
+<li>
+<p>En algunos casos, al graficar un proceso integrado puede parecer que presenta una tendencia. Sin embargo, esto se debe a la alta persistencia de la serie.</p>
+</li>
+<li>
+<p>Algunos autores han descrito tales tendencias como <em>tendencias estocásticas</em> (véase Box, Jenkins y Reinsel, 1994), aunque no existe una definición generalmente aceptada de lo que constituye una tendencia estocástica.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 5" id="exploracion-grafica-primera-diferencia-de-una-i1">Exploración gráfica - Primera diferencia de una I(1)</h4>
+<!-- sem14/clase19.tex · lámina 5 -->
+<ul>
+<li>
+<p>La serie con orden de integración 1 la diferenciamos, y ¿qué obtenemos?</p>
+<p><img alt="Exploración gráfica - Primera diferencia de una I(1)" class="econ-slide-img" src="../../images/slides/sem14_images_i1.png" /></p>
+</li>
+<li>
+<p>Muchas series macroeconómicas siguen este tipo de procesos.</p>
+</li>
+</ul>
+</div>
+<div class="econ-practica" id="practica-1">
+<p class="econ-practica-t"><span>✍️ Practica · Tema 1</span></p>
+<div class="econ-quiz">
+<p class="econ-quiz-q">En yₜ = ρyₜ₋₁ + εₜ, ¿cuándo es la serie una caminata aleatoria?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Cuando ρ = 1.</button>
+<button class="econ-quiz-opt" data-why="En ese caso el proceso es estacionario.">Cuando |ρ| < 1.</button>
+<button class="econ-quiz-opt" data-why="Eso es un ruido blanco.">Cuando ρ = 0.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 1.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">¿Qué se obtiene al tomar la primera diferencia de una caminata aleatoria?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Δyₜ = εₜ, un ruido blanco: una serie estacionaria.</button>
+<button class="econ-quiz-opt" data-why="La diferencia elimina la raíz unitaria.">Otra caminata aleatoria.</button>
+<button class="econ-quiz-opt" data-why="La diferencia de una caminata no tiene tendencia.">Una tendencia determinística.</button>
+</div>
+<p class="econ-quiz-fb">✅ Láminas 2 y 5.</p>
+</div>
+</div>
+
+<div class="econ-r">
+<p class="econ-r-t">🧪 Practica en R · AR(1) versus caminata aleatoria</p>
+<p>Simula un AR(1) estacionario y una caminata aleatoria con los mismos shocks, y diferencia la caminata.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">set.seed</span><span class="p">(</span><span class="m">51</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="bp">T</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">200</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">e</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="bp">T</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">ar</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="nf">filter</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="m">0.5</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"recursive"</span><span class="p">))</span><span class="w">   </span><span class="c1"># AR(1) estacionario, rho = 0.5</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">rw</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cumsum</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w">                                            </span><span class="c1"># caminata aleatoria, rho = 1</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">op</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">par</span><span class="p">(</span><span class="n">mfrow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">mar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nf">plot</span><span class="p">(</span><span class="n">ar</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"l"</span><span class="p">,</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AR(1) con rho = 0.5"</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nf">plot</span><span class="p">(</span><span class="n">rw</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"l"</span><span class="p">,</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Caminata aleatoria (rho = 1)"</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nf">plot</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="n">rw</span><span class="p">),</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"l"</span><span class="p">,</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Primera diferencia de la caminata"</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nf">par</span><span class="p">(</span><span class="n">op</span><span class="p">)</span>
+</code></pre></div>
+<p class="econ-r-reto"><strong>🎯 Reto:</strong> cambia <code>0.5</code> por <code>0.95</code>. ¿A cuál de las dos series se parece más el AR(1)?</p>
+</div>
+<h3 class="econ-tema" data-laminas="Láminas 6–7" data-num="2" id="tema-2">Tendencias determinísticas</h3>
+<p class="econ-tema-q">¿Cómo evitamos confundir crecimiento común con una relación causal?</p>
+
+<div class="econ-lamina">
+<h4 data-lamina="Láminas 6–7" id="inclusion-de-tendencias-en-los-modelos-de-series-temporales">Inclusión de tendencias en los modelos de series temporales</h4>
+<!-- sem14/clase19.tex · lámina 6 -->
+<ul>
+<li>
+<p>La "tendencia" de las series es como una variable omitida!</p>
+</li>
+<li>
+<p>Una manera de solucionar esto es incluir en el modelo una variable que recoja el crecimiento temporal: la tendencia.</p>
+</li>
+<li>
+<p>Una tendencia lineal <span class="arithmatex">\(t\)</span> es una variable que crecerá una unidad cada año, lo más común empezando en 1.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Año</th>
+<th style="text-align: center;">t</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1940</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">1941</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: center;">1942</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">⋮</td>
+<td style="text-align: center;">⋮</td>
+</tr>
+<tr>
+<td style="text-align: center;">1960</td>
+<td style="text-align: center;">20</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Se pueden ajustar tendencias cuadráticas (<span class="arithmatex">\(t^2\)</span>), o si la variable dependiente está en logs, la tendencia lineal será interpretada como tendencia exponencial.</p>
+</li>
+</ul>
+<!-- sem14/clase19.tex · lámina 7 -->
+<ul>
+<li>
+<p>Cuando incluimos una tendencia determinística, el modelo que estimaremos será:</p>
+<div class="arithmatex">\[
+y_t = \alpha_0 + \alpha_1 x_t + \alpha_2 t + \epsilon_t
+\]</div>
+</li>
+<li>
+<p><span class="arithmatex">\(\alpha_2\)</span> nos dice cuánto varía anualmente <span class="arithmatex">\(y_t\)</span>:</p>
+<ul>
+<li>
+<p><span class="arithmatex">\(\alpha_2 &gt; 0\)</span> y significativo: tendencia creciente.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(\alpha_2 &lt; 0\)</span> y significativo: tendencia decreciente.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>La tendencia es predecible, determinada por el tiempo.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(\alpha_1\)</span> nos dirá cuál es la relación entre <span class="arithmatex">\(x_t\)</span> y <span class="arithmatex">\(y_t\)</span> cuando les "quitamos" la tendencia.</p>
+</li>
+</ul>
+</div>
+<div class="econ-practica" id="practica-2">
+<p class="econ-practica-t"><span>✍️ Practica · Tema 2</span></p>
+<div class="econ-quiz">
+<p class="econ-quiz-q">En yₜ = α₀ + α₁xₜ + α₂t + εₜ, ¿qué mide α₁?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>La relación entre x e y después de quitarles la tendencia.</button>
+<button class="econ-quiz-opt" data-why="Eso lo mide α₂.">La tendencia de y.</button>
+<button class="econ-quiz-opt" data-why="α₁ relaciona x con y.">El crecimiento de x.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 7.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">¿Por qué se dice que la tendencia es como una variable omitida?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Si x e y crecen en el tiempo y no se incluye t, MCO atribuye a x lo que es crecimiento común.</button>
+<button class="econ-quiz-opt" data-why="La tendencia es determinística: depende solo del tiempo.">Porque la tendencia es endógena.</button>
+<button class="econ-quiz-opt" data-why="No: el problema es omitirla.">Porque t está correlacionada con el error por construcción.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 6.</p>
+</div>
+</div>
+
+<div class="econ-r">
+<p class="econ-r-t">🧪 Practica en R · La tendencia como variable omitida</p>
+<p>Simula dos series que crecen en el tiempo sin relación entre ellas y estima con y sin tendencia.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nf">set.seed</span><span class="p">(</span><span class="m">52</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">t</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">60</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="m">60</span><span class="p">,</span><span class="w"> </span><span class="n">sd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w">     </span><span class="c1"># x crece en el tiempo</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">5</span><span class="w">  </span><span class="o">+</span><span class="w"> </span><span class="m">0.8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="m">60</span><span class="p">,</span><span class="w"> </span><span class="n">sd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w">     </span><span class="c1"># y también, pero no depende de x</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nf">coef</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="nf">lm</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">x</span><span class="p">)))[</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="p">]</span><span class="w">           </span><span class="c1"># sin tendencia: x "explica" y</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nf">coef</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="nf">lm</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">)))[</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="p">]</span><span class="w">       </span><span class="c1"># con tendencia: la relación desaparece</span>
+</code></pre></div>
+<p class="econ-r-reto"><strong>🎯 Reto:</strong> cambia <code>0.5 * t</code> por <code>0 * t</code> en x. ¿Sigue apareciendo una relación sin la tendencia?</p>
+</div>
+<h3 class="econ-tema" data-laminas="Láminas 8–10" data-num="3" id="tema-3">Regresión espuria y modelos en diferencias</h3>
+<p class="econ-tema-q">¿Por qué dos caminatas independientes parecen relacionadas?</p>
+
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 8" id="raices-unitarias-tendencia-estocastica-y-regresion-espuria">Raíces unitarias, tendencia estocástica y regresión espuria</h4>
+<!-- sem14/clase19.tex · lámina 8 -->
+<ul>
+<li>
+<p>Queremos estimar el modelo:</p>
+<div class="arithmatex">\[
+Y_t = \beta_0 + \beta_1 X_t + u_t
+\]</div>
+</li>
+<li>
+<p>Supongamos que el proceso de cada variable es el siguiente:</p>
+<div class="arithmatex">\[
+Y_t = \alpha_1 + \rho_1 Y_{t-1} + \epsilon_t
+\]</div>
+<div class="arithmatex">\[
+X_t = \alpha_2 + \rho_2 X_{t-1} + v_t
+\]</div>
+</li>
+<li>
+<p>Si <span class="arithmatex">\(-1 &lt; \rho_i &lt; 1\)</span>, entonces los procesos son AR(1) estacionarios y se puede hacer la regresión sin problema.</p>
+</li>
+<li>
+<p>Si <span class="arithmatex">\(\rho_i = 1\)</span> la serie es una caminata aleatoria. Esto hace que se encuentren relaciones espurias entre <span class="arithmatex">\(x\)</span> e <span class="arithmatex">\(y\)</span>: <span class="arithmatex">\(\beta_1\)</span> significativo cuando en realidad no hay relación.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 9" id="solucion-al-problema-de-regresion-espuria-por-raiz-unitaria-diferenciar-las-variables">Solución al problema de regresión espuria por raíz unitaria: diferenciar las variables</h4>
+<!-- sem14/clase19.tex · lámina 9 -->
+<ul>
+<li>
+<p>Si <span class="arithmatex">\(\rho = 1\)</span>, en lugar de estimar el modelo original, hacemos lo siguiente:</p>
+<ol>
+<li>
+<p>Diferenciamos las variables:</p>
+<div class="arithmatex">\[
+\Delta Y_t = Y_t - Y_{t-1}, \quad \Delta X_t = X_t - X_{t-1}
+\]</div>
+</li>
+<li>
+<p>Hacemos la regresión en diferencias:</p>
+<div class="arithmatex">\[
+\Delta Y_t = \beta_0 + \beta_1 \Delta X_t + u_t
+\]</div>
+</li>
+</ol>
+</li>
+<li>
+<p>Intuición:</p>
+<div class="arithmatex">\[
+Y_t = \alpha_1 + Y_{t-1} + \epsilon_t \implies \text{altamente persistente}
+\]</div>
+<div class="arithmatex">\[
+\Delta Y_t = \alpha_1 + \epsilon_t \implies \text{¡estacionario!}
+\]</div>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 10" id="ejemplo">Ejemplo</h4>
+<!-- sem14/clase19.tex · lámina 10 -->
+<ul>
+<li>
+<p><span class="arithmatex">\(salario_t = \beta_0 + \beta_1 productividad_t + \epsilon_t\)</span></p>
+</li>
+<li>
+<p>Si el salario y la productividad siguen un proceso de raíz unitaria (caminata aleatoria).</p>
+</li>
+<li>
+<p>Para poder estimar su relación, vamos a transformar el modelo a primeras diferencias. Con esto, nos sacamos de encima la persistencia.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(\Delta salario_t = \beta_0 + \beta_1 \Delta productividad_t + u_t\)</span></p>
+</li>
+</ul>
+</div>
+<div class="econ-practica" id="practica-3">
+<p class="econ-practica-t"><span>✍️ Practica · Tema 3</span></p>
+<div class="econ-quiz">
+<p class="econ-quiz-q">Se regresa una caminata aleatoria sobre otra independiente. ¿Qué suele ocurrir?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>β̂₁ sale significativo aunque no haya relación: regresión espuria.</button>
+<button class="econ-quiz-opt" data-why="Las dos series se mueven mucho y MCO encuentra relación.">β̂₁ es cero exactamente.</button>
+<button class="econ-quiz-opt" data-why="Se rechaza mucho más que el 5%.">Se rechaza H₀ en el 5% de los casos.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 8.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">¿Cómo se soluciona la regresión espuria por raíz unitaria?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Estimando el modelo en primeras diferencias: ΔYₜ sobre ΔXₜ.</button>
+<button class="econ-quiz-opt" data-why="Con más datos el problema no desaparece.">Agregando más observaciones.</button>
+<button class="econ-quiz-opt" data-why="El problema no es la heterocedasticidad.">Usando errores robustos de White.</button>
+</div>
+<p class="econ-quiz-fb">✅ Láminas 9 y 10.</p>
+</div>
+</div>
+
+<div class="econ-r">
+<p class="econ-r-t">🧪 Practica en R · Regresiones espurias por simulación</p>
+<p>Repite 1 000 veces la regresión de dos caminatas independientes, en niveles y en diferencias.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nf">set.seed</span><span class="p">(</span><span class="m">53</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="bp">T</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">100</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">espuria</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cumsum</span><span class="p">(</span><span class="nf">rnorm</span><span class="p">(</span><span class="bp">T</span><span class="p">));</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cumsum</span><span class="p">(</span><span class="nf">rnorm</span><span class="p">(</span><span class="bp">T</span><span class="p">))</span><span class="w">      </span><span class="c1"># dos caminatas INDEPENDIENTES</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="n">niveles</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="nf">lm</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">x</span><span class="p">))</span><span class="o">$</span><span class="n">coefficients</span><span class="p">[</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0.05</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="n">diferencias</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="nf">lm</span><span class="p">(</span><span class="nf">diff</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span><span class="o">$</span><span class="n">coefficients</span><span class="p">[</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0.05</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">}</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nf">rowMeans</span><span class="p">(</span><span class="nf">replicate</span><span class="p">(</span><span class="m">1000</span><span class="p">,</span><span class="w"> </span><span class="nf">espuria</span><span class="p">()))</span><span class="w">      </span><span class="c1"># proporción de rechazos de beta1 = 0 al 5%</span>
+</code></pre></div>
+<p class="econ-r-reto"><strong>🎯 Reto:</strong> cambia <code>T &lt;- 100</code> por <code>T &lt;- 500</code>. ¿Mejora la regresión en niveles con más datos?</p>
+</div>
+<h3 class="econ-tema" data-laminas="Láminas 11–16" data-num="4" id="tema-4">El test de Dickey-Fuller</h3>
+<p class="econ-tema-q">¿Cómo testeamos si ρ = 1?</p>
+
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 11" id="como-saber-si-rho-1-test-visual-y-test-de-d-f">¿Cómo saber si <span class="arithmatex">\(\rho = 1\)</span>? Test visual y Test de D-F</h4>
+<!-- sem14/clase19.tex · lámina 11 -->
+<ul>
+<li>
+<p>Naturalmente uno querría estimar el siguiente modelo para saber si la serie tiene una raíz unitaria:</p>
+<div class="arithmatex">\[
+y_t = \alpha + \rho y_{t-1} + \epsilon_t
+\]</div>
+</li>
+<li>
+<p>Y hacer una prueba de hipótesis sobre <span class="arithmatex">\(\rho = 1\)</span>.</p>
+</li>
+<li>
+<p>El problema es que si <span class="arithmatex">\(\rho = 1\)</span> la estimación de <span class="arithmatex">\(\rho\)</span> no es válida y el estadístico t de contraste no seguirá una distribución paramétrica conocida, ni siquiera en muestras grandes.</p>
+</li>
+<li>
+<p>En otras palabras, estaríamos usando para hacer la prueba un estadístico que no podemos estimar consistentemente y por eso la prueba no es válida.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 12" id="test-de-raices-unitarias">Test de raíces unitarias</h4>
+<!-- sem14/clase19.tex · lámina 12 -->
+<ul>
+<li>
+<p>Dickey-Fuller (D-F) derivan distribuciones asintóticas válidas para estos casos que nos van a permitir hacer inferencia válida sobre <span class="arithmatex">\(\rho\)</span>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+y_t = \alpha + \rho y_{t-1} + \epsilon_t\\
+y_t - y_{t-1} = \alpha + \rho y_{t-1} - y_{t-1} + \epsilon_t\\
+\Delta y_t = \alpha + (\rho - 1) y_{t-1} + \epsilon_t\\
+\Delta y_t = \alpha + \phi y_{t-1} + \epsilon_t
+\end{aligned}
+\]</div>
+</li>
+<li>
+<p>Para esta especificación tenemos las tablas de distribución de D-F y por tanto podemos testear:</p>
+<ul>
+<li>
+<p><span class="arithmatex">\(H_0: \phi = 0 \implies \rho = 1 \implies \text{Raíz unitaria (1)}\)</span></p>
+</li>
+<li>
+<p><span class="arithmatex">\(H_1: \phi &lt; 0 \implies \rho &lt; 1 \implies \text{Serie estacionaria (2)}\)</span></p>
+</li>
+</ul>
+</li>
+<li>
+<p>Construimos el estadístico t para la significación de <span class="arithmatex">\(\phi\)</span> y luego comparamos con los valores críticos de las tablas D-F.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Láminas 13–14" id="distribuciones-de-d-f">Distribuciones de D-F</h4>
+<!-- sem14/clase19.tex · lámina 13 -->
+<ul>
+<li>
+<p>No existe una única distribución de D-F: dependerá de contra qué estemos comparando la hipótesis nula de existencia de raíz unitaria.</p>
+</li>
+<li>
+<p>Esto básicamente depende de cómo se comportan los datos y por tanto de cómo esté especificado el modelo.</p>
+</li>
+<li>
+<p>En otras palabras, en cada caso debemos pensar que nuestra hipótesis nula es que la serie tiene raíz unitaria y la alternativa puede ser:</p>
+<ol>
+<li>
+<p>Que sea estacionaria pero se mueva en el tiempo en torno a una media distinta de cero.</p>
+</li>
+<li>
+<p>Que sea estacionaria pero tenga una tendencia lineal en el tiempo (creciente o decreciente).</p>
+</li>
+</ol>
+</li>
+</ul>
+<!-- sem14/clase19.tex · lámina 14 -->
+<ul>
+<li>
+<p>D-F distinguen entre dos casos:</p>
+<ol>
+<li>
+<p>Solo constante: bajo la alternativa la serie no tiene raíz unitaria pero tiene una media distinta de cero</p>
+<div class="arithmatex">\[
+y_t = \alpha + \rho y_{t-1} + \epsilon_t
+\]</div>
+</li>
+<li>
+<p>Constante y tendencia lineal: bajo la hipótesis alternativa la serie tiene tendencia pero es lineal en el tiempo</p>
+<div class="arithmatex">\[
+y_t = \alpha + \rho y_{t-1} + \delta t + \epsilon_t
+\]</div>
+</li>
+</ol>
+</li>
+<li>
+<p>En cada caso hay una tabla distinta con valores críticos distintos.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Láminas 15–16" id="valores-criticos-de-las-distribuciones-de-d-f">Valores críticos de las distribuciones de D-F</h4>
+<!-- sem14/clase19.tex · lámina 15 -->
+<ul>
+<li>
+<p>Los valores críticos varían según la hipótesis alternativa contra la que se quiere testear y según el tamaño de la muestra.</p>
+<p><img alt="Valores críticos de las distribuciones de D-F" class="econ-slide-img" src="../../images/slides/sem14_tabla.png" /></p>
+</li>
+<li>
+<p>Para ver cuál es el modelo alternativo que tiene sentido, hay que empezar por mirar los datos.</p>
+</li>
+</ul>
+<!-- sem14/clase19.tex · lámina 16 -->
+<p>Los valores críticos para la prueba de Dickey-Fuller suelen obtenerse a través de simulaciones Monte Carlo, reflejando mejor la distribución real del estadístico bajo la hipótesis nula. Esto implica que los valores críticos se derivan empíricamente y son específicos a la estructura del modelo de la prueba.</p>
+</div>
+<div class="econ-practica" id="practica-4">
+<p class="econ-practica-t"><span>✍️ Practica · Tema 4</span></p>
+<div class="econ-quiz">
+<p class="econ-quiz-q">En Δyₜ = α + φyₜ₋₁ + εₜ, ¿cuál es la hipótesis nula del test de D-F?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>φ = 0, es decir, ρ = 1: hay raíz unitaria.</button>
+<button class="econ-quiz-opt" data-why="Esa es la alternativa.">φ < 0: la serie es estacionaria.</button>
+<button class="econ-quiz-opt" data-why="El test es sobre φ.">α = 0.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 12.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">¿Por qué no se usan los valores críticos de la t de Student?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Bajo H₀ el estadístico no sigue una t ni una normal, ni siquiera en muestras grandes.</button>
+<button class="econ-quiz-opt" data-why="Es de una cola, pero ese no es el motivo.">Porque el test es de dos colas.</button>
+<button class="econ-quiz-opt" data-why="El problema persiste con muestras grandes.">Porque n siempre es pequeño.</button>
+</div>
+<p class="econ-quiz-fb">✅ Láminas 11 y 13.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">¿De qué dependen los valores críticos de D-F?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>De la alternativa (solo constante o constante y tendencia) y del tamaño muestral.</button>
+<button class="econ-quiz-opt" data-why="También del modelo y del tamaño de la muestra.">Solo del nivel de significancia.</button>
+<button class="econ-quiz-opt" data-why="No dependen de σ².">De la varianza de la serie.</button>
+</div>
+<p class="econ-quiz-fb">✅ Láminas 14 y 15.</p>
+</div>
+</div>
+
+<div class="econ-r">
+<p class="econ-r-t">🧪 Practica en R · Dickey-Fuller a mano</p>
+<p>Simula una caminata aleatoria y calcula el estadístico t de φ en la regresión de D-F.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nf">set.seed</span><span class="p">(</span><span class="m">54</span><span class="p">)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="bp">T</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">100</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">y</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cumsum</span><span class="p">(</span><span class="nf">rnorm</span><span class="p">(</span><span class="bp">T</span><span class="p">))</span><span class="w">                    </span><span class="c1"># caminata aleatoria: H0 verdadera</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">dy</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="n">y</span><span class="p">);</span><span class="w"> </span><span class="n">ylag</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="o">-</span><span class="bp">T</span><span class="p">]</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">m</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">dy</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">ylag</span><span class="p">)</span><span class="w">                       </span><span class="c1"># Δy_t = α + φ y_t-1 + ε_t (lámina 12)</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">t_phi</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="n">m</span><span class="p">))[</span><span class="s">"ylag"</span><span class="p">,</span><span class="w"> </span><span class="s">"t value"</span><span class="p">]</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nf">c</span><span class="p">(</span><span class="n">t_phi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t_phi</span><span class="p">,</span><span class="w"> </span><span class="n">critico_DF_5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">-2.89</span><span class="p">,</span><span class="w"> </span><span class="n">critico_normal_5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">-1.645</span><span class="p">)</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1"># DF (solo constante, n = 100): se rechaza H0 solo si t &lt; −2.89</span>
+</code></pre></div>
+<p class="econ-r-reto"><strong>🎯 Reto:</strong> cambia <code>y &lt;- cumsum(rnorm(T))</code> por <code>y &lt;- as.numeric(filter(rnorm(T), 0.5, method = "recursive"))</code>. ¿Se rechaza ahora la raíz unitaria?</p>
+</div>
+<h3 class="econ-tema" data-laminas="Láminas 17–22" data-num="5" id="tema-5">Aplicación: el PIB chileno</h3>
+<p class="econ-tema-q">¿Tiene el PIB chileno una raíz unitaria?</p>
+
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 17" id="el-pib-chileno">El PIB Chileno</h4>
+<!-- sem14/clase19.tex · lámina 17 -->
+<ul>
+<li>
+<p>Queremos saber cuál es el orden de integración del PIB chileno.</p>
+</li>
+<li>
+<p>Comenzamos por una exploración gráfica</p>
+<p><img alt="El PIB Chileno" class="econ-slide-img" src="../../images/slides/sem14_images_azul.png" /></p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 18" id="el-pib-chileno-primera-diferencia">El PIB Chileno - Primera Diferencia</h4>
+<!-- sem14/clase19.tex · lámina 18 -->
+<ul>
+<li>
+<p>Primera diferencia del PIB</p>
+<p><img alt="El PIB Chileno - Primera Diferencia" class="econ-slide-img" src="../../images/slides/dif_pib.png" /></p>
+</li>
+<li>
+<p>¿Qué impresión nos da?</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 19" id="el-pib-chileno-ambas-graficas">El PIB Chileno - Ambas Gráficas</h4>
+<!-- sem14/clase19.tex · lámina 19 -->
+<ul>
+<li>Poniendo ambas gráficas juntas</li>
+</ul>
+<p><img alt="El PIB Chileno - Ambas Gráficas" class="econ-slide-img" src="../../images/slides/dif_nivel_pib.png" /></p>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Láminas 20–21" id="el-pib-chileno-test-de-df">El PIB Chileno - Test de DF</h4>
+<!-- sem14/clase19.tex · lámina 20 -->
+<ul>
+<li>
+<p>Realizamos el test de D-F para ver si se trata de una serie integrada de orden 1</p>
+</li>
+<li>
+<p>Dada nuestra exploración gráfica, correspondería usar como modelo alternativo el que incluye una tendencia temporal</p>
+<div class="arithmatex">\[
+\Delta PIB_t = \alpha + \phi PIB_{t-1} + \delta t +\epsilon_t
+\]</div>
+<p><img alt="El PIB Chileno - Test de DF" class="econ-slide-img" src="../../images/slides/sem14_images_pib.png" /></p>
+</li>
+<li>
+<p>¿Con qué valor crítico comparamos el estadístico t?</p>
+</li>
+</ul>
+<!-- sem14/clase19.tex · lámina 21 -->
+<ul>
+<li>
+<p>Vamos a usar los valores de tabla de DF</p>
+</li>
+<li>
+<p><span class="arithmatex">\(\hat{\phi} = -0.0373029\)</span> y <span class="arithmatex">\(\hat{\sigma_{\phi}}=0.0228403\)</span></p>
+</li>
+<li>
+<p>Como nuestra muestra es de 60, podemos usar los valores críticos de la de 50:</p>
+<ul>
+<li>
+<p>VC al 5%: -3.50</p>
+</li>
+<li>
+<p><span class="arithmatex">\(| -1.63 | &lt; | -3.50 |\)</span></p>
+</li>
+<li>
+<p>No rechazo <span class="arithmatex">\(H_0\)</span></p>
+</li>
+</ul>
+</li>
+<li>
+<p>Evidencia a favor de que el PIB chileno tiene una raíz unitaria: no es una serie estacionaria</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 22" id="conclusiones-y-repaso">Conclusiones y Repaso</h4>
+<!-- sem14/clase19.tex · lámina 22 -->
+<ul>
+<li>
+<p>Cuando trabajamos con series de tiempo debemos comenzar por ver si las series tienen tendencias temporales: determinísticas o estocásticas</p>
+</li>
+<li>
+<p>Si es determinista, agregamos una tendencia:</p>
+<div class="arithmatex">\[
+Y_t = \beta_0 + \beta_1 X_t + \alpha t + u_t
+\]</div>
+</li>
+<li>
+<p>Interpretación de <span class="arithmatex">\(\beta_1\)</span> ahora?</p>
+</li>
+<li>
+<p>Para saber si tiene una tendencia estocástica (raíz unitaria) procedemos a realizar el test de Dickey-Fuller</p>
+</li>
+<li>
+<p>Este test tiene valores críticos específicos y los mismos dependen del modelo alternativo que nos estemos planteando (con o sin tendencia determinística)</p>
+</li>
+<li>
+<p>Para determinar el modelo alternativo comenzamos por una exploración gráfica</p>
+</li>
+<li>
+<p>Si encontramos que la serie tiene una raíz unitaria (no rechazamos <span class="arithmatex">\(H_0\)</span>) vamos a tener que diferenciar la serie y estimar nuestro modelo en diferencias.</p>
+</li>
+</ul>
+</div>
+<div class="econ-practica" id="practica-5">
+<p class="econ-practica-t"><span>✍️ Practica · Tema 5</span></p>
+<div class="econ-quiz">
+<p class="econ-quiz-q">¿Por qué se usa el modelo con tendencia en el test de D-F del PIB?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Porque el gráfico muestra que el PIB crece en el tiempo.</button>
+<button class="econ-quiz-opt" data-why="Depende de lo que muestren los datos.">Porque siempre se usa tendencia.</button>
+<button class="econ-quiz-opt" data-why="La decisión se basa en el nivel de la serie.">Porque la primera diferencia tiene tendencia.</button>
+</div>
+<p class="econ-quiz-fb">✅ Láminas 17 y 20.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">Con t = −1.63 y valor crítico −3.50, ¿qué se concluye?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>No se rechaza H₀: hay evidencia de raíz unitaria y conviene trabajar en diferencias.</button>
+<button class="econ-quiz-opt" data-why="−1.63 no es menor que −3.50.">Se rechaza H₀: el PIB es estacionario.</button>
+<button class="econ-quiz-opt" data-why="Basta comparar con el valor crítico.">No se puede concluir sin el valor-p.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 21.</p>
+</div>
+</div>
+
+<div class="econ-r">
+<p class="econ-r-t">🧪 Practica en R · El test del PIB chileno</p>
+<p>Reproduce el cálculo del estadístico t de la lámina 21 y compáralo con el valor crítico de D-F.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># El test de D-F del PIB chileno (láminas 20 y 21)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">phi_hat</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">-0.0373029</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">se_phi</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">0.0228403</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">t_phi</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">phi_hat</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">se_phi</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nf">c</span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t_phi</span><span class="p">,</span><span class="w"> </span><span class="n">critico_DF_tendencia_n50</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">-3.50</span><span class="p">)</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">t_phi</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">-3.50</span><span class="w">          </span><span class="c1"># ¿se rechaza la raíz unitaria al 5%?</span>
+</code></pre></div>
+<p class="econ-r-reto"><strong>🎯 Reto:</strong> ¿qué valor de φ̂ (con el mismo error estándar) haría rechazar la raíz unitaria al 5%?</p>
+</div>
+<hr />
+<div class="admonition abstract">
+<p class="admonition-title">🧠 Ideas clave</p>
+<ul>
+<li>Si <span class="arithmatex">\(\rho = 1\)</span>, la serie es una <strong>caminata aleatoria</strong>: tiene raíz unitaria y no es estacionaria. Su primera diferencia sí lo es.</li>
+<li>Una <strong>tendencia determinística</strong> se controla agregando <span class="arithmatex">\(t\)</span> al modelo.</li>
+<li>Regresar dos series con raíz unitaria produce <strong>regresiones espurias</strong>; se corrige estimando <strong>en diferencias</strong>.</li>
+<li>El <strong>test de Dickey-Fuller</strong> contrasta <span class="arithmatex">\(H_0: \phi = 0\)</span> en <span class="arithmatex">\(\Delta y_t = \alpha + \phi y_{t-1} + \varepsilon_t\)</span> con valores críticos propios, que dependen del modelo alternativo y de <span class="arithmatex">\(n\)</span>.</li>
+</ul>
+</div>
+<h2 id="autoevaluacion">✅ Autoevaluación</h2>
+<div class="econ-quiz">
+<p class="econ-quiz-q">El salario y la productividad tienen raíz unitaria. ¿Qué modelo conviene estimar?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Δsalarioₜ = β₀ + β₁Δproductividadₜ + uₜ</button>
+<button class="econ-quiz-opt" data-why="Los errores robustos no corrigen la regresión espuria.">salarioₜ = β₀ + β₁productividadₜ + uₜ, con errores robustos.</button>
+<button class="econ-quiz-opt" data-why="Más datos no eliminan el problema.">salarioₜ = β₀ + β₁productividadₜ + uₜ, con más datos.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 10.</p>
+</div>
+
+<div class="econ-quiz">
+<p class="econ-quiz-q">En el test de D-F (constante y tendencia, n = 50), t = −4.1. ¿Qué concluyes al 5%?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Se rechaza la raíz unitaria: −4.1 < −3.50, la serie es estacionaria en torno a una tendencia.</button>
+<button class="econ-quiz-opt" data-why="La regla es rechazar si t es menor que el valor crítico de D-F.">No se rechaza, porque |−4.1| > 1.96.</button>
+<button class="econ-quiz-opt" data-why="Bajo H₀ el estadístico no es normal.">Hay que usar la normal.</button>
+</div>
+<p class="econ-quiz-fb">✅ Láminas 15 y 21.</p>
+</div>
+
+<div class="econ-quiz">
+<p class="econ-quiz-q">Una serie con raíz unitaria graficada en el tiempo puede parecer que tiene tendencia. ¿Cómo se llama esto?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Tendencia estocástica.</button>
+<button class="econ-quiz-opt" data-why="Esa depende solo de t y es predecible.">Tendencia determinística.</button>
+<button class="econ-quiz-opt" data-why="La estacionalidad es periódica.">Estacionalidad.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 4.</p>
+</div>
+
+<h2 id="para-repasar">📚 Para repasar</h2>
+<ul>
+<li><strong>Wooldridge</strong>, capítulos 10, 11 y 18 (tendencias, procesos persistentes y raíces unitarias).</li>
+<li>Repasa también la <a href="../clase13/">Clase 13</a>: autocorrelación, estacionariedad, AR y MA.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hizocar" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.top", "navigation.tabs", "content.code.annotate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/econ.js"></script>
+      
+        <script src="../../javascripts/casos.js"></script>
+      
+        <script src="../../javascripts/casos2.js"></script>
+      
+        <script src="../../javascripts/r-run.js"></script>
+      
+        <script src="../../javascripts/practica-banco.js"></script>
+      
+        <script src="../../javascripts/practica-banco2.js"></script>
+      
+        <script src="../../javascripts/practica-banco3.js"></script>
+      
+        <script src="../../javascripts/practica2.js"></script>
+      
+        <script src="../../javascripts/practica2-extra.js"></script>
+      
+        <script src="../../javascripts/practica3-comentes.js"></script>
+      
+        <script src="../../javascripts/practica3.js"></script>
+      
+        <script src="../../javascripts/cuentas.js"></script>
+      
+        <script src="../../javascripts/admin.js"></script>
+      
+        <script src="../../javascripts/notas.js"></script>
+      
+        <script src="../../javascripts/quiz.js"></script>
+      
+        <script src="../../javascripts/evaluaciones.js"></script>
+      
+        <script src="../../javascripts/practica.js"></script>
+      
+    
+  </body>
+</html>

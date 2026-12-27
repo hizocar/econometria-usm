@@ -1,0 +1,3697 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="ICS-294 - Econometría (USM) · Trimestre 3, 2026">
+      
+      
+        <meta name="author" content="Sebastian Azocar">
+      
+      
+        <link rel="canonical" href="https://hizocar.github.io/econometria-usm/clases/clase13/">
+      
+      
+        <link rel="prev" href="../clase12/">
+      
+      
+        <link rel="next" href="../clase14/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/usm_favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Clase 13 · Multicolinealidad, autocorrelación y series de tiempo - Econometría ICS-294</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/practica.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/computer-modern@0.1.2/cmu-serif.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/evaluaciones.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#clase-13-multicolinealidad-autocorrelacion-e-introduccion-a-series-de-tiempo" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Econometría ICS-294" class="md-header__button md-logo" aria-label="Econometría ICS-294" data-md-component="logo">
+      
+  <img src="../../images/usm_shield.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Econometría ICS-294
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Clase 13 · Multicolinealidad, autocorrelación y series de tiempo
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../programa/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Programa
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../calendario/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Calendario
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../clases/" class="md-tabs__link">
+          
+  
+  
+  Clases
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../quiz/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  📝 Quiz
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../practica/" class="md-tabs__link">
+          
+  
+  
+  🎮 Práctica
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ayudantias/" class="md-tabs__link">
+          
+  
+  
+  Ayudantías
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../evaluaciones/" class="md-tabs__link">
+          
+  
+  
+  📄 Evaluaciones
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Econometría ICS-294" class="md-nav__button md-logo" aria-label="Econometría ICS-294" data-md-component="logo">
+      
+  <img src="../../images/usm_shield.png" alt="logo">
+
+    </a>
+    Econometría ICS-294
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../calendario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calendario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Clases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🏫 Clases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 1 · Introducción y repaso de estadística
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 2 · Regresión lineal simple
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 3 · Causalidad y variable omitida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 4 · Regresión lineal múltiple
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 5 · Propiedades estadísticas del estimador MCO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 6 · Interpretación: logaritmos, cuadráticas e interacciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 7 · Inferencia sobre un parámetro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 8 · Inferencia sobre un conjunto de parámetros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 9 · El test F
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 10 · Propiedades asintóticas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 11 · Variables binarias, Chow y MPL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 12 · Heterocedasticidad y variables instrumentales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 13 · Multicolinealidad, autocorrelación y series de tiempo
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 13 · Multicolinealidad, autocorrelación y series de tiempo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objetivos-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Objetivos de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agenda-de-la-catedra-3-horas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗓️ Agenda de la cátedra (3 horas)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multicolinealidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 1 · Multicolinealidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 1 · Multicolinealidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tema-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 1 · Multicolinealidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 1 · Multicolinealidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supuesto-de-no-multicolinealidad-en-mcrl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supuesto de No Multicolinealidad en MCRL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#efectos-de-la-multicolinealidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Efectos de la Multicolinealidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deteccion-de-la-multicolinealidad-matriz-de-correlacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detección de la Multicolinealidad: Matriz de Correlación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deteccion-de-la-multicolinealidad-factor-de-inflacion-de-la-varianza-vif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detección de la Multicolinealidad: Factor de Inflación de la Varianza (VIF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recomendaciones-para-mitigar-la-multicolinealidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recomendaciones para Mitigar la Multicolinealidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conclusiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusiones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencia-de-los-errores-en-series-de-tiempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 2 · Dependencia de los errores en series de tiempo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 2 · Dependencia de los errores en series de tiempo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tema-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 2 · Autocorrelación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 2 · Autocorrelación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#series-de-tiempo-los-datos-estan-ordenados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Series de tiempo: los datos están ordenados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-modelo-lineal-clasico-supuestos-dependencia-de-los-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El modelo lineal clásico-supuestos: Dependencia de los errores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observaciones-no-independientes-errores-correlacionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observaciones no independientes - errores correlacionados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependencia-de-los-errores-y-autocorrelacion-serial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencia de los errores y autocorrelación serial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-problema-nos-trae" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué problema nos trae?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tema-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 3 · Newey-West
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 3 · Newey-West">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estimacion-por-mco-con-errores-robustos-a-la-autocorrelacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estimación por MCO con errores robustos a la autocorrelación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#errores-robustos-de-newey-y-west" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errores Robustos de Newey y West
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion-a-las-series-de-tiempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 3 · Introducción a las series de tiempo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 3 · Introducción a las series de tiempo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tema-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 4 · Componentes y procesos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 4 · Componentes y procesos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-es-una-serie-de-tiempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es una Serie de Tiempo?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-modelos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de Modelos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#componentes-clasicos-de-una-serie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Componentes Clásicos de una Serie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#componentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Componentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-ventas-mensuales-de-helados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo: Ventas Mensuales de Helados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proceso-estocastico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proceso Estocástico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tema-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 5 · Estacionariedad, AR y MA
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 5 · Estacionariedad, AR y MA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estacionariedad-y-autocorrelacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estacionariedad y Autocorrelación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ruido-blanco" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ruido Blanco
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelo-autorregresivo-arp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelo Autorregresivo AR(p)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelo-de-media-movil-maq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelo de Media Móvil MA(q)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#correlograma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correlograma
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#para-la-proxima-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Para la próxima clase
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clase14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clase 14 · Raíz unitaria y test de Dickey-Fuller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quiz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 Quiz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎮 Práctica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    🎮 Práctica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primer bloque · Clases 1 a 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practica/bloque2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segundo bloque · Clases 6 a 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practica/bloque3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tercer bloque · Clases 10 a 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayudantías
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ayudantías
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📘 Ayudantías
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/ayudantia1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayudantía 1 · Repaso de estadística
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/ayudantia4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayudantía 4 · La inversa de XᵀX por cofactores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/ayudantia-clases6y7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayudantía · Clases 6 y 7: interpretación e inferencia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/repaso-clases4a9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problemas de desarrollo · Clases 4 a 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/ayudantia11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayudantía 11 · Variables binarias y MPL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ayudantias/ayudantia12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayudantía 12 · Test de White y errores robustos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📄 Evaluaciones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    📄 Evaluaciones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📄 Evaluaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/notas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎓 Mis notas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/certamen1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certamen 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/control1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/control2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/certamen2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certamen 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/trabajo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📊 Trabajo práctico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluaciones/taller1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Taller 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objetivos-de-la-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Objetivos de la sesión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agenda-de-la-catedra-3-horas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗓️ Agenda de la cátedra (3 horas)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multicolinealidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 1 · Multicolinealidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 1 · Multicolinealidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tema-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 1 · Multicolinealidad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 1 · Multicolinealidad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supuesto-de-no-multicolinealidad-en-mcrl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supuesto de No Multicolinealidad en MCRL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#efectos-de-la-multicolinealidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Efectos de la Multicolinealidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deteccion-de-la-multicolinealidad-matriz-de-correlacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detección de la Multicolinealidad: Matriz de Correlación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deteccion-de-la-multicolinealidad-factor-de-inflacion-de-la-varianza-vif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detección de la Multicolinealidad: Factor de Inflación de la Varianza (VIF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recomendaciones-para-mitigar-la-multicolinealidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recomendaciones para Mitigar la Multicolinealidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conclusiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusiones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencia-de-los-errores-en-series-de-tiempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 2 · Dependencia de los errores en series de tiempo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 2 · Dependencia de los errores en series de tiempo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tema-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 2 · Autocorrelación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 2 · Autocorrelación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#series-de-tiempo-los-datos-estan-ordenados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Series de tiempo: los datos están ordenados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-modelo-lineal-clasico-supuestos-dependencia-de-los-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El modelo lineal clásico-supuestos: Dependencia de los errores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observaciones-no-independientes-errores-correlacionados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observaciones no independientes - errores correlacionados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependencia-de-los-errores-y-autocorrelacion-serial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencia de los errores y autocorrelación serial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#que-problema-nos-trae" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué problema nos trae?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tema-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 3 · Newey-West
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 3 · Newey-West">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estimacion-por-mco-con-errores-robustos-a-la-autocorrelacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estimación por MCO con errores robustos a la autocorrelación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#errores-robustos-de-newey-y-west" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errores Robustos de Newey y West
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion-a-las-series-de-tiempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 3 · Introducción a las series de tiempo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parte 3 · Introducción a las series de tiempo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tema-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 4 · Componentes y procesos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 4 · Componentes y procesos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-es-una-serie-de-tiempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es una Serie de Tiempo?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-modelos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de Modelos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#componentes-clasicos-de-una-serie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Componentes Clásicos de una Serie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#componentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Componentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-ventas-mensuales-de-helados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo: Ventas Mensuales de Helados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proceso-estocastico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proceso Estocástico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tema-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tema 5 · Estacionariedad, AR y MA
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tema 5 · Estacionariedad, AR y MA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estacionariedad-y-autocorrelacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estacionariedad y Autocorrelación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ruido-blanco" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ruido Blanco
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelo-autorregresivo-arp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelo Autorregresivo AR(p)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelo-de-media-movil-maq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelo de Media Móvil MA(q)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#correlograma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correlograma
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autoevaluacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Autoevaluación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#para-la-proxima-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 Para la próxima clase
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- ARCHIVO GENERADO por tools/clases.py a partir de las diapositivas oficiales. No editar a mano: modifica tools/clases.py o el .tex y vuelve a generar. -->
+
+<h1 id="clase-13-multicolinealidad-autocorrelacion-e-introduccion-a-series-de-tiempo">Clase 13 · Multicolinealidad, autocorrelación e introducción a series de tiempo</h1>
+<div class="usm-session-meta">
+<span>📅 Fecha por confirmar (el viernes 8 de enero no hay clases)</span>
+<span class="usm-tag-gold">Semana 13 · Multicolinealidad, errores correlacionados y series de tiempo</span>
+</div>
+
+<div class="admonition info">
+<p class="admonition-title">Contenido oficial de la semana</p>
+<p>Esta página reproduce <strong>íntegras y en orden</strong> las diapositivas de la cátedra: <code>sem13/clase16.tex</code> (Parte 1),
+<code>sem14/clase17.tex</code> (Parte 2) y <code>sem14/clase18.tex</code> (Parte 3). Los bloques <strong>Interactivo</strong> y las preguntas
+son material adicional para estudiar.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Cómo estudiar esta página</p>
+<p>La clase está ordenada en <strong>5 temas</strong>. Cada tema parte con una <strong>pregunta guía</strong>, sigue con las láminas
+y los simuladores, y termina con <strong>✍️ preguntas de selección múltiple</strong> (cada alternativa incorrecta explica
+por qué no lo es) y un <strong>🧪 ejercicio de R</strong> que puedes editar y ejecutar aquí mismo, sin instalar nada.
+Los 5 ejercicios de R en un solo archivo: <a href="../../r/clase13.R">📥 clase13.R</a>.</p>
+</div>
+<h2 id="objetivos-de-la-sesion">🎯 Objetivos de la sesión</h2>
+<ul>
+<li>Reconocer la <strong>multicolinealidad</strong>, sus efectos sobre los errores estándar y detectarla con la matriz de correlación y el <strong>VIF</strong>.</li>
+<li>Entender qué pasa con MCO cuando los <strong>errores están correlacionados</strong> (autocorrelación serial).</li>
+<li>Corregir la inferencia con <strong>errores robustos HAC de Newey-West</strong>.</li>
+<li>Conocer los conceptos básicos de <strong>series de tiempo</strong>: componentes, proceso estocástico, estacionariedad, ruido blanco, AR y MA.</li>
+</ul>
+<h2 id="agenda-de-la-catedra-3-horas">🗓️ Agenda de la cátedra (3 horas)</h2>
+<p>La fecha se confirmará porque el viernes de la semana no hay clases. Haz clic en un tema para ir directo a él.</p>
+<ol class="econ-ruta">
+<li><span class="econ-ruta-h">18:40</span><a class="econ-ruta-a" href="#tema-1"><span class="econ-ruta-n">1</span><span class="econ-ruta-t">Multicolinealidad: efectos, detección y qué hacer</span><span class="econ-ruta-l">Parte 1 · láminas 1–7 · ✍️ 3 preguntas · 🧪 R</span></a></li>
+<li><span class="econ-ruta-h">19:10</span><a class="econ-ruta-a" href="#tema-2"><span class="econ-ruta-n">2</span><span class="econ-ruta-t">Errores correlacionados y autocorrelación serial</span><span class="econ-ruta-l">Parte 2 · láminas 1–5 · ✍️ 3 preguntas · 🧪 R</span></a></li>
+<li><span class="econ-ruta-h">19:35</span><a class="econ-ruta-a" href="#tema-3"><span class="econ-ruta-n">3</span><span class="econ-ruta-t">Errores robustos HAC de Newey-West</span><span class="econ-ruta-l">Parte 2 · láminas 6–7 · ✍️ 2 preguntas · 🧪 R</span></a></li>
+<li class="is-break"><span class="econ-ruta-h">20:00</span><span class="econ-ruta-t">☕ Receso</span></li>
+<li><span class="econ-ruta-h">20:15</span><a class="econ-ruta-a" href="#tema-4"><span class="econ-ruta-n">4</span><span class="econ-ruta-t">Series de tiempo: componentes y procesos estocásticos</span><span class="econ-ruta-l">Parte 3 · láminas 1–8 · ✍️ 2 preguntas · 🧪 R</span></a></li>
+<li><span class="econ-ruta-h">20:45</span><a class="econ-ruta-a" href="#tema-5"><span class="econ-ruta-n">5</span><span class="econ-ruta-t">Estacionariedad, ruido blanco, AR y MA</span><span class="econ-ruta-l">Parte 3 · láminas 9–13 · ✍️ 3 preguntas · 🧪 R</span></a></li>
+<li class="is-break"><span class="econ-ruta-h">21:15</span><span class="econ-ruta-t">✅ Ideas clave, autoevaluación y cierre</span></li>
+</ol>
+
+<h2 class="econ-parte" data-eyebrow="Parte 1 · Cátedra" id="multicolinealidad">Multicolinealidad</h2>
+<p class="econ-source">📄 Diapositivas: <code>sem13/clase16.tex</code> · 7 láminas</p>
+
+<h3 class="econ-tema" data-laminas="Parte 1 · láminas 1–7" data-num="1" id="tema-1">Multicolinealidad: efectos, detección y qué hacer</h3>
+<p class="econ-tema-q">¿Qué pasa cuando las variables explicativas se parecen demasiado?</p>
+
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 1" id="introduccion">Introducción</h4>
+<!-- sem13/clase16.tex · lámina 1 -->
+<ul>
+<li>
+<p>La multicolinealidad ocurre cuando dos o más variables explicativas en un modelo de regresión están altamente correlacionadas.</p>
+</li>
+<li>
+<p>Esto viola uno de los supuestos del modelo clásico de regresión lineal (MCRL).</p>
+</li>
+<li>
+<p>Puede afectar la interpretabilidad y precisión de los coeficientes estimados.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 2" id="supuesto-de-no-multicolinealidad-en-mcrl">Supuesto de No Multicolinealidad en MCRL</h4>
+<!-- sem13/clase16.tex · lámina 2 -->
+<ul>
+<li>
+<p>En el MCRL, se asume que no hay multicolinealidad perfecta entre las variables explicativas.</p>
+</li>
+<li>
+<p>Cuando las variables están altamente correlacionadas, el modelo es incapaz de distinguir los efectos individuales de cada variable.</p>
+</li>
+<li>
+<p>Esto afecta la estimación de los coeficientes y la estabilidad de los resultados.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 3" id="efectos-de-la-multicolinealidad">Efectos de la Multicolinealidad</h4>
+<!-- sem13/clase16.tex · lámina 3 -->
+<ul>
+<li>
+<p><strong>Inflación de los errores estándar:</strong> los coeficientes se estiman con menor precisión, aumentando los errores estándar.</p>
+</li>
+<li>
+<p><strong>Coeficientes no significativos:</strong> aunque las variables sean relevantes, la multicolinealidad puede hacer que no sean estadísticamente significativas.</p>
+</li>
+<li>
+<p><strong>Inestabilidad de los coeficientes:</strong> pequeñas variaciones en los datos pueden causar grandes cambios en los coeficientes estimados.</p>
+</li>
+<li>
+<p><strong>Dificultad en la interpretación:</strong> dificulta la interpretación individual de los coeficientes, ya que sus efectos están interrelacionados.</p>
+</li>
+</ul>
+</div>
+<div class="econ-widget" data-widget="multicolinealidad"></div>
+
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 4" id="deteccion-de-la-multicolinealidad-matriz-de-correlacion">Detección de la Multicolinealidad: Matriz de Correlación</h4>
+<!-- sem13/clase16.tex · lámina 4 -->
+<ul>
+<li>
+<p>La <strong>matriz de correlación</strong> de las variables explicativas permite identificar posibles relaciones lineales fuertes entre pares de variables.</p>
+</li>
+<li>
+<p>Valores de correlación cercanos a <span class="arithmatex">\(\pm 1\)</span> entre dos variables indican una posible multicolinealidad.</p>
+</li>
+<li>
+<p>Sin embargo, una matriz de correlación solo detecta colinealidad entre pares de variables, no entre combinaciones lineales de múltiples variables.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 5" id="deteccion-de-la-multicolinealidad-factor-de-inflacion-de-la-varianza-vif">Detección de la Multicolinealidad: Factor de Inflación de la Varianza (VIF)</h4>
+<!-- sem13/clase16.tex · lámina 5 -->
+<ul>
+<li>
+<p>El <strong>Factor de Inflación de la Varianza</strong> (VIF) mide cuánto aumenta la varianza de un coeficiente debido a la multicolinealidad.</p>
+</li>
+<li>
+<p>Para una variable <span class="arithmatex">\(X_j\)</span>, el VIF se define como:</p>
+<div class="arithmatex">\[
+\text{VIF}(X_j) = \frac{1}{1 - R_j^2}
+\]</div>
+<p>donde <span class="arithmatex">\(R_j^2\)</span> es el coeficiente de determinación de la regresión de <span class="arithmatex">\(X_j\)</span> sobre las otras variables explicativas.</p>
+</li>
+<li>
+<p>Un <span class="arithmatex">\(VIF &gt; 10\)</span> indica alta multicolinealidad.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 6" id="recomendaciones-para-mitigar-la-multicolinealidad">Recomendaciones para Mitigar la Multicolinealidad</h4>
+<!-- sem13/clase16.tex · lámina 6 -->
+<ul>
+<li>
+<p><strong>Eliminar variables altamente correlacionadas:</strong> considera remover una de las variables que presenta alta correlación con otra.</p>
+</li>
+<li>
+<p><strong>Transformar las variables:</strong> en algunos casos, la transformación de variables (logaritmos, diferencias) puede reducir la colinealidad.</p>
+</li>
+<li>
+<p><strong>Utilizar métodos de regularización:</strong> técnicas como la <em>regresión Ridge</em> o <em>Lasso</em> pueden ser útiles para reducir la multicolinealidad.</p>
+</li>
+<li>
+<p><strong>Aumentar el tamaño de la muestra:</strong> si es posible, más datos pueden ayudar a disminuir el efecto de la multicolinealidad.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 7" id="conclusiones">Conclusiones</h4>
+<!-- sem13/clase16.tex · lámina 7 -->
+<ul>
+<li>
+<p>La multicolinealidad no afecta la validez del modelo en términos de predicción, pero sí afecta la interpretación y estabilidad de los coeficientes.</p>
+</li>
+<li>
+<p>Es importante evaluar la presencia de multicolinealidad al construir modelos de regresión.</p>
+</li>
+<li>
+<p>Utilizar métodos estadísticos y técnicas de mitigación permite reducir su impacto y mejorar la calidad del modelo.</p>
+</li>
+</ul>
+</div>
+<div class="econ-practica" id="practica-1">
+<p class="econ-practica-t"><span>✍️ Practica · Tema 1</span></p>
+<div class="econ-quiz">
+<p class="econ-quiz-q">Con multicolinealidad alta (pero no perfecta), ¿qué le pasa a β̂ de MCO?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Sigue siendo insesgado, pero sus errores estándar aumentan.</button>
+<button class="econ-quiz-opt" data-why="La multicolinealidad imperfecta no rompe ningún supuesto de insesgamiento.">Queda sesgado.</button>
+<button class="econ-quiz-opt" data-why="Eso solo ocurre con multicolinealidad perfecta.">No se puede calcular.</button>
+</div>
+<p class="econ-quiz-fb">✅ Láminas 2 y 3.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">Si la regresión de x₃ sobre las demás x tiene R² = 0.95, ¿cuánto vale el VIF de x₃?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>20</button>
+<button class="econ-quiz-opt" data-why="VIF = 1/(1 − R²ⱼ), no R²ⱼ.">0.95</button>
+<button class="econ-quiz-opt" data-why="Es 1/(1 − 0.95) = 1/0.05.">1.05</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 5: VIF > 10 indica multicolinealidad alta.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">¿Por qué la matriz de correlación puede no detectar la multicolinealidad?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Solo mira pares de variables, no combinaciones lineales de varias.</button>
+<button class="econ-quiz-opt" data-why="Sirve con muchas variables, pero de a pares.">Porque solo sirve con dos variables.</button>
+<button class="econ-quiz-opt" data-why="No: puede haber correlaciones altas entre pares.">Porque las correlaciones siempre son bajas.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 4.</p>
+</div>
+</div>
+
+<div class="econ-r">
+<p class="econ-r-t">🧪 Practica en R · El VIF a mano</p>
+<p>Simula dos regresores muy correlacionados y calcula el VIF con la regresión auxiliar.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">set.seed</span><span class="p">(</span><span class="m">41</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">n</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">200</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">x1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">x2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">0.95</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">0.95</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w">    </span><span class="c1"># x2 muy parecida a x1</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">y</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">m</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">x1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x2</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nf">summary</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="o">$</span><span class="n">coefficients</span><span class="w">                          </span><span class="c1"># errores estándar grandes</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nf">cor</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">x2</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># VIF de x1: 1 / (1 − R²) de la regresión de x1 sobre las demás x (lámina 5)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">R2_1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="nf">lm</span><span class="p">(</span><span class="n">x1</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">x2</span><span class="p">))</span><span class="o">$</span><span class="n">r.squared</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nf">c</span><span class="p">(</span><span class="n">R2_1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R2_1</span><span class="p">,</span><span class="w"> </span><span class="n">VIF_x1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">R2_1</span><span class="p">))</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nf">summary</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="o">$</span><span class="n">fstatistic</span><span class="w">                            </span><span class="c1"># pero el conjunto sí explica y</span>
+</code></pre></div>
+<p class="econ-r-reto"><strong>🎯 Reto:</strong> cambia <code>0.95</code> por <code>0.3</code> en las dos apariciones. ¿Qué pasa con el VIF y con los errores estándar?</p>
+</div>
+<h2 class="econ-parte" data-eyebrow="Parte 2 · Cátedra" id="dependencia-de-los-errores-en-series-de-tiempo">Dependencia de los errores en series de tiempo</h2>
+<p class="econ-source">📄 Diapositivas: <code>sem14/clase17.tex</code> · 7 láminas</p>
+
+<h3 class="econ-tema" data-laminas="Parte 2 · láminas 1–5" data-num="2" id="tema-2">Errores correlacionados y autocorrelación serial</h3>
+<p class="econ-tema-q">¿Qué se rompe si las observaciones no son independientes?</p>
+
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 1" id="series-de-tiempo-los-datos-estan-ordenados">Series de tiempo: los datos están ordenados</h4>
+<!-- sem14/clase17.tex · lámina 1 -->
+<ul>
+<li>
+<p>Las series de tiempo tienen una diferencia grande con los datos de corte transversal: los datos están ordenados.</p>
+</li>
+<li>
+<p>Esto genera varias particularidades que hace que haya que tener <strong>CUIDADO</strong> a la hora de estimar esos modelos por MCO e interpretarlos como causales.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 2" id="el-modelo-lineal-clasico-supuestos-dependencia-de-los-errores">El modelo lineal clásico-supuestos: Dependencia de los errores</h4>
+<!-- sem14/clase17.tex · lámina 2 -->
+<ul>
+<li>
+<p>El teorema de Gauss-Markov especifica que MCO es MELI cuando:</p>
+<ul>
+<li>
+<p>Linealidad de los parámetros</p>
+</li>
+<li>
+<p>Muestreo aleatorio</p>
+</li>
+<li>
+<p>Colinealidad imperfecta</p>
+</li>
+<li>
+<p>Media condicional cero <span class="arithmatex">\(E[u|X]=0\)</span></p>
+</li>
+<li>
+<p>Homoscedasticidad</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Pero, ¿qué pasa si se viola el segundo supuesto? ¿Qué pasa si las observaciones no son iid? ¿Si no son independientes? Violación de muestreo aleatorio.</p>
+</li>
+<li>
+<p>Esta clase vamos a ver qué implicaciones tiene esto en nuestras estimaciones por MCO y cómo se puede detectar.</p>
+</li>
+<li>
+<p>Nos vamos a enfocar en series de tiempo.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 3" id="observaciones-no-independientes-errores-correlacionados">Observaciones no independientes - errores correlacionados</h4>
+<!-- sem14/clase17.tex · lámina 3 -->
+<ul>
+<li>
+<p>Efecto de no tener observaciones iid: errores correlacionados</p>
+</li>
+<li>
+<p>Errores correlacionados: el término de error de una observación está correlacionado con el término de error de otra</p>
+<ul>
+<li><span class="arithmatex">\(COV(u_i, u_j) \neq 0 \quad \forall i \neq j\)</span></li>
+</ul>
+</li>
+<li>
+<p>Dependiendo de la estructura de los datos esta dependencia tendrá distinto nombre e interpretación:</p>
+<ul>
+<li>
+<p>Series de tiempo: hablamos de autocorrelación serial</p>
+<ul>
+<li>El error que cometemos al explicar la relación entre desempleo e inflación en 2017 estará relacionado con el error que cometemos explicando esta relación en 2018 <span class="arithmatex">\(Cov(u_t, u_{t-1}) \neq 0\)</span>.</li>
+</ul>
+</li>
+<li>
+<p>Sección cruzada: hablamos de correlación espacial</p>
+<ul>
+<li>El error que cometemos explicando el resultado de un niño en una clase está relacionado con el error que cometemos explicando el resultado de otro niño de esa misma clase (efecto del maestro).</li>
+</ul>
+</li>
+<li>
+<p>Panel: Pueden ocurrir ambas, típicamente pensamos que los errores de la misma observación en el tiempo están correlacionados: <span class="arithmatex">\(Cov(u_{it}, u_{it-1}) \neq 0\)</span></p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 4" id="dependencia-de-los-errores-y-autocorrelacion-serial">Dependencia de los errores y autocorrelación serial</h4>
+<!-- sem14/clase17.tex · lámina 4 -->
+<ul>
+<li>
+<p>Bajo los supuestos clásicos MCO:</p>
+<div class="arithmatex">\[
+\Sigma = E(UU') =
+\begin{pmatrix}
+\sigma^2 &amp; 0 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; \sigma^2 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; 0 &amp; \sigma^2 &amp; \cdots &amp; 0 \\
+\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+0 &amp; 0 &amp; 0 &amp; \cdots &amp; \sigma^2
+\end{pmatrix}
+\]</div>
+</li>
+<li>
+<p>Con heteroscedasticidad y sin dependencia:</p>
+<div class="arithmatex">\[
+\Sigma = E(UU') =
+\begin{pmatrix}
+\sigma^2_1 &amp; 0 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; \sigma^2_2 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; 0 &amp; \sigma^2_3 &amp; \cdots &amp; 0 \\
+\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+0 &amp; 0 &amp; 0 &amp; \cdots &amp; \sigma^2_T
+\end{pmatrix}
+\]</div>
+</li>
+<li>
+<p>Con homoscedasticidad y dependencia de los errores:</p>
+<div class="arithmatex">\[
+\Sigma = E(UU') =
+\begin{pmatrix}
+\sigma^2 &amp; \sigma^2 \rho_{1,2} &amp; \sigma^2 \rho_{1,3} &amp; \cdots &amp; \sigma^2 \rho_{1,T} \\
+\sigma^2 \rho_{2,1} &amp; \sigma^2 &amp; \sigma^2 \rho_{2,3} &amp; \cdots &amp; \sigma^2 \rho_{2,T} \\
+\sigma^2 \rho_{3,1} &amp; \sigma^2 \rho_{3,2} &amp; \sigma^2 &amp; \cdots &amp; \sigma^2 \rho_{3,T} \\
+\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+\sigma^2 \rho_{T,1} &amp; \sigma^2 \rho_{T,2} &amp; \sigma^2 \rho_{T,3} &amp; \cdots &amp; \sigma^2
+\end{pmatrix}
+\]</div>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 5" id="que-problema-nos-trae">¿Qué problema nos trae?</h4>
+<!-- sem14/clase17.tex · lámina 5 -->
+<ul>
+<li>
+<p>La correlación de los errores nos trae un problema a la hora de estimar la varianza.</p>
+</li>
+<li>
+<p>La estimación puntual por MCO NO se ve afectada: el estimador sigue siendo insesgado.</p>
+</li>
+<li>
+<p>Repasamos: ¿Cuál es el problema de estimar la varianza con sesgo?</p>
+<ul>
+<li>
+<p>Errores estándar no válidos <span class="arithmatex">\(\rightarrow\)</span> Pruebas t no válidas.</p>
+</li>
+<li>
+<p>¿Cómo sabemos entonces con certeza si nuestra estimación es estadísticamente cero o no?</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Vamos a tener un problema de <strong>EFICIENCIA</strong> (precisión) pero <strong>NO DE SESGO</strong> de los estimadores.</p>
+</li>
+</ul>
+</div>
+<div class="econ-practica" id="practica-2">
+<p class="econ-practica-t"><span>✍️ Practica · Tema 2</span></p>
+<div class="econ-quiz">
+<p class="econ-quiz-q">En series de tiempo, ¿qué supuesto de Gauss-Markov se viola cuando Cov(uₜ, uₜ₋₁) ≠ 0?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>El de muestreo aleatorio (observaciones independientes).</button>
+<button class="econ-quiz-opt" data-why="Ese supuesto se refiere a las x, no a los errores.">El de colinealidad imperfecta.</button>
+<button class="econ-quiz-opt" data-why="El modelo puede seguir siendo lineal.">El de linealidad en los parámetros.</button>
+</div>
+<p class="econ-quiz-fb">✅ Láminas 2 y 3.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">Con errores autocorrelacionados (y x exógenas), ¿qué le pasa a β̂ de MCO?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Sigue insesgado, pero sus errores estándar usuales no son válidos.</button>
+<button class="econ-quiz-opt" data-why="La lámina 5 dice explícitamente que no hay sesgo.">Queda sesgado.</button>
+<button class="econ-quiz-opt" data-why="Los errores estándar usuales están sesgados.">Nada: los tests t siguen siendo válidos.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 5: problema de eficiencia, no de sesgo.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">Con homocedasticidad y dependencia, ¿cómo es la matriz Σ = E(UU′)?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Tiene σ² en la diagonal y términos σ²ρᵢⱼ fuera de ella.</button>
+<button class="econ-quiz-opt" data-why="Ese es el caso clásico, sin dependencia.">Es diagonal con σ² constante.</button>
+<button class="econ-quiz-opt" data-why="Ese es el caso con heterocedasticidad y sin dependencia.">Es diagonal con σ²ᵢ distintos.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 4.</p>
+</div>
+</div>
+
+<div class="econ-r">
+<p class="econ-r-t">🧪 Practica en R · Residuos que se arrastran</p>
+<p>Simula una regresión con error AR(1) y mira cómo los residuos consecutivos se parecen.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nf">set.seed</span><span class="p">(</span><span class="m">42</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="bp">T</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">200</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">e</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="bp">T</span><span class="p">);</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">numeric</span><span class="p">(</span><span class="bp">T</span><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="m">2</span><span class="o">:</span><span class="bp">T</span><span class="p">)</span><span class="w"> </span><span class="n">u</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">0.8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">u</span><span class="p">[</span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="w">     </span><span class="c1"># error AR(1): Cov(u_t, u_t-1) ≠ 0</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cumsum</span><span class="p">(</span><span class="nf">rnorm</span><span class="p">(</span><span class="bp">T</span><span class="p">,</span><span class="w"> </span><span class="n">sd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.3</span><span class="p">))</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">m</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">res</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">resid</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nf">plot</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"l"</span><span class="p">,</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Residuos en el tiempo"</span><span class="p">,</span><span class="w"> </span><span class="n">ylab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"residuo"</span><span class="p">);</span><span class="w"> </span><span class="nf">abline</span><span class="p">(</span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">lty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nf">cor</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="m">-1</span><span class="p">],</span><span class="w"> </span><span class="n">res</span><span class="p">[</span><span class="o">-</span><span class="bp">T</span><span class="p">])</span><span class="w">                            </span><span class="c1"># correlación entre residuos consecutivos</span>
+</code></pre></div>
+<p class="econ-r-reto"><strong>🎯 Reto:</strong> cambia <code>0.8</code> por <code>0</code> en el error. ¿Qué pasa con la correlación entre residuos consecutivos?</p>
+</div>
+<h3 class="econ-tema" data-laminas="Parte 2 · láminas 6–7" data-num="3" id="tema-3">Errores robustos HAC de Newey-West</h3>
+<p class="econ-tema-q">¿Cómo hacemos inferencia válida con autocorrelación?</p>
+
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 6" id="estimacion-por-mco-con-errores-robustos-a-la-autocorrelacion">Estimación por MCO con errores robustos a la autocorrelación</h4>
+<!-- sem14/clase17.tex · lámina 6 -->
+<ul>
+<li>
+<p>Al igual que con la heteroscedasticidad, podemos estimar por MCO y obtener errores robustos a la autocorrelación.</p>
+</li>
+<li>
+<p><strong>Newey</strong> y <strong>West</strong> proponen una forma de estimar los errores robusta a la autocorrelación y la heteroscedasticidad.</p>
+</li>
+<li>
+<p>Llamamos a estos errores <strong>HAC</strong>, robustos a la heterocedasticidad y autocorrelación.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 7" id="errores-robustos-de-newey-y-west">Errores Robustos de Newey y West</h4>
+<!-- sem14/clase17.tex · lámina 7 -->
+<ul>
+<li>
+<p>La metodología de Newey y West permite obtener errores estándar robustos en presencia de:</p>
+<ul>
+<li>
+<p><strong>Heterocedasticidad</strong> (varianza no constante)</p>
+</li>
+<li>
+<p><strong>Autocorrelación</strong> (errores correlacionados en el tiempo de orden q)</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Es una extensión del estimador "sandwich":</p>
+<div class="arithmatex">\[
+\widehat{\text{Var}}(\hat{\beta}) = (X'X)^{-1} \hat{\Omega} (X'X)^{-1}
+\]</div>
+</li>
+<li>
+<p><span class="arithmatex">\(\hat{\Omega}\)</span> es una estimación robusta de la matriz de varianzas-covarianzas de los errores, para obtenerla se estima el modelo por MCO y se obtienen los residuos <span class="arithmatex">\(\hat{\epsilon}_t\)</span>.</p>
+</li>
+<li>
+<p>Considera pesos aplicados a cada rezago, que disminuyen linealmente. Estos pesos reducen la importancia de correlaciones lejanas, haciendo que el estimador sea más estable.</p>
+</li>
+</ul>
+</div>
+<div class="econ-practica" id="practica-3">
+<p class="econ-practica-t"><span>✍️ Practica · Tema 3</span></p>
+<div class="econ-quiz">
+<p class="econ-quiz-q">¿A qué son robustos los errores HAC de Newey-West?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>A la heterocedasticidad y a la autocorrelación.</button>
+<button class="econ-quiz-opt" data-why="Esos son los errores de White.">Solo a la heterocedasticidad.</button>
+<button class="econ-quiz-opt" data-why="La multicolinealidad no se corrige con errores robustos.">A la multicolinealidad.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 6.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">En Newey-West, ¿qué hacen los pesos que disminuyen linealmente con el rezago?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Dan menos importancia a las correlaciones lejanas, para que el estimador sea más estable.</button>
+<button class="econ-quiz-opt" data-why="Los datos no cambian: solo cambia la varianza estimada.">Eliminan la autocorrelación de los datos.</button>
+<button class="econ-quiz-opt" data-why="β̂ sigue siendo el de MCO.">Cambian los coeficientes β̂.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 7.</p>
+</div>
+</div>
+
+<div class="econ-r">
+<p class="econ-r-t">🧪 Practica en R · Newey-West con matrices</p>
+<p>Calcula los errores estándar usuales y los HAC de Newey-West con la fórmula sándwich.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nf">set.seed</span><span class="p">(</span><span class="m">43</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="bp">T</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">300</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">ar1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">numeric</span><span class="p">(</span><span class="bp">T</span><span class="p">);</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="bp">T</span><span class="p">);</span><span class="w"> </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="m">2</span><span class="o">:</span><span class="bp">T</span><span class="p">)</span><span class="w"> </span><span class="n">z</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">rho</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">z</span><span class="p">[</span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">[</span><span class="n">t</span><span class="p">];</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ar1</span><span class="p">(</span><span class="m">0.8</span><span class="p">);</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ar1</span><span class="p">(</span><span class="m">0.8</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">m</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">X</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">model.matrix</span><span class="p">(</span><span class="n">m</span><span class="p">);</span><span class="w"> </span><span class="n">uh</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">resid</span><span class="p">(</span><span class="n">m</span><span class="p">);</span><span class="w"> </span><span class="n">XtXi</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="nf">t</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">X</span><span class="p">)</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># Newey-West con L rezagos y pesos de Bartlett w_l = 1 − l/(L + 1) (lámina 7)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">L</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">6</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">S</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="n">X</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">uh</span><span class="p">)</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="p">(</span><span class="n">X</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">uh</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="n">L</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="n">w</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">L</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">  </span><span class="n">G</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="n">X</span><span class="p">[(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="o">:</span><span class="bp">T</span><span class="p">,</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">uh</span><span class="p">[(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="o">:</span><span class="bp">T</span><span class="p">])</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="p">(</span><span class="bp">T</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">l</span><span class="p">),</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">uh</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="p">(</span><span class="bp">T</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">l</span><span class="p">)])</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">  </span><span class="n">S</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">G</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="n">G</span><span class="p">))</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">}</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="n">V_hac</span><span class="w">   </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">XtXi</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">XtXi</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="n">V_usual</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">uh</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="bp">T</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">XtXi</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="nf">cbind</span><span class="p">(</span><span class="n">se_usual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">diag</span><span class="p">(</span><span class="n">V_usual</span><span class="p">)),</span><span class="w"> </span><span class="n">se_HAC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">diag</span><span class="p">(</span><span class="n">V_hac</span><span class="p">)))</span>
+</code></pre></div>
+<p class="econ-r-reto"><strong>🎯 Reto:</strong> cambia los dos <code>ar1(0.8)</code> por <code>ar1(0)</code>. ¿Se parecen ahora ambos errores estándar?</p>
+</div>
+<h2 class="econ-parte" data-eyebrow="Parte 3 · Cátedra" id="introduccion-a-las-series-de-tiempo">Introducción a las series de tiempo</h2>
+<p class="econ-source">📄 Diapositivas: <code>sem14/clase18.tex</code> · 13 láminas</p>
+
+<h3 class="econ-tema" data-laminas="Parte 3 · láminas 1–8" data-num="4" id="tema-4">Series de tiempo: componentes y procesos estocásticos</h3>
+<p class="econ-tema-q">¿Qué tiene de especial una serie de tiempo?</p>
+
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 1" id="que-es-una-serie-de-tiempo">¿Qué es una Serie de Tiempo?</h4>
+<!-- sem14/clase18.tex · lámina 1 -->
+<p>Una <strong>serie de tiempo</strong> es un conjunto de observaciones cuantitativas ordenadas cronológicamente:</p>
+<div class="arithmatex">\[
+Y_1, Y_2, ..., Y_T
+\]</div>
+<p>donde <span class="arithmatex">\(Y_t\)</span> es el valor observado en el instante <span class="arithmatex">\(t\)</span>.</p>
+<p>Las series de tiempo pueden presentar:</p>
+<ul>
+<li>
+<p>Tendencia</p>
+</li>
+<li>
+<p>Ciclos</p>
+</li>
+<li>
+<p>Estacionalidad</p>
+</li>
+<li>
+<p>Aleatoriedad</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 2" id="tipos-de-modelos">Tipos de Modelos</h4>
+<!-- sem14/clase18.tex · lámina 2 -->
+<p><strong>Modelos deterministas</strong></p>
+<p>Métodos simples de extrapolación sin considerar aleatoriedad. Ejemplo: promedio móvil.</p>
+<p><strong>Modelos estocásticos</strong></p>
+<p>Describen procesos aleatorios subyacentes usando variables aleatorias y distribuciones.</p>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 3" id="componentes-clasicos-de-una-serie">Componentes Clásicos de una Serie</h4>
+<!-- sem14/clase18.tex · lámina 3 -->
+<ul>
+<li>
+<p>Tendencia (<span class="arithmatex">\(T\)</span>): evolución a largo plazo.</p>
+</li>
+<li>
+<p>Ciclo (<span class="arithmatex">\(C\)</span>): fluctuaciones de largo plazo no periódicas.</p>
+</li>
+<li>
+<p>Estacionalidad (<span class="arithmatex">\(E\)</span>): variaciones periódicas de corto plazo.</p>
+</li>
+<li>
+<p>Aleatoriedad (<span class="arithmatex">\(A\)</span>): componente residual, ruido.</p>
+</li>
+</ul>
+<p><strong>Modelos comunes:</strong></p>
+<ul>
+<li>
+<p>Aditivo: <span class="arithmatex">\(Y(t) = T(t) + C(t) + E(t) + A(t)\)</span></p>
+</li>
+<li>
+<p>Multiplicativo: <span class="arithmatex">\(Y(t) = T(t) \cdot C(t) \cdot E(t) \cdot A(t)\)</span></p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 4" id="componentes">Componentes</h4>
+<!-- sem14/clase18.tex · lámina 4 -->
+<p><img alt="Componentes" class="econ-slide-img" src="../../images/slides/sem14_images_descomposicion_serie.png" /></p>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 5" id="ejemplo-ventas-mensuales-de-helados">Ejemplo: Ventas Mensuales de Helados</h4>
+<!-- sem14/clase18.tex · lámina 5 -->
+<ul>
+<li>
+<p><strong>Tendencia (T)</strong>: crecimiento anual de las ventas por aumento poblacional.</p>
+</li>
+<li>
+<p><strong>Ciclo (C)</strong>: caídas temporales por recesiones o eventos globales.</p>
+</li>
+<li>
+<p><strong>Estacionalidad (E)</strong>: ventas más altas en verano, más bajas en invierno.</p>
+</li>
+<li>
+<p><strong>Aleatoriedad (A)</strong>: variaciones impredecibles (semanas muy calurosas fuera de temporada, cortes eléctricos, etc.).</p>
+</li>
+</ul>
+<p><img alt="Ejemplo: Ventas Mensuales de Helados" class="econ-slide-img" src="../../images/slides/sem14_images_venta_helado.png" /></p>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Láminas 6–7" id="proceso-estocastico">Proceso Estocástico</h4>
+<!-- sem14/clase18.tex · lámina 6 -->
+<ul>
+<li>
+<p>Una serie de tiempo es una realización de un proceso estocástico: <span class="arithmatex">\(\{Y_t\}\)</span></p>
+</li>
+<li>
+<p>Un proceso estocástico es una colección de variables aleatorias indexadas por el tiempo.</p>
+<div class="arithmatex">\[
+\{ Y_t : t \in T \}
+\]</div>
+<p>donde <span class="arithmatex">\(T\)</span> es el conjunto de tiempos (por ejemplo, <span class="arithmatex">\(T = \{1, 2, 3, \dots\}\)</span> para datos discretos).</p>
+<p>Cada <span class="arithmatex">\(Y_t\)</span> es una variable aleatoria definida sobre un mismo espacio de probabilidad <span class="arithmatex">\((\Omega, \mathcal{F}, P)\)</span>, con una función de probabilidad conjunta que describe su comportamiento a lo largo del tiempo.</p>
+</li>
+<li>
+<p>Permite modelar la evolución temporal de fenómenos como precios, rendimientos, consumo, producción, etc.</p>
+</li>
+</ul>
+<!-- sem14/clase18.tex · lámina 7 -->
+<ul>
+<li>
+<p><span class="arithmatex">\(\Omega\)</span>: representa el <strong>espacio muestral</strong>, es decir, el conjunto de todos los escenarios posibles del mundo (todas las trayectorias que podrían ocurrir).</p>
+</li>
+<li>
+<p><span class="arithmatex">\(\mathcal{F}\)</span>: es la <strong>σ-álgebra</strong> (sigma-álgebra), el conjunto de subconjuntos de <span class="arithmatex">\(\Omega\)</span> sobre los cuales se pueden definir eventos o sucesos medibles (por ejemplo: "el PIB sube tres trimestres seguidos").</p>
+</li>
+<li>
+<p><span class="arithmatex">\(P\)</span>: es la <strong>medida de probabilidad</strong>, que asigna a cada evento <span class="arithmatex">\(A \in \mathcal{F}\)</span> una probabilidad <span class="arithmatex">\(P(A) \in [0,1]\)</span>; en otras palabras, son las reglas del azar que gobiernan el proceso estocástico.</p>
+</li>
+</ul>
+<p>Así, cada variable <span class="arithmatex">\(Y_t\)</span> es una función que asocia a cada escenario posible <span class="arithmatex">\(\omega \in \Omega\)</span> un valor real <span class="arithmatex">\(Y_t(\omega)\)</span>, y la colección completa <span class="arithmatex">\(\{Y_t\}\)</span> describe la evolución de esa variable a lo largo del tiempo.</p>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 8" id="ejemplo">Ejemplo</h4>
+<!-- sem14/clase18.tex · lámina 8 -->
+<ul>
+<li>
+<p>Imaginemos que <span class="arithmatex">\(Y_t\)</span> representa el <strong>Producto Interno Bruto (PIB)</strong> real trimestral de un país.</p>
+</li>
+<li>
+<p>El <em>proceso estocástico</em> <span class="arithmatex">\(\{ Y_t : t \in T \}\)</span> describe todas las posibles trayectorias que el PIB podría seguir en distintos mundos posibles, es decir, bajo diferentes realizaciones del azar <span class="arithmatex">\(\omega \in \Omega\)</span>.</p>
+</li>
+<li>
+<p>La <em>serie de tiempo observada</em> corresponde a la trayectoria particular que efectivamente ocurrió en nuestro mundo.</p>
+</li>
+<li>
+<p>En otras palabras, observamos una secuencia concreta de valores:</p>
+<div class="arithmatex">\[
+y_t = Y_t(\omega_0), \quad t = 1, 2, \dots, T,
+\]</div>
+<p>para una realización específica <span class="arithmatex">\(\omega_0 \in \Omega\)</span>.</p>
+</li>
+</ul>
+</div>
+<div class="econ-practica" id="practica-4">
+<p class="econ-practica-t"><span>✍️ Practica · Tema 4</span></p>
+<div class="econ-quiz">
+<p class="econ-quiz-q">Las ventas de helado suben cada verano y bajan cada invierno. ¿Qué componente es?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Estacionalidad.</button>
+<button class="econ-quiz-opt" data-why="La tendencia es la evolución de largo plazo.">Tendencia.</button>
+<button class="econ-quiz-opt" data-why="El ciclo son fluctuaciones de largo plazo no periódicas.">Ciclo.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 5.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">¿Qué es la serie de tiempo observada respecto del proceso estocástico?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Una realización: la trayectoria que efectivamente ocurrió.</button>
+<button class="econ-quiz-opt" data-why="El proceso incluye todas las trayectorias posibles.">El proceso completo.</button>
+<button class="econ-quiz-opt" data-why="Se observa una sola trayectoria, no un promedio.">El promedio de todas las trayectorias.</button>
+</div>
+<p class="econ-quiz-fb">✅ Láminas 6 a 8.</p>
+</div>
+</div>
+
+<div class="econ-r">
+<p class="econ-r-t">🧪 Practica en R · Descomponer una serie</p>
+<p>Simula ventas mensuales con tendencia y estacionalidad, y descomponlas con <code>decompose()</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nf">set.seed</span><span class="p">(</span><span class="m">44</span><span class="p">)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">meses</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">96</span><span class="w">                                     </span><span class="c1"># 8 años de datos mensuales</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">tendencia</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">0.8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">meses</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">estacion</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="m">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kc">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">meses</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">12</span><span class="p">)</span><span class="w">        </span><span class="c1"># más ventas en verano</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">ventas</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ts</span><span class="p">(</span><span class="n">tendencia</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">estacion</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="m">96</span><span class="p">,</span><span class="w"> </span><span class="n">sd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span><span class="p">),</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">2018</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">12</span><span class="p">)</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nf">plot</span><span class="p">(</span><span class="nf">decompose</span><span class="p">(</span><span class="n">ventas</span><span class="p">))</span><span class="w">                           </span><span class="c1"># modelo aditivo: Y = T + E + A</span>
+</code></pre></div>
+<p class="econ-r-reto"><strong>🎯 Reto:</strong> cambia <code>0.8 * meses</code> por <code>0 * meses</code>. ¿Qué cambia en el panel de la tendencia?</p>
+</div>
+<h3 class="econ-tema" data-laminas="Parte 3 · láminas 9–13" data-num="5" id="tema-5">Estacionariedad, ruido blanco, AR y MA</h3>
+<p class="econ-tema-q">¿Cómo describimos la dependencia de una serie consigo misma?</p>
+
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 9" id="estacionariedad-y-autocorrelacion">Estacionariedad y Autocorrelación</h4>
+<!-- sem14/clase18.tex · lámina 9 -->
+<ul>
+<li>
+<p>Un proceso <span class="arithmatex">\(\{X_t\}\)</span> es <strong>estacionario</strong> (débilmente o de segundo orden) si:</p>
+<ul>
+<li>
+<p>Esperanza constante: <span class="arithmatex">\(\mathbb{E}[X_t] = \mu\)</span></p>
+</li>
+<li>
+<p>Varianza constante: <span class="arithmatex">\(Var(X_t) = \sigma^2 &lt; \infty\)</span></p>
+</li>
+<li>
+<p>Covarianza depende solo del rezago: <span class="arithmatex">\(\gamma(h) = Cov(X_t, X_{t+h})\)</span></p>
+</li>
+</ul>
+</li>
+<li>
+<p>La <strong>función de autocorrelación</strong> es:</p>
+<div class="arithmatex">\[
+\rho(h) = \frac{\gamma(h)}{\gamma(0)} = \frac{\text{Cov}(X_t, X_{t+h})}{\text{Var}(X_t)}
+\]</div>
+</li>
+<li>
+<p>En procesos estacionarios: <span class="arithmatex">\(\rho(h)\)</span> depende solo del rezago <span class="arithmatex">\(h\)</span>, no del tiempo <span class="arithmatex">\(t\)</span>.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 10" id="ruido-blanco">Ruido Blanco</h4>
+<!-- sem14/clase18.tex · lámina 10 -->
+<ul>
+<li>
+<p>Es un proceso estocástico <span class="arithmatex">\(\{\varepsilon_t\}\)</span> con:</p>
+<ul>
+<li>
+<p>Media cero: <span class="arithmatex">\(\mathbb{E}[\varepsilon_t] = 0\)</span></p>
+</li>
+<li>
+<p>Varianza constante: <span class="arithmatex">\(Var(\varepsilon_t) = \sigma^2\)</span></p>
+</li>
+<li>
+<p>No autocorrelación: <span class="arithmatex">\(Cov(\varepsilon_t, \varepsilon_{t+h}) = 0\)</span> si <span class="arithmatex">\(h \neq 0\)</span></p>
+</li>
+</ul>
+</li>
+<li>
+<p>Es la base para construir modelos más complejos.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 11" id="modelo-autorregresivo-arp">Modelo Autorregresivo AR(p)</h4>
+<!-- sem14/clase18.tex · lámina 11 -->
+<ul>
+<li>
+<p>Un modelo AR(p) se basa en los valores pasados de la serie:</p>
+<div class="arithmatex">\[
+Y_t = \phi_1 Y_{t-1} + \cdots + \phi_p Y_{t-p} + \varepsilon_t
+\]</div>
+<p>Donde <span class="arithmatex">\(\varepsilon_t\)</span> es un ruido blanco.</p>
+</li>
+<li>
+<p>Ejemplo AR(1):</p>
+<div class="arithmatex">\[
+Y_t = \phi Y_{t-1} + \varepsilon_t
+\]</div>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 12" id="modelo-de-media-movil-maq">Modelo de Media Móvil MA(q)</h4>
+<!-- sem14/clase18.tex · lámina 12 -->
+<ul>
+<li>
+<p>El modelo MA(q) usa errores pasados:</p>
+<div class="arithmatex">\[
+Y_t = \varepsilon_t + \theta_1 \varepsilon_{t-1} + \cdots + \theta_q \varepsilon_{t-q}
+\]</div>
+</li>
+<li>
+<p>Ejemplo MA(1):</p>
+<div class="arithmatex">\[
+Y_t = \varepsilon_t + \theta \varepsilon_{t-1}
+\]</div>
+</li>
+<li>
+<p>Donde <span class="arithmatex">\(\varepsilon_t\)</span> es un ruido blanco.</p>
+</li>
+</ul>
+</div>
+<div class="econ-lamina">
+<h4 data-lamina="Lámina 13" id="correlograma">Correlograma</h4>
+<!-- sem14/clase18.tex · lámina 13 -->
+<p><img alt="Correlograma" class="econ-slide-img" src="../../images/slides/sem14_images_correlograma1.png" /></p>
+</div>
+<div class="econ-practica" id="practica-5">
+<p class="econ-practica-t"><span>✍️ Practica · Tema 5</span></p>
+<div class="econ-quiz">
+<p class="econ-quiz-q">¿Qué condiciones definen un proceso débilmente estacionario?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Media y varianza constantes, y covarianzas que dependen solo del rezago.</button>
+<button class="econ-quiz-opt" data-why="Un ruido blanco es estacionario.">Que la serie no tenga ruido.</button>
+<button class="econ-quiz-opt" data-why="Una serie con tendencia no tiene media constante.">Que la serie crezca a tasa constante.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 9.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">En un modelo MA(1), Yₜ = εₜ + θεₜ₋₁, ¿de qué depende Yₜ?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Del error actual y del error del período anterior.</button>
+<button class="econ-quiz-opt" data-why="Ese es un modelo AR(1).">De Yₜ₋₁.</button>
+<button class="econ-quiz-opt" data-why="Eso sería un ruido blanco.">Solo de εₜ.</button>
+</div>
+<p class="econ-quiz-fb">✅ Lámina 12.</p>
+</div>
+<div class="econ-quiz">
+<p class="econ-quiz-q">¿Qué muestra un correlograma?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>La autocorrelación ρ(h) para cada rezago h.</button>
+<button class="econ-quiz-opt" data-why="Eso es el gráfico de la serie.">La serie en el tiempo.</button>
+<button class="econ-quiz-opt" data-why="Es la correlación de la serie consigo misma.">La correlación entre dos series distintas.</button>
+</div>
+<p class="econ-quiz-fb">✅ Láminas 9 y 13.</p>
+</div>
+</div>
+
+<div class="econ-r">
+<p class="econ-r-t">🧪 Practica en R · Ruido blanco, AR(1) y MA(1)</p>
+<p>Simula los tres procesos y compara sus correlogramas.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nf">set.seed</span><span class="p">(</span><span class="m">45</span><span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="bp">T</span><span class="w">  </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">300</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">rb</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rnorm</span><span class="p">(</span><span class="bp">T</span><span class="p">)</span><span class="w">                                     </span><span class="c1"># ruido blanco</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">ar</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="nf">filter</span><span class="p">(</span><span class="n">rb</span><span class="p">,</span><span class="w"> </span><span class="m">0.8</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"recursive"</span><span class="p">))</span><span class="w">  </span><span class="c1"># AR(1): Y_t = 0.8 Y_t-1 + e_t</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">ma</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">rb</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">0.8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">rb</span><span class="p">[</span><span class="o">-</span><span class="bp">T</span><span class="p">])</span><span class="w">                      </span><span class="c1"># MA(1): Y_t = e_t + 0.8 e_t-1</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">op</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">par</span><span class="p">(</span><span class="n">mfrow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="n">mar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nf">plot</span><span class="p">(</span><span class="n">rb</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"l"</span><span class="p">,</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ruido blanco"</span><span class="p">);</span><span class="w"> </span><span class="nf">acf</span><span class="p">(</span><span class="n">rb</span><span class="p">,</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nf">plot</span><span class="p">(</span><span class="n">ar</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"l"</span><span class="p">,</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AR(1), phi = 0.8"</span><span class="p">);</span><span class="w"> </span><span class="nf">acf</span><span class="p">(</span><span class="n">ar</span><span class="p">,</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="nf">plot</span><span class="p">(</span><span class="n">ma</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"l"</span><span class="p">,</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"MA(1), theta = 0.8"</span><span class="p">);</span><span class="w"> </span><span class="nf">acf</span><span class="p">(</span><span class="n">ma</span><span class="p">,</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="nf">par</span><span class="p">(</span><span class="n">op</span><span class="p">)</span>
+</code></pre></div>
+<p class="econ-r-reto"><strong>🎯 Reto:</strong> cambia <code>0.8</code> por <code>0.98</code> en el AR(1). ¿Cómo cambia su correlograma?</p>
+</div>
+<hr />
+<div class="admonition abstract">
+<p class="admonition-title">🧠 Ideas clave</p>
+<ul>
+<li>Con <strong>multicolinealidad</strong> alta, MCO sigue insesgado, pero los errores estándar crecen y los coeficientes se vuelven inestables. Se detecta con la matriz de correlación y el <strong>VIF</strong>, <span class="arithmatex">\(1/(1-R_j^2)\)</span>.</li>
+<li>Con <strong>errores correlacionados</strong>, MCO sigue insesgado, pero los errores estándar usuales (y los tests t) no son válidos.</li>
+<li>Los errores <strong>HAC de Newey-West</strong> son robustos a la heterocedasticidad y a la autocorrelación: <span class="arithmatex">\((X'X)^{-1}\hat{\Omega}(X'X)^{-1}\)</span>.</li>
+<li>Una serie de tiempo es una realización de un proceso estocástico. Es <strong>estacionaria</strong> si su media, su varianza y sus autocovarianzas no dependen de <span class="arithmatex">\(t\)</span>.</li>
+</ul>
+</div>
+<h2 id="autoevaluacion">✅ Autoevaluación</h2>
+<div class="econ-quiz">
+<p class="econ-quiz-q">Dos regresores tienen correlación 0.98. Sus coeficientes no son significativos por separado, pero el F conjunto rechaza. ¿Qué ocurre?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Multicolinealidad: el par importa, pero los datos no permiten separar el efecto de cada uno.</button>
+<button class="econ-quiz-opt" data-why="El F conjunto dice lo contrario.">Ninguna de las dos variables explica y.</button>
+<button class="econ-quiz-opt" data-why="La multicolinealidad no produce sesgo.">MCO está sesgado.</button>
+</div>
+<p class="econ-quiz-fb">✅ Parte 1, láminas 3 y 5.</p>
+</div>
+
+<div class="econ-quiz">
+<p class="econ-quiz-q">En una regresión de series de tiempo, los residuos consecutivos tienen correlación 0.7. ¿Qué haces?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>Reportar errores estándar HAC de Newey-West.</button>
+<button class="econ-quiz-opt" data-why="β̂ sí, pero los errores estándar usuales no son válidos.">Nada: β̂ es insesgado.</button>
+<button class="econ-quiz-opt" data-why="White corrige solo la heterocedasticidad.">Usar errores de White.</button>
+</div>
+<p class="econ-quiz-fb">✅ Parte 2, láminas 6 y 7.</p>
+</div>
+
+<div class="econ-quiz">
+<p class="econ-quiz-q">Una serie tiene media creciente en el tiempo. ¿Es estacionaria?</p>
+<div class="econ-quiz-opts">
+<button class="econ-quiz-opt" data-correct>No: su esperanza no es constante.</button>
+<button class="econ-quiz-opt" data-why="Se requieren ambas condiciones, y también la de las covarianzas.">Sí, si su varianza es constante.</button>
+<button class="econ-quiz-opt" data-why="Un AR(1) es estacionario solo si |φ| &lt; 1 y no tiene tendencia.">Sí, si es un AR(1).</button>
+</div>
+<p class="econ-quiz-fb">✅ Parte 3, lámina 9.</p>
+</div>
+
+<h2 id="para-la-proxima-clase">📚 Para la próxima clase</h2>
+<ul>
+<li><strong>Wooldridge</strong>, capítulos 10 y 12 (series de tiempo y correlación serial).</li>
+<li>Próxima clase: <strong><a href="../clase14/">Clase 14 · Raíz unitaria, tendencias y test de Dickey-Fuller</a></strong>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/hizocar" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.top", "navigation.tabs", "content.code.annotate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/econ.js"></script>
+      
+        <script src="../../javascripts/casos.js"></script>
+      
+        <script src="../../javascripts/casos2.js"></script>
+      
+        <script src="../../javascripts/r-run.js"></script>
+      
+        <script src="../../javascripts/practica-banco.js"></script>
+      
+        <script src="../../javascripts/practica-banco2.js"></script>
+      
+        <script src="../../javascripts/practica-banco3.js"></script>
+      
+        <script src="../../javascripts/practica2.js"></script>
+      
+        <script src="../../javascripts/practica2-extra.js"></script>
+      
+        <script src="../../javascripts/practica3-comentes.js"></script>
+      
+        <script src="../../javascripts/practica3.js"></script>
+      
+        <script src="../../javascripts/cuentas.js"></script>
+      
+        <script src="../../javascripts/admin.js"></script>
+      
+        <script src="../../javascripts/notas.js"></script>
+      
+        <script src="../../javascripts/quiz.js"></script>
+      
+        <script src="../../javascripts/evaluaciones.js"></script>
+      
+        <script src="../../javascripts/practica.js"></script>
+      
+    
+  </body>
+</html>
